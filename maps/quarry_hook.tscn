@@ -1,0 +1,258 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_tools/platform_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://map_tools/map_platform.gd" id="2_platform"]
+[ext_resource type="Script" path="res://map_tools/ledge_ropes.gd" id="3_ropes"]
+[ext_resource type="Script" path="res://map_tools/map_ramp.gd" id="4_ramp"]
+[ext_resource type="Script" path="res://map_tools/map_climb.gd" id="5_climb"]
+[ext_resource type="Script" path="res://map_tools/base_ropes.gd" id="6_bases"]
+[ext_resource type="Script" path="res://map_tools/rule_marks.gd" id="7_rules"]
+
+[node name="QuarryHook" type="Node3D"]
+script = ExtResource("1_map")
+spacing = 1.5
+roundness = 0.35
+
+[node name="LedgeRopes" type="Node3D" parent="."]
+script = ExtResource("3_ropes")
+
+[node name="BaseRopes" type="Node3D" parent="."]
+script = ExtResource("6_bases")
+
+[node name="PitFloor" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(-75, -6, 75, -6, 75, 90, -75, 90)
+depth = 4
+script = ExtResource("2_platform")
+kind = 1
+top = 0.0
+foot = -4.0
+
+[node name="Bluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-100, -60, 100, -60, 100, 4, 51, 4, 51, 16, 37, 16, 37, 4, -100, 4)
+depth = 66
+script = ExtResource("2_platform")
+kind = 0
+top = 64.0
+foot = -2.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="Bluff"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 4, 0)
+script = ExtResource("5_climb")
+width = 5.0
+
+[node name="RimWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-100, 2, -90, 2, -90, 60, -100, 60)
+depth = 62
+script = ExtResource("2_platform")
+kind = 0
+top = 60.0
+foot = -2.0
+
+[node name="RimSouthWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-100, 58, -88, 58, -88, 72, 8, 72, 8, 96, -100, 96)
+depth = 62
+script = ExtResource("2_platform")
+kind = 0
+top = 60.0
+foot = -2.0
+
+[node name="RimSouthEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(6, 82, 62, 82, 62, 60, 100, 60, 100, 96, 6, 96)
+depth = 62
+script = ExtResource("2_platform")
+kind = 0
+top = 60.0
+foot = -2.0
+
+[node name="RimEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(62, 2, 100, 2, 100, 62, 62, 62)
+depth = 62
+script = ExtResource("2_platform")
+kind = 0
+top = 60.0
+foot = -2.0
+
+[node name="MidLedge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-92, 0, -60, 0, -60, 12, -92, 12)
+depth = 50
+script = ExtResource("2_platform")
+kind = 1
+top = 48.0
+foot = -2.0
+
+[node name="Climb" type="Node3D" parent="MidLedge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 12, 0)
+script = ExtResource("5_climb")
+width = 5.0
+
+[node name="UpperWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-92, 10, -42, 10, -42, 20, -66, 20, -72, 26, -72, 66, -92, 66)
+depth = 34
+script = ExtResource("2_platform")
+kind = 0
+top = 32.0
+foot = -2.0
+
+[node name="Ramp" type="Node3D" parent="UpperWest"]
+script = ExtResource("4_ramp")
+
+[node name="Lower" type="Marker3D" parent="UpperWest/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 58, 0)
+
+[node name="Upper" type="Marker3D" parent="UpperWest/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 27, 0)
+
+[node name="WalkWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-74, 22, -62, 22, -62, 62, -26, 62, -26, 74, -92, 74, -92, 64, -74, 64)
+depth = 26
+script = ExtResource("2_platform")
+kind = 1
+top = 24.0
+foot = -2.0
+roundness = 0.0
+
+[node name="WalkMiddle" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-18, 62, 18, 62, 18, 74, -18, 74)
+depth = 26
+script = ExtResource("2_platform")
+kind = 1
+top = 24.0
+foot = -2.0
+roundness = 0.0
+
+[node name="WalkEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(26, 62, 50, 62, 50, 74, 26, 74)
+depth = 26
+script = ExtResource("2_platform")
+kind = 1
+top = 24.0
+foot = -2.0
+roundness = 0.0
+
+[node name="FiringShelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(8, 72, 64, 72, 64, 84, 8, 84)
+depth = 46
+script = ExtResource("2_platform")
+kind = 1
+top = 44.0
+foot = -2.0
+roundness = 0.0
+
+[node name="WalkEnd" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(50, 60, 64, 60, 64, 74, 50, 74)
+depth = 62
+script = ExtResource("2_platform")
+kind = 0
+top = 60.0
+foot = -2.0
+roundness = 0.0
+
+[node name="ChuteRock" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-64, 34, -50, 34, -50, 44, -64, 44)
+depth = 28
+script = ExtResource("2_platform")
+kind = 1
+top = 26.0
+foot = -2.0
+roundness = 0.3
+
+[node name="BoulderShelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-39, 30, -25, 30, -25, 44, -39, 44)
+depth = 12
+script = ExtResource("2_platform")
+kind = 1
+top = 10.0
+foot = -2.0
+roundness = 0.4
+
+[node name="Screen" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-23, 34, -19, 34, -19, 46, -23, 46)
+depth = 18
+script = ExtResource("2_platform")
+kind = 1
+top = 16.0
+foot = -2.0
+
+[node name="PitStepLow" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-36, 57, -29, 57, -29, 63, -36, 63)
+depth = 4
+script = ExtResource("2_platform")
+kind = 1
+top = 2.0
+foot = -2.0
+roundness = 0.0
+
+[node name="PitStepHigh" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-30, 57, -16, 57, -16, 62.4, -30, 62.4)
+depth = 6
+script = ExtResource("2_platform")
+kind = 1
+top = 4.0
+foot = -2.0
+roundness = 0.0
+
+[node name="FloorRock" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(3, 40, 6, 40, 6, 49, 3, 49)
+depth = 6
+script = ExtResource("2_platform")
+kind = 1
+top = 4.0
+foot = -2.0
+
+[node name="FloorRockWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-22, 20, -16, 20, -16, 24, -22, 24)
+depth = 6
+script = ExtResource("2_platform")
+kind = 1
+top = 4.0
+foot = -2.0
+
+[node name="Names" type="Node3D" parent="."]
+
+[node name="Way in" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 0, 69)
+
+[node name="Boarding ledge" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, 0, 17)
+
+[node name="Boulder" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, 37)
+
+[node name="Burrow" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 0, 47.3)
+
+[node name="The cog" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 45.1)
+
+[node name="Freight lift" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, 0, 20.3)
+
+[node name="Firing shelf" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 76)
+
+[node name="Crane" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Line lift" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -14)

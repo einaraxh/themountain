@@ -1,0 +1,67 @@
+[
+	{
+		"location": "(54.2, 2.6, -33.1)",
+		"looking_at": "(54.2, 3.9, -33.8), Land/Map/Meadow",
+		"note": "yellow ledge does not reach. Doesn't affect game her but i want to chase bugs"
+	},
+	{
+		"location": "(72.5, 72.9, -158.3)",
+		"looking_at": "(78.5, 68.9, -165.0), Land/Map/GoblinBridge",
+		"note": "Bridge can be its seperate sturcture, but should the objects stich? Either the mesh joins gracefully, or the bridge intersects into the cliff with a good margin. Since the top is stiched, maybe the baser should too."
+	},
+	{
+		"location": "(72.5, 72.9, -158.3)",
+		"looking_at": "(73.5, 71.7, -165.5), Land/Map/GoblinBridge",
+		"note": "Red ledge her does not connect to the bridge. Not important mechanically but lets chase bugs"
+	},
+	{
+		"location": "(32.8, 51.7, -0.9)",
+		"looking_at": "(39.0, 36.0, -29.2), Land/Map/BridgeRock",
+		"note": "kinda makes sense to move pylon here. Maybe reduce bluff height or pylon height so we get a gradual line ascend"
+	},
+	{
+		"location": "(72.9, 12.1, -123.3)",
+		"looking_at": "(84.4, 67.8, -167.3), Land/Map/GoblinBridge",
+		"note": "lower bridge and make it perpendicular to my angle her. It can be wider to, making a scinematic enterance"
+	},
+	{
+		"location": "(-143.4, 57.0, 58.1)",
+		"looking_at": "(-176.3, 42.0, 55.4), Land/Map/Bluff",
+		"note": "extend the top layer out to the ocean edge, giving the cliff a dramatic peak"
+	},
+	{
+		"location": "(70.3, 1.9, 10.1)",
+		"looking_at": "(64.0, 0.0, 9.9), Land/Map/Ground",
+		"note": "in stage 2, beach should slope into the oscean. Make nessecary preparations for this in stage 1"
+	},
+	{
+		"location": "(129.4, 35.5, -132.2)",
+		"looking_at": "(125.6, 20.0, -118.2), Land/Map/QuarryYard",
+		"note": "awkward layout here for a cohesive path to quarry"
+	},
+	{
+		"location": "(148.4, 38.9, -148.3)",
+		"looking_at": "(153.6, 36.0, -149.1), Land/Map/Bench36North",
+		"note": "strange inndenntation here"
+	},
+	{
+		"location": "(-128.1, 43.1, -124.6)",
+		"looking_at": "(-143.4, 26.1, -176.7), Land/Map/Bluff",
+		"note": "The base bluff can afford to be even higher. bump it one layer"
+	},
+	{
+		"location": "(-56.5, 19.5, -86.2)",
+		"looking_at": "(-70.0, 9.4, -86.0), Land/Map/RampLiftBluffEast",
+		"note": "ramp blocks nice riverside area. try a slther ramp instead"
+	},
+	{
+		"location": "(-91.2, 17.6, -99.8)",
+		"looking_at": "(-83.4, 8.0, -125.0), Land/Map/Upper",
+		"note": "with a higher bluff, put the bumb the sawmill area half a layer. Leave some margin to the river (the engine might not render rivers porperly next to cliffs). Add a transition to the new height further down the river"
+	},
+	{
+		"location": "(-97.2, 58.1, -200.8)",
+		"looking_at": "(-93.7, 66.7, -274.8), Land/Map/Mountain",
+		"note": "This class of high cliffs/ledges that both spann long distances and hare high can be allowed to have some curves. Usually this is stage 2 but since the difference is so significant add this feature here. Same with bluff base, guard the river though"
+	}
+]

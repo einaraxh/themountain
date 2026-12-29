@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quarry_base.gd" id="1_shore"]
+[ext_resource type="Script" path="res://scripts/layer_land.gd" id="2_land"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://maps/quarry_cut.tscn" id="7_map"]
+[ext_resource type="Script" path="res://scripts/round_shadow.gd" id="8_shadow"]
+[ext_resource type="Script" path="res://scripts/pit_hands.gd" id="9_hands"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 1
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 1.25
+fog_mode = 1
+fog_light_color = Color(0.76, 0.8, 0.82, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 160.0
+fog_depth_end = 900.0
+
+[node name="QuarryCut" type="Node3D"]
+script = ExtResource("1_shore")
+start_distance = 165.0
+start_focus = Vector3(0, 18, -12)
+on_foot = true
+start_place = Vector3(0, 12, 38)
+start_turn = 0.0
+lake_color = Color(0.29, 0.43, 0.49, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2_land")
+words = "The quarry, stage 1: the line lift up on the bluff has no power. Go up and see why
+White floods the pit, blue drives the crane, red raises the lift. G: the way of the fireballs. T: to the next place
+K hides the ropes on the ledges. H hides the lines round the triangles"
+
+[node name="Map" parent="Land" instance=ExtResource("7_map")]
+
+[node name="Titles" type="Node3D" parent="Land"]
+
+[node name="Way in, 12 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 15.0, 36.0)
+
+[node name="Lower ledge, 12 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.0, 14.0, -5.0)
+
+[node name="Upper ledge, 20 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.0, 23.0, 6.0)
+
+[node name="Rim, 36 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.0, 38.0, 28.0)
+
+[node name="Crane" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 51.0, -32.0)
+
+[node name="Cabin" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 45.0, -29.0)
+
+[node name="The base, 36 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 40.0, -50.0)
+
+[node name="Water wheel" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, 43.0, -48.5)
+
+[node name="Boulder, 29 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, 33.0, -12.0)
+
+[node name="Fire snake" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 10.0, 0.0)
+
+[node name="Buoy" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 15.0, 17.4)
+
+[node name="Elevator" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3, 15.0, 16.9)
+
+[node name="Dynamite" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 24.0, 24.3)
+
+[node name="Hook on here" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.6, 7.0, -7.5)
+
+[node name="Rope out" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 6.0, 5.0)
+
+[node name="Red lift" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.7, 8.0, -10.5)
+
+[node name="Funnel" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 31.0, -25.5)
+
+[node name="Line lift" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.0, 46.0, -42.0)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3)
+step_height = 0.5
+fall_limit = 500.0
+
+[node name="Hands" parent="Player"]
+script = ExtResource("9_hands")
+
+[node name="RoundShadow" type="MeshInstance3D" parent="Player"]
+script = ExtResource("8_shadow")
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

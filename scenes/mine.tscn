@@ -1,0 +1,406 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mine.gd" id="1_7f736"]
+[ext_resource type="PackedScene" path="res://scenes/spider.tscn" id="2_abhb0"]
+[ext_resource type="Script" path="res://scripts/mine_hall.gd" id="3_gcxd8"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="4_u4wor"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_21nlm"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="6_plt5w"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_6rgk8"]
+[ext_resource type="Script" path="res://scripts/motes.gd" id="8_motes"]
+[ext_resource type="Script" path="res://scripts/ammo_spawner.gd" id="ammo"]
+[ext_resource type="Script" path="res://scripts/background_sound.gd" id="background_sound"]
+[ext_resource type="AudioStream" path="res://sounds/deep_halls.ogg" id="deep_halls"]
+[ext_resource type="AudioStream" path="res://sounds/cave_rumble.ogg" id="cave_rumble"]
+
+[sub_resource type="Environment" id="Environment_st5ho"]
+background_mode = 1
+background_color = Color(0.02, 0.025, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.55, 0.85, 1)
+ambient_light_energy = 0.6
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.02, 0.025, 0.045, 1)
+fog_density = 1.0
+fog_depth_curve = 1.0
+fog_depth_begin = 10.0
+fog_depth_end = 35.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1elsy"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1k3d8"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5j7b"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4n3lr"]
+albedo_color = Color(0.8, 0.88, 1, 1)
+emission_enabled = true
+emission = Color(0.8, 0.88, 1, 1)
+emission_energy_multiplier = 1.6
+disable_fog = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l35ny"]
+size = Vector3(1.6, 2.4, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyhfw"]
+albedo_color = Color(1, 0.65, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.25, 1)
+emission_energy_multiplier = 2.5
+disable_fog = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_csjx1"]
+size = Vector3(0.24, 0.34, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0jy3"]
+albedo_color = Color(1, 0.65, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.25, 1)
+emission_energy_multiplier = 2.5
+disable_fog = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ch5mf"]
+size = Vector3(0.24, 0.34, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_juh6v"]
+albedo_color = Color(1, 0.65, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.25, 1)
+emission_energy_multiplier = 2.5
+disable_fog = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_tswnq"]
+size = Vector3(0.24, 0.34, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afjxr"]
+albedo_color = Color(1, 0.65, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.25, 1)
+emission_energy_multiplier = 2.5
+disable_fog = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtgcb"]
+size = Vector3(0.24, 0.34, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qwka"]
+albedo_color = Color(0.32, 0.32, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arw6x"]
+albedo_color = Color(0.32, 0.32, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrhw1"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2kjsg"]
+size = Vector3(1.7, 0.08, 0.24)
+
+[sub_resource type="MultiMesh" id="MultiMesh_qc82o"]
+transform_format = 1
+instance_count = 30
+mesh = SubResource("BoxMesh_2kjsg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rk48d"]
+albedo_color = Color(0.36, 0.27, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_on3rv"]
+albedo_color = Color(0.95, 0.55, 0.15, 1)
+emission_enabled = true
+emission = Color(0.95, 0.55, 0.15, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_3btnl"]
+height = 1.2
+radial_segments = 5
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_va0c8"]
+albedo_color = Color(0.95, 0.55, 0.15, 1)
+emission_enabled = true
+emission = Color(0.95, 0.55, 0.15, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_kygye"]
+height = 1.2
+radial_segments = 5
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tj2t"]
+albedo_color = Color(0.95, 0.55, 0.15, 1)
+emission_enabled = true
+emission = Color(0.95, 0.55, 0.15, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_tirc4"]
+height = 1.2
+radial_segments = 5
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjtas"]
+albedo_color = Color(0.95, 0.55, 0.15, 1)
+emission_enabled = true
+emission = Color(0.95, 0.55, 0.15, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_yj0fj"]
+height = 1.2
+radial_segments = 5
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ffa7"]
+albedo_color = Color(0.95, 0.55, 0.15, 1)
+emission_enabled = true
+emission = Color(0.95, 0.55, 0.15, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="SphereMesh_urnd7"]
+height = 1.2
+radial_segments = 5
+rings = 2
+
+[node name="Mine" type="Node3D" unique_id=107117211]
+script = ExtResource("1_7f736")
+spider_scene = ExtResource("2_abhb0")
+shortcut_scene = "res://scenes/mountain.tscn"
+shortcut_marker = &"FromMine"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=925204680]
+environment = SubResource("Environment_st5ho")
+
+[node name="Hall" type="Node3D" parent="." unique_id=175070447]
+script = ExtResource("3_gcxd8")
+
+[node name="Exit" type="Node3D" parent="." unique_id=257705588]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 18)
+
+[node name="PostLeft" type="CSGBox3D" parent="Exit" unique_id=1925916900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.3, 0)
+use_collision = true
+size = Vector3(0.5, 2.8, 0.7)
+material = SubResource("StandardMaterial3D_1elsy")
+
+[node name="PostRight" type="CSGBox3D" parent="Exit" unique_id=668670225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.3, 0)
+use_collision = true
+size = Vector3(0.5, 2.8, 0.7)
+material = SubResource("StandardMaterial3D_1k3d8")
+
+[node name="Lintel" type="CSGBox3D" parent="Exit" unique_id=148347279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+use_collision = true
+size = Vector3(3.3, 0.5, 0.8)
+material = SubResource("StandardMaterial3D_q5j7b")
+
+[node name="Daylight" type="CSGBox3D" parent="Exit" unique_id=626839493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.1)
+use_collision = true
+size = Vector3(1.9, 2.7, 0.3)
+material = SubResource("StandardMaterial3D_4n3lr")
+
+[node name="DaylightGlow" type="OmniLight3D" parent="Exit" unique_id=353800468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 1.6)
+light_color = Color(0.75, 0.86, 1, 1)
+light_energy = 3.0
+omni_range = 9.0
+
+[node name="Door" type="Area3D" parent="Exit" unique_id=2049193459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.45)
+script = ExtResource("4_u4wor")
+scene = "res://scenes/mountain.tscn"
+marker = &"FromMine"
+
+[node name="Shape" type="CollisionShape3D" parent="Exit/Door" unique_id=1405870971]
+shape = SubResource("BoxShape3D_l35ny")
+
+[node name="Lanterns" type="Node3D" parent="." unique_id=523234288]
+
+[node name="Lantern1" type="OmniLight3D" parent="Lanterns" unique_id=1959670569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, 11.25)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 3.2
+omni_range = 13.0
+omni_attenuation = 1.2
+
+[node name="Glass" type="MeshInstance3D" parent="Lanterns/Lantern1" unique_id=85069169]
+material_override = SubResource("StandardMaterial3D_cyhfw")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_csjx1")
+
+[node name="Lantern2" type="OmniLight3D" parent="Lanterns" unique_id=421711622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3, 3.75)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 3.2
+shadow_enabled = true
+omni_range = 13.0
+omni_attenuation = 1.2
+
+[node name="Glass" type="MeshInstance3D" parent="Lanterns/Lantern2" unique_id=404037964]
+material_override = SubResource("StandardMaterial3D_e0jy3")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_ch5mf")
+
+[node name="Lantern3" type="OmniLight3D" parent="Lanterns" unique_id=455358776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, -3.75)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 3.2
+shadow_enabled = true
+omni_range = 13.0
+omni_attenuation = 1.2
+
+[node name="Glass" type="MeshInstance3D" parent="Lanterns/Lantern3" unique_id=1139664292]
+material_override = SubResource("StandardMaterial3D_juh6v")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_tswnq")
+
+[node name="Lantern4" type="OmniLight3D" parent="Lanterns" unique_id=508187182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3, -11.25)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 3.2
+shadow_enabled = true
+omni_range = 13.0
+omni_attenuation = 1.2
+
+[node name="Glass" type="MeshInstance3D" parent="Lanterns/Lantern4" unique_id=1956494221]
+material_override = SubResource("StandardMaterial3D_afjxr")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_vtgcb")
+
+[node name="Props" type="Node3D" parent="." unique_id=1109103218]
+
+[node name="RailLeft" type="CSGBox3D" parent="Props" unique_id=666136773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.08, -1)
+size = Vector3(0.09, 0.12, 30)
+material = SubResource("StandardMaterial3D_8qwka")
+
+[node name="RailRight" type="CSGBox3D" parent="Props" unique_id=477044629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.08, -1)
+size = Vector3(0.09, 0.12, 30)
+material = SubResource("StandardMaterial3D_arw6x")
+
+[node name="Sleepers" type="MultiMeshInstance3D" parent="Props" unique_id=293031141]
+material_override = SubResource("StandardMaterial3D_xrhw1")
+multimesh = SubResource("MultiMesh_qc82o")
+
+[node name="Cart" type="CSGBox3D" parent="Props" unique_id=19734857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -8)
+use_collision = true
+size = Vector3(1.2, 0.8, 1.8)
+material = SubResource("StandardMaterial3D_rk48d")
+
+[node name="Ore1" type="MeshInstance3D" parent="Props" unique_id=933572662]
+transform = Transform3D(-0.55533063, 0.7990023, 0.5130334, 0, 0.5943325, -0.92561805, -0.94953036, -0.4672946, -0.3000464, -12.4, 1, -6)
+material_override = SubResource("StandardMaterial3D_on3rv")
+mesh = SubResource("SphereMesh_3btnl")
+
+[node name="Ore2" type="MeshInstance3D" parent="Props" unique_id=782452861]
+transform = Transform3D(-0.34318268, -0.55476505, 0.25389242, 0, -0.2913028, -0.63650817, 0.61010295, -0.3120551, 0.14281438, -12.6, 2.3, -4.6)
+material_override = SubResource("StandardMaterial3D_va0c8")
+mesh = SubResource("SphereMesh_kygye")
+
+[node name="Ore3" type="MeshInstance3D" parent="Props" unique_id=1449966572]
+transform = Transform3D(0.9998586, 0.0023728046, -0.016645823, 0, -0.9899925, -0.14112, -0.01681409, 0.14110005, -0.98985255, 12.4, 1.2, 8)
+material_override = SubResource("StandardMaterial3D_0tj2t")
+mesh = SubResource("SphereMesh_tirc4")
+
+[node name="Ore4" type="MeshInstance3D" parent="Props" unique_id=68882789]
+transform = Transform3D(-0.623146, -0.7761153, -0.6703239, 0, -0.7843724, 0.908163, -1.025519, 0.47159845, 0.40731537, 8, 0.6, -17)
+material_override = SubResource("StandardMaterial3D_fjtas")
+mesh = SubResource("SphereMesh_yj0fj")
+
+[node name="Ore5" type="MeshInstance3D" parent="Props" unique_id=1446108558]
+transform = Transform3D(-0.28532216, 0.506137, -0.14972188, 0, 0.17019732, 0.5753546, 0.5278175, 0.27360237, -0.08093511, 0, 1.45, -8)
+material_override = SubResource("StandardMaterial3D_7ffa7")
+mesh = SubResource("SphereMesh_urnd7")
+
+[node name="SpiderSpawns" type="Node3D" parent="." unique_id=1836203721]
+
+[node name="Spot1" type="Marker3D" parent="SpiderSpawns" unique_id=2146473650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.1, -1)
+
+[node name="Spot2" type="Marker3D" parent="SpiderSpawns" unique_id=1678807943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.1, -2)
+
+[node name="Spot3" type="Marker3D" parent="SpiderSpawns" unique_id=2026055765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.1, -3)
+
+[node name="Spot4" type="Marker3D" parent="SpiderSpawns" unique_id=1317684091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.1, -6)
+
+[node name="Spot5" type="Marker3D" parent="SpiderSpawns" unique_id=808829174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1, -7)
+
+[node name="Spot6" type="Marker3D" parent="SpiderSpawns" unique_id=1200467681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.1, -11)
+
+[node name="Spot7" type="Marker3D" parent="SpiderSpawns" unique_id=908441105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.1, -12)
+
+[node name="Spot8" type="Marker3D" parent="SpiderSpawns" unique_id=2020455610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.1, -14)
+
+[node name="Arrivals" type="Node3D" parent="." unique_id=1988524655]
+
+[node name="FromMountain" type="Marker3D" parent="Arrivals" unique_id=589380667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 14.5)
+
+[node name="AmmoSpawns" type="Node3D" parent="."]
+script = ExtResource("ammo")
+
+[node name="Spot1" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.00, 0.00, 13.00)
+
+[node name="Spot2" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.00, 0.00, 13.00)
+
+[node name="Spot3" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.00, 0.00, 2.00)
+
+[node name="Spot4" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.00, 0.00, -1.00)
+
+[node name="Spot5" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.00, 0.00, -14.00)
+
+[node name="Spot6" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.00, 0.00, -14.00)
+
+[node name="Spot7" type="Marker3D" parent="AmmoSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00, 0.00, -16.00)
+
+[node name="Dust" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("8_motes")
+amount = 1400
+color = Color(1, 0.95, 0.88, 1)
+opacity = 0.8
+size = 0.018
+drift = Vector3(0.05, -0.03, 0.03)
+sway = 0.5
+area = Vector3(20, 9, 20)
+lit_by_lamps = true
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("deep_halls")
+volume_db = -8.0
+bus = &"Music"
+script = ExtResource("background_sound")
+
+[node name="Cave" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("cave_rumble")
+volume_db = -6.0
+bus = &"Ambience"
+script = ExtResource("background_sound")
+fade_in = 1.5
+
+[node name="Player" parent="." unique_id=1023876088 instance=ExtResource("5_21nlm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 14.5)
+
+[node name="CameraRig" parent="." unique_id=156842201 node_paths=PackedStringArray("player") instance=ExtResource("6_plt5w")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." unique_id=1762914585 instance=ExtResource("7_6rgk8")]

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/basin.gd" id="1_basin"]
+[ext_resource type="Script" path="res://scripts/basin_land.gd" id="2_land"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 2
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.7, 0.95, 1)
+ambient_light_energy = 0.6
+fog_mode = 1
+fog_light_color = Color(0.82, 0.84, 0.88, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 70.0
+fog_depth_end = 900.0
+
+[node name="Basin" type="Node3D"]
+script = ExtResource("1_basin")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.74807, 0.36694, -0.55294, 0.00000, 0.83322, 0.55294, 0.66361, -0.41364, 0.62331, 0, 0, 0)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.9
+shadow_enabled = true
+shadow_blur = 0.35
+directional_shadow_max_distance = 190.0
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2_land")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 2)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

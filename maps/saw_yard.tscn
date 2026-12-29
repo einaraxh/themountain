@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_tools/platform_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://map_tools/map_platform.gd" id="2_platform"]
+[ext_resource type="Script" path="res://map_tools/map_ramp.gd" id="3_ramp"]
+
+[node name="SawYard" type="Node3D"]
+script = ExtResource("1_map")
+
+[node name="EastBank" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4.0, 0)
+polygon = PackedVector2Array(-8.6, -6, 60, -6, 60, 55, -9.5, 55, -7.8, 30, -9, 14)
+depth = 4.0
+script = ExtResource("2_platform")
+kind = 0
+top = 0.0
+foot = -4.0
+
+[node name="WestBank" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4.0, 0)
+polygon = PackedVector2Array(-60, -6, -14, -6, -14, 8, -13.2, 18, -14.5, 34, -15.5, 55, -60, 55)
+depth = 4.0
+script = ExtResource("2_platform")
+kind = 0
+top = 0.0
+foot = -4.0
+
+[node name="Ledge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4.0, 0)
+polygon = PackedVector2Array(-8.6, -4.4, 30, -4.4, 36, -9, 60, -12, 60, -60, -6, -60, -6, -26, -8.6, -20, -8.6, -14)
+depth = 8.0
+script = ExtResource("2_platform")
+kind = 0
+top = 4.0
+foot = -4.0
+
+[node name="Ramp" type="Node3D" parent="Ledge"]
+script = ExtResource("3_ramp")
+
+[node name="Lower" type="Marker3D" parent="Ledge/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, -1.6, 0)
+
+[node name="Upper" type="Marker3D" parent="Ledge/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -7.4, 0)
+
+[node name="WestLedge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4.0, 0)
+polygon = PackedVector2Array(-60, -4.4, -14, -4.4, -14, -20, -17, -26, -17, -60, -60, -60)
+depth = 8.0
+script = ExtResource("2_platform")
+kind = 0
+top = 4.0
+foot = -4.0
+
+[node name="Bluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1.0, 0)
+polygon = PackedVector2Array(-6.5, -85, 60, -85, 60, -36, 36, -27, 3, -31, -6.5, -31)
+depth = 13.0
+script = ExtResource("2_platform")
+kind = 0
+top = 12.0
+foot = -1.0
+
+[node name="Ramp" type="Node3D" parent="Bluff"]
+script = ExtResource("3_ramp")
+
+[node name="Lower" type="Marker3D" parent="Bluff/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.3, -24.4, 0)
+
+[node name="Upper" type="Marker3D" parent="Bluff/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -34.2, 0)
+
+[node name="WestBluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1.0, 0)
+polygon = PackedVector2Array(-60, -85, -16.5, -85, -16.5, -31, -24, -30, -60, -36)
+depth = 13.0
+script = ExtResource("2_platform")
+kind = 0
+top = 12.0
+foot = -1.0
+
+[node name="TopBed" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.0, 0)
+polygon = PackedVector2Array(-17, -85, -6, -85, -6, -31.4, -17, -31.4)
+depth = 8.5
+script = ExtResource("2_platform")
+kind = 1
+top = 11.5
+foot = 3.0
+
+[node name="TopStream" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11.6, 0)
+polygon = PackedVector2Array(-17, -85, -6, -85, -6, -31.2, -17, -31.2)
+depth = 0.25
+script = ExtResource("2_platform")
+kind = 3
+top = 11.85
+foot = 11.6
+solid = false
+
+[node name="Fall" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.7, 0)
+polygon = PackedVector2Array(-16.9, -31.42, -6.1, -31.42, -6.1, -31.18, -16.9, -31.18)
+depth = 8.14
+script = ExtResource("2_platform")
+kind = 3
+top = 11.84
+foot = 3.7
+solid = false
+
+[node name="TreeRock" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.0, 0)
+polygon = PackedVector2Array(-14.6, -36.6, -13, -38.4, -10, -38.4, -8.4, -36.6, -8.3, -33, -9.6, -30.7, -13.4, -30.7, -14.7, -33)
+depth = 9.0
+script = ExtResource("2_platform")
+kind = 1
+top = 12.0
+foot = 3.0
+
+[node name="StreamBed" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4.0, 0)
+polygon = PackedVector2Array(-17, -5, -7, -5, -7, 56, -17, 56)
+depth = 3.0
+script = ExtResource("2_platform")
+kind = 1
+top = -1.0
+foot = -4.0
+
+[node name="UpperBed" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -3.9, 0)
+polygon = PackedVector2Array(-15, -4.4, -8, -4.4, -8, -18, -5, -24, -5, -40, -18, -40, -18, -24, -15, -18)
+depth = 7.2
+script = ExtResource("2_platform")
+kind = 1
+top = 3.3
+foot = -3.9
+
+[node name="Yard" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.5, 0)
+polygon = PackedVector2Array(-7.8, -4.4, 8.6, -4.4, 8.6, 5, 5.5, 8.2, -5, 8.6, -7.6, 6.5)
+depth = 0.52
+script = ExtResource("2_platform")
+kind = 2
+top = 0.02
+foot = -0.5
+solid = false
+
+[node name="Stream" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.55, 0)
+polygon = PackedVector2Array(-17, -4.3, -7, -4.3, -7, 56, -17, 56)
+depth = 0.25
+script = ExtResource("2_platform")
+kind = 3
+top = -0.3
+foot = -0.55
+solid = false
+
+[node name="UpperStream" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3.6, 0)
+polygon = PackedVector2Array(-15, -4.2, -8, -4.2, -8, -18, -5, -24, -5, -40, -18, -40, -18, -24, -15, -18)
+depth = 0.25
+script = ExtResource("2_platform")
+kind = 3
+top = 3.85
+foot = 3.6
+solid = false
+
+[node name="Waterfall" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.4, 0)
+polygon = PackedVector2Array(-14, -4.42, -8.6, -4.42, -8.6, -4.18, -14, -4.18)
+depth = 4.24
+script = ExtResource("2_platform")
+kind = 3
+top = 3.84
+foot = -0.4
+solid = false

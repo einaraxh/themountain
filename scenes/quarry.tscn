@@ -1,0 +1,338 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="2_xpq3o"]
+[ext_resource type="Shader" path="res://shaders/valley.gdshader" id="5_hr2jt"]
+[ext_resource type="Script" path="res://scripts/valley.gd" id="6_oi8l3"]
+[ext_resource type="Shader" path="res://shaders/clouds.gdshader" id="7_euwbe"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="9_gqww1"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="10_hr2jt"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11_oi8l3"]
+[ext_resource type="Script" path="res://scripts/motes.gd" id="13_motes"]
+[ext_resource type="Script" path="res://scripts/quarry.gd" id="q_quarry"]
+[ext_resource type="Script" path="res://scripts/quarry_land.gd" id="q_quarry_land"]
+[ext_resource type="Script" path="res://scripts/track.gd" id="q_track"]
+[ext_resource type="Script" path="res://scripts/drawbridge.gd" id="q_drawbridge"]
+[ext_resource type="Script" path="res://scripts/winch.gd" id="q_winch"]
+[ext_resource type="Script" path="res://scripts/weight_basket.gd" id="q_weight_basket"]
+[ext_resource type="Script" path="res://scripts/cart.gd" id="q_cart"]
+[ext_resource type="Script" path="res://scripts/furnace.gd" id="q_furnace"]
+[ext_resource type="Script" path="res://scripts/vein.gd" id="q_vein"]
+[ext_resource type="Script" path="res://scripts/cargo.gd" id="q_cargo"]
+[ext_resource type="PackedScene" path="res://scenes/lantern.tscn" id="q_lantern"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6e1w7"]
+shader = ExtResource("2_xpq3o")
+shader_parameter/zenith = null
+shader_parameter/mid = null
+shader_parameter/horizon = null
+shader_parameter/haze = null
+
+[sub_resource type="Sky" id="Sky_ooty6"]
+sky_material = SubResource("ShaderMaterial_6e1w7")
+
+[sub_resource type="Environment" id="Environment_irifh"]
+background_mode = 2
+sky = SubResource("Sky_ooty6")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.74, 0.95, 1)
+ambient_light_energy = 0.5
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 1.5
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.8, 0.87, 0.95, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_height = -8.0
+fog_height_density = 0.055
+fog_depth_curve = 1.0
+fog_depth_begin = 25.0
+fog_depth_end = 160.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0n42y"]
+render_priority = 0
+shader = ExtResource("5_hr2jt")
+shader_parameter/haze = null
+shader_parameter/haze_distance = null
+shader_parameter/sun_direction = null
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_do8h8"]
+frequency = 0.008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pd780"]
+noise = SubResource("FastNoiseLite_do8h8")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_isyhs"]
+render_priority = 0
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 20.0
+shader_parameter/open_radius = 110.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 0.6
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7wylw"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_imyre"]
+render_priority = -1
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 35.0
+shader_parameter/open_radius = 150.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 0.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8ecf1"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0vbx2"]
+render_priority = -2
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 45.0
+shader_parameter/open_radius = 190.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5d3qh"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q0k7v"]
+render_priority = -3
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 60.0
+shader_parameter/open_radius = 230.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4kqcu"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="Curve3D" id="Rails"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, -3, -6, 0, 29.2, -1.6, 0, 3.2, 1.6, 0, -3.2, -3, 0, 19.5, 0, 0, 3.5, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, -4, 0, 0, -34, 0, 0, 4, 0, 0, -4, 3, 0, -46, 0, 0, 4, 0, 0, -3, -4, 0, -57, 0, 0, 2, 0, 0, 0, -4, 0, -64.5),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="StandardMaterial3D" id="Ember"]
+albedo_color = Color(1, 0.5, 0.15, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.15, 1)
+emission_energy_multiplier = 2.5
+disable_fog = true
+
+[sub_resource type="BoxMesh" id="EmberBox"]
+size = Vector3(1.6, 1.5, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Post"]
+albedo_color = Color(0.46, 0.31, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="PostBox"]
+size = Vector3(0.22, 3, 0.22)
+
+[node name="Quarry" type="Node3D"]
+script = ExtResource("q_quarry")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_irifh")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.7880108, -0.3618767, 0.49808058, 0, 0.809017, 0.58778524, -0.61566144, 0.4631811, -0.6375141, 0, 0, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_blur = 0.6
+directional_shadow_max_distance = 140.0
+
+[node name="Valley" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_0n42y")
+cast_shadow = 0
+script = ExtResource("6_oi8l3")
+
+[node name="Clouds" type="Node3D" parent="."]
+
+[node name="Sheet1" type="MeshInstance3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+material_override = SubResource("ShaderMaterial_isyhs")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_7wylw")
+
+[node name="Sheet2" type="MeshInstance3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -42, 0)
+material_override = SubResource("ShaderMaterial_imyre")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_8ecf1")
+
+[node name="Sheet3" type="MeshInstance3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -56, 0)
+material_override = SubResource("ShaderMaterial_0vbx2")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5d3qh")
+
+[node name="Sheet4" type="MeshInstance3D" parent="Clouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -72, 0)
+material_override = SubResource("ShaderMaterial_q0k7v")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_4kqcu")
+
+[node name="Snow" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("13_motes")
+size = 0.035
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("q_quarry_land")
+
+[node name="WeightBridge" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 8)
+script = ExtResource("q_drawbridge")
+open_angle = -72.0
+
+[node name="WinchBridge" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, -22)
+script = ExtResource("q_drawbridge")
+
+[node name="Track" type="Path3D" parent="." node_paths=PackedStringArray("land", "bridges")]
+curve = SubResource("Rails")
+script = ExtResource("q_track")
+land = NodePath("../Land")
+bridges = [NodePath("../WeightBridge"), NodePath("../WinchBridge")]
+
+[node name="Cart" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("track")]
+script = ExtResource("q_cart")
+track = NodePath("../Track")
+
+[node name="Basket" type="Node3D" parent="." node_paths=PackedStringArray("bridge")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.9, 0, 10.2)
+script = ExtResource("q_weight_basket")
+bridge = NodePath("../WeightBridge")
+
+[node name="Winch" type="Node3D" parent="." node_paths=PackedStringArray("bridge", "cart")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 3.4, 0, -19)
+script = ExtResource("q_winch")
+bridge = NodePath("../WinchBridge")
+cart = NodePath("../Cart")
+
+[node name="Furnace" type="Node3D" parent="." node_paths=PackedStringArray("cart")]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -6, 0, 32.6)
+script = ExtResource("q_furnace")
+cart = NodePath("../Cart")
+
+[node name="Embers" type="MeshInstance3D" parent="Furnace"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 1.4, 0.16)
+material_override = SubResource("Ember")
+cast_shadow = 0
+mesh = SubResource("EmberBox")
+
+[node name="Glow" type="OmniLight3D" parent="Furnace"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 1.6, 2.0)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 4.0
+omni_range = 9.0
+
+[node name="Veins" type="Node3D" parent="."]
+
+[node name="Stone1" type="StaticBody3D" parent="Veins"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.6, 0.5, 15.5)
+script = ExtResource("q_vein")
+kind = 0
+
+[node name="Stone2" type="StaticBody3D" parent="Veins"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.6, 0.5, 20)
+script = ExtResource("q_vein")
+kind = 0
+
+[node name="Iron3" type="StaticBody3D" parent="Veins"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.6, 3.5, -61)
+script = ExtResource("q_vein")
+kind = 1
+
+[node name="Iron4" type="StaticBody3D" parent="Veins"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -7.5, 3.5, -69)
+script = ExtResource("q_vein")
+kind = 1
+
+[node name="Iron5" type="StaticBody3D" parent="Veins"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -1, 3.5, -69)
+script = ExtResource("q_vein")
+kind = 1
+
+[node name="Iron6" type="StaticBody3D" parent="Veins"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 4.5, 3.5, -69)
+script = ExtResource("q_vein")
+kind = 1
+
+[node name="FirstStone" type="RigidBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -5.5, 0.5, 13.5)
+script = ExtResource("q_cargo")
+
+[node name="Lanterns" type="Node3D" parent="."]
+
+[node name="Lantern1" parent="Lanterns" instance=ExtResource("q_lantern")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 3.2, 3.1, 9.5)
+light_energy = 1.4
+omni_range = 9.0
+
+[node name="Post" type="MeshInstance3D" parent="Lanterns/Lantern1"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, -1.7, 0)
+material_override = SubResource("Post")
+mesh = SubResource("PostBox")
+
+[node name="Lantern2" parent="Lanterns" instance=ExtResource("q_lantern")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3, 3.1, -3)
+light_energy = 1.4
+omni_range = 9.0
+
+[node name="Post" type="MeshInstance3D" parent="Lanterns/Lantern2"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, -1.7, 0)
+material_override = SubResource("Post")
+mesh = SubResource("PostBox")
+
+[node name="Lantern3" parent="Lanterns" instance=ExtResource("q_lantern")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -3.0, 3.1, -32.5)
+light_energy = 1.4
+omni_range = 9.0
+
+[node name="Post" type="MeshInstance3D" parent="Lanterns/Lantern3"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, -1.7, 0)
+material_override = SubResource("Post")
+mesh = SubResource("PostBox")
+
+[node name="Lantern4" parent="Lanterns" instance=ExtResource("q_lantern")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 1.5, 6.1, -62)
+light_energy = 1.4
+omni_range = 9.0
+
+[node name="Post" type="MeshInstance3D" parent="Lanterns/Lantern4"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, -1.7, 0)
+material_override = SubResource("Post")
+mesh = SubResource("PostBox")
+
+[node name="Player" parent="." instance=ExtResource("9_gqww1")]
+transform = Transform3D(0.96593, 0, 0.25882, 0, 1, 0, -0.25882, 0, 0.96593, 1.5, 0.75, 21)
+fall_limit = 18.0
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("10_hr2jt")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("11_oi8l3")]

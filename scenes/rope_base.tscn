@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rope_base.gd" id="1_81ygp"]
+[ext_resource type="Script" path="res://scripts/anchor_post.gd" id="2_post"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v2ag"]
+albedo_color = Color(0.78, 0.62, 0.38, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_pmftl"]
+inner_radius = 0.19
+outer_radius = 0.28
+rings = 12
+ring_segments = 5
+
+[node name="RopeBase" type="Node3D" unique_id=566706287]
+script = ExtResource("1_81ygp")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+script = ExtResource("2_post")
+
+[node name="Coil" type="Node3D" parent="." unique_id=496376013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.1, 0)
+
+[node name="Loop1" type="MeshInstance3D" parent="Coil" unique_id=1114772150]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.24, -0.09)
+material_override = SubResource("StandardMaterial3D_3v2ag")
+mesh = SubResource("TorusMesh_pmftl")
+
+[node name="Loop2" type="MeshInstance3D" parent="Coil" unique_id=1384757132]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.03, -0.28, -0.03)
+material_override = SubResource("StandardMaterial3D_3v2ag")
+mesh = SubResource("TorusMesh_pmftl")
+
+[node name="Loop3" type="MeshInstance3D" parent="Coil" unique_id=56491609]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.03, -0.25, 0.03)
+material_override = SubResource("StandardMaterial3D_3v2ag")
+mesh = SubResource("TorusMesh_pmftl")
+
+[node name="Anchor" type="Marker3D" parent="." unique_id=1231087290]

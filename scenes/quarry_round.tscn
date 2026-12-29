@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/quarry_round.gd" id="1_shore"]
+[ext_resource type="Script" path="res://scripts/layer_land.gd" id="2_land"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://maps/quarry_round.tscn" id="7_map"]
+[ext_resource type="Script" path="res://scripts/round_shadow.gd" id="8_shadow"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 1
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 1.25
+fog_mode = 1
+fog_light_color = Color(0.76, 0.8, 0.82, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 160.0
+fog_depth_end = 900.0
+
+[node name="QuarryRound" type="Node3D"]
+script = ExtResource("1_shore")
+start_distance = 125.0
+start_focus = Vector3(0, 18, 0)
+on_foot = true
+start_place = Vector3(0, 12, 33)
+start_turn = 0.0
+lake_color = Color(0.29, 0.43, 0.49, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2_land")
+words = "The round quarry: a shape concept, nothing works yet
+G: the line from the plant to the dwarf, red where it reaches him. T: to the next place
+K hides the ropes on the ledges. H hides the lines round the triangles"
+
+[node name="Map" parent="Land" instance=ExtResource("7_map")]
+
+[node name="Titles" type="Node3D" parent="Land"]
+
+[node name="Way in, 12 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 15.0, 30.0)
+
+[node name="Lower ledge, 12 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 14.0, -1.6)
+
+[node name="Upper ledge, 20 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.9, 23.0, 9.3)
+
+[node name="Rim, 36 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.0, 38.0, 26.0)
+
+[node name="Crane" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 51.0, -27.0)
+
+[node name="Boulder, cliff at 48 m" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 54.0, -20.5)
+
+[node name="Plant" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 17.0, 0.0)
+
+[node name="Buoy" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 6.0, 11.9)
+
+[node name="Elevator" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 22.5, 11.9)
+
+[node name="Dynamite" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 24.0, 19.6)
+
+[node name="Freight lift" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0, 14.5, -6.0)
+
+[node name="The broken cog" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.0, 3.0, -1.5)
+
+[node name="Funnel" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.1, 29.0, -15.9)
+
+[node name="Line lift" type="Marker3D" parent="Land/Titles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 45.0, -18.5)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3)
+step_height = 0.5
+fall_limit = 500.0
+
+[node name="RoundShadow" type="MeshInstance3D" parent="Player"]
+script = ExtResource("8_shadow")
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

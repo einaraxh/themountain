@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/harbour.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/harbour_land.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/cloud_sea.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/sea_gate.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/cloud_barge.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/far_peaks.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/cliff_shape.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/birds.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/motes.gd" id="9"]
+[ext_resource type="Shader" path="res://shaders/harbour_sky.gdshader" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/background_sound.gd" id="14"]
+[ext_resource type="AudioStream" path="res://sounds/snowy_wind.ogg" id="15"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("10")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.46, 0.75, 1)
+ambient_light_energy = 0.8
+reflected_light_source = 1
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.03
+glow_hdr_threshold = 0.95
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.3, 0.33, 0.55, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_height = -0.6
+fog_height_density = 0.2
+fog_depth_curve = 1.0
+fog_depth_begin = 30.0
+fog_depth_end = 430.0
+
+[node name="Harbour" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0.9925, 0.1219, 0, 0.1219, -0.9925, 0, 0, 0)
+light_color = Color(1, 0.55, 0.38, 1)
+light_energy = 0.0
+sky_mode = 1
+
+[node name="FarPeaks" type="MeshInstance3D" parent="."]
+script = ExtResource("6")
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Gate" type="Node3D" parent="." node_paths=PackedStringArray("land")]
+script = ExtResource("4")
+land = NodePath("../Land")
+
+[node name="Sea" type="Node3D" parent="." node_paths=PackedStringArray("barge")]
+script = ExtResource("3")
+barge = NodePath("../Barge")
+
+[node name="Barge" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("land", "player")]
+script = ExtResource("5")
+land = NodePath("../Land")
+player = NodePath("../Player")
+
+[node name="CliffShape" type="Node3D" parent="."]
+script = ExtResource("7")
+
+[node name="Birds" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, -20)
+script = ExtResource("8")
+count = 9
+
+[node name="Glitter" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("9")
+amount = 500
+opacity = 0.6
+size = 0.022
+drift = Vector3(0.15, -0.12, 0.25)
+sway = 0.6
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15")
+volume_db = -11.0
+bus = &"Ambience"
+script = ExtResource("14")
+
+[node name="Player" parent="." instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.75, 93)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("12")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("13")]

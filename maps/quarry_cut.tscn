@@ -1,0 +1,248 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_tools/platform_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://map_tools/map_platform.gd" id="2_platform"]
+[ext_resource type="Script" path="res://map_tools/ledge_ropes.gd" id="3_ropes"]
+[ext_resource type="Script" path="res://map_tools/map_climb.gd" id="5_climb"]
+[ext_resource type="Script" path="res://map_tools/base_ropes.gd" id="6_bases"]
+[ext_resource type="Script" path="res://map_tools/map_area.gd" id="8_area"]
+[ext_resource type="Script" path="res://map_tools/map_seam.gd" id="9_seam"]
+[ext_resource type="Script" path="res://map_tools/map_shape.gd" id="10_shape"]
+[ext_resource type="Script" path="res://map_tools/map_stream.gd" id="11_stream"]
+[ext_resource type="Script" path="res://map_tools/map_path.gd" id="12_path"]
+
+[sub_resource type="Curve3D" id="Stream"]
+_data = {
+"points": PackedVector3Array(-0.33, -0.00, -2.50, 0.33, 0.00, 2.50, 19.00, 50.00, -85.00, -0.50, -0.00, -4.50, 0.50, 0.00, 4.50, 21.00, 50.00, -70.00, -0.17, 2.33, -3.20, 0.17, -2.33, 3.20, 22.00, 50.00, -58.00, 0.83, 2.33, -1.60, -0.83, -2.33, 1.60, 22.00, 36.00, -50.80, 1.90, -0.00, -1.07, -1.90, 0.00, 1.07, 17.00, 36.00, -48.40, 1.83, -0.00, -1.32, -1.83, 0.00, 1.32, 10.60, 36.00, -44.40, 1.02, -0.00, -1.32, -1.02, 0.00, 1.32, 6.00, 36.00, -40.50, 0.25, -0.00, -1.32, -0.25, 0.00, 1.32, 4.50, 36.00, -36.50, -0.00, -0.00, -0.65, 0.00, 0.00, 0.65, 4.50, 36.00, -32.60),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="Curve3D" id="Path"]
+_data = {
+"points": PackedVector3Array(1.17, -0.00, 1.83, -1.17, 0.00, -1.83, -31.00, 36.00, 3.00, 0.33, -0.00, 4.50, -0.33, 0.00, -4.50, -38.00, 36.00, -8.00, -3.67, -0.00, 5.17, 3.67, 0.00, -5.17, -33.00, 36.00, -24.00, -5.50, -0.00, 3.92, 5.50, 0.00, -3.92, -16.00, 36.00, -39.00, -4.17, -0.00, 1.33, 4.17, 0.00, -1.33, 0.00, 36.00, -47.50, -1.50, -0.00, -0.08, 1.50, 0.00, 0.08, 9.00, 36.00, -47.00),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Path2"]
+_data = {
+"points": PackedVector3Array(-0.45, -0.00, 0.90, 0.45, 0.00, -0.90, 9.50, 36.00, -36.00, -1.42, -0.00, 1.08, 1.42, 0.00, -1.08, 12.20, 36.00, -41.40, -2.63, -0.00, -0.07, 2.63, 0.00, 0.07, 18.00, 36.00, -42.50, -1.67, -0.00, -0.25, 1.67, 0.00, 0.25, 28.00, 36.00, -41.00),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Path3"]
+_data = {
+"points": PackedVector3Array(0.08, -0.00, 2.17, -0.08, 0.00, -2.17, 29.50, 36.00, -11.00, 0.58, -0.00, 4.17, -0.58, 0.00, -4.17, 29.00, 36.00, -24.00, 1.00, -0.00, 3.58, -1.00, 0.00, -3.58, 26.00, 36.00, -36.00, 0.50, -0.00, 1.58, -0.50, 0.00, -1.58, 23.00, 36.00, -45.50),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Path4"]
+_data = {
+"points": PackedVector3Array(-0.08, -0.00, -1.92, 0.08, 0.00, 1.92, 23.00, 36.00, -45.50, 0.42, -0.00, -3.58, -0.42, 0.00, 3.58, 23.50, 36.00, -34.00, 0.50, -0.00, -1.67, -0.50, 0.00, 1.67, 20.50, 36.00, -24.00),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Ring0"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -11.68, 0, 6.13, 0, 0, 0, 0, 0, 0, -10.81, 0, 7.43, 0, 0, 0, 0, 0, 0, -4.69, 0, 11.00, 0, 0, 0, 0, 0, 0, 7.92, 0, 11.00, 0, 0, 0, 0, 0, 0, 10.50, 0, 8.70, 0, 0, 0, 0, 0, 0, 11.61, 0, 6.83, 0, 0, 0, 0, 0, 0, 10.55, 0, 2.18, 0, 0, 0, 0, 0, 0, 10.50, 0, -6.30, 0, 0, 0, 0, 0, 0, 9.91, 0, -7.22, 0, 0, 0, 0, 0, 0, 4.02, 0, -12.50, 0, 0, 0, 0, 0, 0, 1.08, 0, -12.50, 0, 0, 0, 0, 0, 0, -3.23, 0, -10.58, 0, 0, 0, 0, 0, 0, -7.37, 0, -10.00, 0, 0, 0, 0, 0, 0, -10.00, 0, -6.87, 0, 0, 0, 0, 0, 0, -10.13, 0, 0.96, 0, 0, 0, 0, 0, 0, -11.68, 0, 6.13),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 16
+
+[sub_resource type="Curve3D" id="Ring1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -18.93, 0.8, 6.07, 0, 0, 0, 0, 0, 0, -15.01, 0.8, 11.96, 0, 0, 0, 0, 0, 0, -9.01, 0.8, 15.33, 0, 0, 0, 0, 0, 0, -6.86, 0.8, 17.00, 0, 0, 0, 0, 0, 0, 10.20, 0.8, 17.00, 0, 0, 0, 0, 0, 0, 15.19, 0.8, 12.57, 0, 0, 0, 0, 0, 0, 18.49, 0.8, 6.97, 0, 0, 0, 0, 0, 0, 17.23, 0.8, 4.74, 0, 0, 0, 0, 0, 0, 16.56, 0.8, 2.08, 0, 0, 0, 0, 0, 0, 16.50, 0.8, -8.06, 0, 0, 0, 0, 0, 0, 14.44, 0.8, -11.26, 0, 0, 0, 0, 0, 0, 9.37, 0.8, -15.49, 0, 0, 0, 0, 0, 0, 7.34, 0.8, -18.50, 0, 0, 0, 0, 0, 0, -0.90, 0.8, -18.50, 0, 0, 0, 0, 0, 0, -4.69, 0.8, -16.40, 0, 0, 0, 0, 0, 0, -9.86, 0.8, -16.00, 0, 0, 0, 0, 0, 0, -13.34, 0.8, -12.51, 0, 0, 0, 0, 0, 0, -16.00, 0.8, -8.80, 0, 0, 0, 0, 0, 0, -16.18, 0.8, 0.85, 0, 0, 0, 0, 0, 0, -17.14, 0.8, 3.63, 0, 0, 0, 0, 0, 0, -18.93, 0.8, 6.07),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 21
+
+[sub_resource type="Curve3D" id="Ring2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -21.85, 2.2, 1.78, 0, 0, 0, 0, 0, 0, -23.95, 2.2, 4.68, 0, 0, 0, 0, 0, 0, -23.87, 2.2, 7.45, 0, 0, 0, 0, 0, 0, -18.74, 2.2, 15.36, 0, 0, 0, 0, 0, 0, -11.14, 2.2, 19.90, 0, 0, 0, 0, 0, 0, -9.36, 2.2, 21.53, 0, 0, 0, 0, 0, 0, -8.04, 2.2, 21.99, 0, 0, 0, 0, 0, 0, 12.17, 2.2, 21.75, 0, 0, 0, 0, 0, 0, 19.16, 2.2, 15.64, 0, 0, 0, 0, 0, 0, 23.53, 2.2, 8.28, 0, 0, 0, 0, 0, 0, 23.94, 2.2, 6.89, 0, 0, 0, 0, 0, 0, 23.66, 2.2, 5.46, 0, 0, 0, 0, 0, 0, 22.09, 2.2, 3.36, 0, 0, 0, 0, 0, 0, 21.60, 2.2, 1.97, 0, 0, 0, 0, 0, 0, 21.50, 2.2, -8.65, 0, 0, 0, 0, 0, 0, 21.17, 2.2, -10.03, 0, 0, 0, 0, 0, 0, 18.09, 2.2, -14.72, 0, 0, 0, 0, 0, 0, 12.97, 2.2, -18.96, 0, 0, 0, 0, 0, 0, 10.95, 2.2, -22.56, 0, 0, 0, 0, 0, 0, 9.07, 2.2, -23.48, 0, 0, 0, 0, 0, 0, -2.01, 2.2, -23.48, 0, 0, 0, 0, 0, 0, -6.05, 2.2, -21.22, 0, 0, 0, 0, 0, 0, -10.98, 2.2, -20.99, 0, 0, 0, 0, 0, 0, -12.59, 2.2, -20.32, 0, 0, 0, 0, 0, 0, -17.16, 2.2, -15.75, 0, 0, 0, 0, 0, 0, -20.75, 2.2, -10.64, 0, 0, 0, 0, 0, 0, -21.10, 2.2, -0.03, 0, 0, 0, 0, 0, 0, -21.85, 2.2, 1.78),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 28
+
+[sub_resource type="Curve3D" id="Ring3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -25.50, 4, -1.18, 0, 0, 0, 0, 0, 0, -27.70, 4, 1.87, 0, 0, 0, 0, 0, 0, -28.47, 4, 4.54, 0, 0, 0, 0, 0, 0, -28.36, 4, 8.04, 0, 0, 0, 0, 0, 0, -27.24, 4, 10.74, 0, 0, 0, 0, 0, 0, -21.24, 4, 19.20, 0, 0, 0, 0, 0, 0, -13.72, 4, 23.60, 0, 0, 0, 0, 0, 0, -11.78, 4, 25.33, 0, 0, 0, 0, 0, 0, -9.16, 4, 26.37, 0, 0, 0, 0, 0, 0, 10.96, 4, 26.50, 0, 0, 0, 0, 0, 0, 13.98, 4, 25.86, 0, 0, 0, 0, 0, 0, 15.94, 4, 24.61, 0, 0, 0, 0, 0, 0, 22.78, 4, 18.31, 0, 0, 0, 0, 0, 0, 27.40, 4, 10.57, 0, 0, 0, 0, 0, 0, 28.37, 4, 7.82, 0, 0, 0, 0, 0, 0, 28.00, 4, 4.21, 0, 0, 0, 0, 0, 0, 26.02, 4, 1.10, 0, 0, 0, 0, 0, 0, 25.97, 4, -9.36, 0, 0, 0, 0, 0, 0, 25.17, 4, -12.09, 0, 0, 0, 0, 0, 0, 21.28, 4, -17.89, 0, 0, 0, 0, 0, 0, 16.12, 4, -22.19, 0, 0, 0, 0, 0, 0, 14.22, 4, -25.64, 0, 0, 0, 0, 0, 0, 12.42, 4, -27.05, 0, 0, 0, 0, 0, 0, 9.53, 4, -27.96, 0, 0, 0, 0, 0, 0, -3.25, 4, -27.84, 0, 0, 0, 0, 0, 0, -5.44, 4, -27.00, 0, 0, 0, 0, 0, 0, -7.36, 4, -25.53, 0, 0, 0, 0, 0, 0, -12.15, 4, -25.36, 0, 0, 0, 0, 0, 0, -15.44, 4, -23.80, 0, 0, 0, 0, 0, 0, -20.60, 4, -18.66, 0, 0, 0, 0, 0, 0, -24.87, 4, -12.45, 0, 0, 0, 0, 0, 0, -25.46, 4, -10.21, 0, 0, 0, 0, 0, 0, -25.50, 4, -1.18),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 33
+
+[node name="QuarryCut" type="Node3D"]
+script = ExtResource("1_map")
+spacing = 1.5
+roundness = 0.0
+stage = 3
+
+[node name="Shape" type="Node3D" parent="."]
+script = ExtResource("10_shape")
+swell = 0.0
+uneven = 0.0
+chance = 4
+greenery = 0.55
+
+[node name="Stream" type="Path3D" parent="."]
+curve = SubResource("Stream")
+script = ExtResource("11_stream")
+width = 3.4
+depth = 0.9
+
+[node name="Path" type="Path3D" parent="."]
+curve = SubResource("Path")
+script = ExtResource("12_path")
+
+[node name="Path2" type="Path3D" parent="."]
+curve = SubResource("Path2")
+script = ExtResource("12_path")
+
+[node name="Path3" type="Path3D" parent="."]
+curve = SubResource("Path3")
+script = ExtResource("12_path")
+
+[node name="Path4" type="Path3D" parent="."]
+curve = SubResource("Path4")
+script = ExtResource("12_path")
+
+[node name="LedgeRopes" type="Node3D" parent="."]
+script = ExtResource("3_ropes")
+
+[node name="PitFloor" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(-44.06, -81.21, -46, 7.94, -44.17, 37.24, -23.84, 39, 19.87, 40, 44.75, 37.33, 43, 18.04, 45, -14.07, 44.04, -81.17, 13.91, -83, -19.89, -83)
+depth = 4
+script = ExtResource("2_platform")
+kind = 1
+top = 0.0
+foot = -4.0
+roundness = 0.0
+
+[node name="Rim" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(20, 43, 48, 40, 46, 18, 48, -14, 47, -84, 14, -86, -20, -86, -47, -84, -49, 8, -47, 40, -24, 42, -3, 42.48, -3, 27, -14, 27, -14, 24.6, -21.09, 24.6, -24.8, 22.52, -33, 10.21, -33, -5, -33.5, -5, -33.5, -12, -26, -12, -21, -19, -14, -26, -7.5, -26, -7.5, -28.5, 16.5, -28.5, 16.5, -22.5, 22, -18, 26.5, -11, 26.5, 1, 33.5, 1, 33.5, 9.09, 26.13, 21.57, 15.52, 31, 14, 31, 14, 27, 3, 27, 3, 42.61)
+depth = 38
+script = ExtResource("2_platform")
+kind = 0
+top = 36.0
+foot = -2.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="Rim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 4, 0)
+script = ExtResource("5_climb")
+width = 4.2
+
+[node name="Climb1" type="Node3D" parent="Rim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.2, -12, 0)
+script = ExtResource("5_climb")
+width = 4.2
+
+[node name="WayIn" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-15.8, 18.4, -19.66, 22.54, -15.5, 24.88, -15.5, 28.5, -3, 28.5, -3, 44, 3, 44, 3, 28.5, 14.57, 28.5, 21.71, 22.15, 17.41, 18.62, 12.48, 23, -10, 23, -10, 21.66)
+depth = 14
+script = ExtResource("2_platform")
+kind = 1
+top = 12.0
+foot = -2.0
+roundness = 0.0
+
+[node name="LowWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-27.5, -2.5, -30.5, -2.5, -30.5, 9.45, -25.22, 17.37, -21.37, 13.23, -25, 7.79, -25, 3, -22, 3, -22, -10.72, -20.73, -12.5, -27.5, -12.48)
+depth = 14
+script = ExtResource("2_platform")
+kind = 1
+top = 12.0
+foot = -2.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="LowWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 5, 0)
+script = ExtResource("5_climb")
+width = 3
+
+[node name="LowEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(28, -6, 22.5, -6, 22.5, 5, 25.5, 5, 25.5, 6.91, 22.11, 12.65, 26.41, 16.18, 31, 8.41, 31, -0.5, 28, -0.5)
+depth = 14
+script = ExtResource("2_platform")
+kind = 1
+top = 12.0
+foot = -2.0
+roundness = 0.0
+
+[node name="HighWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(-35.5, -5, -34.5, -5, -34.5, 10.67, -25.85, 23.65, -24.15, 24.6, -14, 24.6, -14, 24, -22, 19.5, -29, 9, -29, -1, -26, -1, -26, -12, -24.57, -14, -35.5, -14)
+depth = 22
+script = ExtResource("2_platform")
+kind = 0
+top = 20.0
+foot = -2.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="HighWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 4, 0)
+script = ExtResource("5_climb")
+width = 4
+
+[node name="HighEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -2, 0)
+polygon = PackedVector2Array(16.09, 32.5, 27.3, 22.54, 35, 9.5, 35, 1, 29.5, 1, 29.5, 8, 23, 19, 14, 27, 14, 32.5)
+depth = 22
+script = ExtResource("2_platform")
+kind = 0
+top = 20.0
+foot = -2.0
+roundness = 0.0
+
+[node name="Cliff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 30, 0)
+polygon = PackedVector2Array(-47, -73, -34, -69, -20, -67, -8, -62, 4, -59, 13, -53, 31, -53, 38, -49, 47.5, -46, 47, -84, 14, -86, -20, -86, -47, -84)
+depth = 20
+script = ExtResource("2_platform")
+kind = 0
+top = 50.0
+foot = 30.0
+roundness = 0.0
+
+[node name="Bowl" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(14.38, 28, 23.78, 19.64, 30.5, 8.27, 30.5, 0, 27.5, 0, 27.5, -11.29, 22.76, -18.67, 17.5, -22.97, 17.5, -29.5, -8.5, -29.5, -8.5, -27, -14.41, -27, -21.77, -19.65, -27, -12.32, -27, -2, -30, -2, -30, 9.3, -22.7, 20.25, -15, 24.58, -15, 28)
+depth = 0.05
+script = ExtResource("8_area")
+kind = 1
+highest = 5.5
+roundness = 0.0
+
+[node name="Ring0" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("Ring0")
+script = ExtResource("9_seam")
+on_edges = false
+
+[node name="Ring1" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("Ring1")
+script = ExtResource("9_seam")
+on_edges = false
+
+[node name="Ring2" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("Ring2")
+script = ExtResource("9_seam")
+on_edges = false
+
+[node name="Ring3" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("Ring3")
+script = ExtResource("9_seam")
+on_edges = false
+
+[node name="Names" type="Node3D" parent="."]

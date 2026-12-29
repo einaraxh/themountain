@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_tools/cave_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://map_tools/cave_tunnel.gd" id="2_tunnel"]
+
+[sub_resource type="Curve3D" id="Way"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.333, -0.067, -4.667, 0, 0, 0, -1.329, 0.133, 4.484, 1.399, -0.14, -4.721, 1, -0.2, -14, -3.565, 0.285, 3.387, 3.463, -0.277, -3.29, 8, -0.8, -27, -4.166, 0.3, 2.333, 4.193, -0.302, -2.348, 21, -1.8, -33, -2.828, 0.247, 3.889, 2.853, -0.25, -3.923, 33, -2.6, -41, -0.173, 0.208, 4.85, 0.17, -0.204, -4.769, 37, -3.2, -55, 2.271, 0.28, 4.193, -2.247, -0.277, -4.148, 34, -3.8, -69, 3.946, 0.377, 2.573, -3.891, -0.372, -2.537, 24, -4.8, -79, 3.967, 0.379, 2.415, -3.828, -0.366, -2.33, 11, -6, -84, 2.077, 0.242, 3.981, -2.178, -0.254, -4.175, 1, -7, -93, -0.54, 0.072, 4.684, 0.497, -0.066, -4.304, -1, -7.4, -107, -1.667, 0, 4, 0, 0, 0, 4, -7.4, -119),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
+[node name="TorchCave" type="Node3D"]
+script = ExtResource("1_map")
+blend = 2.5
+
+[node name="Corridor" type="Path3D" parent="."]
+curve = SubResource("Way")
+script = ExtResource("2_tunnel")
+sizes = PackedVector2Array(7, 5.6, 6.6, 5.4, 6.4, 5.2, 6.4, 5.4, 7.5, 5.8, 12, 8, 9, 6.6, 6.2, 5.2, 6, 5, 6.6, 5.4, 7, 5.6, 8, 6.2)
+wander = 3.0
+squeeze = 0.6
+roughness = 0.9
+niches = 6.0
+rubble = 1.0
+chance = 3

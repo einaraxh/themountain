@@ -1,0 +1,325 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_tools/platform_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://map_tools/map_platform.gd" id="2_platform"]
+[ext_resource type="Script" path="res://map_tools/ledge_ropes.gd" id="3_ropes"]
+[ext_resource type="Script" path="res://map_tools/map_ramp.gd" id="4_ramp"]
+[ext_resource type="Script" path="res://map_tools/map_climb.gd" id="5_climb"]
+[ext_resource type="Script" path="res://map_tools/map_slopes.gd" id="6_slopes"]
+[ext_resource type="Script" path="res://map_tools/map_half_ledge.gd" id="7_half"]
+[ext_resource type="Script" path="res://map_tools/base_ropes.gd" id="8_bases"]
+[ext_resource type="Script" path="res://map_tools/map_stream.gd" id="9_stream"]
+[ext_resource type="Script" path="res://map_tools/map_area.gd" id="10_area"]
+[ext_resource type="Script" path="res://map_tools/map_seam.gd" id="11_seam"]
+[ext_resource type="Script" path="res://map_tools/map_shape.gd" id="12_shape"]
+[ext_resource type="Script" path="res://map_tools/map_path.gd" id="13_path"]
+
+[sub_resource type="Curve3D" id="Stream"]
+_data = {
+"points": PackedVector3Array(-1, 0, -8, 1, 0, 8, -4, 4, -60, 0, 0, -8, 0, 0, 8, 0, 4, -28, 0, 0, -6, 0, 0, 6, 1, 4, -9, 0, 0, -8, 0, 0, 8, 0, 4, 8, 0, 0, -6, 0, 0, 6, 3, 4, 27, 0, 0, -5, 0, 0, 5, 1, 4, 40, 2, 0, -5, -2, 0, 5, -3, 4, 56),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 7
+
+[sub_resource type="Curve3D" id="Path"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 3, 0, -3, 26, 0, 37, -2, 0, 5, 2, 0, -5, 34, 0, 22, -1, 0, 7, 1, 0, -7, 37, 0, 6, -1.5, 0, 5, 0, 0, 0, 42.5, 0, -11),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="SlopeUpper"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -11, 8, 7.6, 0, 0, 0, 0, 0, 0, 11, 8, 7.6),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="HillCrest"]
+_data = {
+"points": PackedVector3Array(-2, 0, -4, 2, 0, 4, 49, 6.4, 20, -3, 0, -2, 3, 0, 2, 58, 6.0, 26),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Bluff" type="Node3D"]
+script = ExtResource("1_map")
+spacing = 1.5
+
+[node name="LedgeRopes" type="Node3D" parent="."]
+script = ExtResource("3_ropes")
+
+[node name="Slopes" type="Node3D" parent="."]
+script = ExtResource("6_slopes")
+foot_width = 9.5
+
+[node name="Shape" type="Node3D" parent="."]
+script = ExtResource("12_shape")
+
+[node name="BaseRopes" type="Node3D" parent="."]
+script = ExtResource("8_bases")
+
+[node name="Stream" type="Path3D" parent="."]
+curve = SubResource("Stream")
+script = ExtResource("9_stream")
+width = 6.0
+depth = 1.0
+
+[node name="Path" type="Path3D" parent="."]
+curve = SubResource("Path")
+script = ExtResource("13_path")
+
+[node name="Ground" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-74, 56, 74, 56, 74, -60, -74, -60)
+depth = 4
+script = ExtResource("2_platform")
+kind = 0
+top = 4.0
+foot = 0.0
+roundness = 0.0
+
+[node name="Lower" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(-35, -60, -37, -20, -29, 4, -12, 8, 12, 8, 29, 4, 41, -12, 41, -60)
+depth = 7
+script = ExtResource("2_platform")
+kind = 0
+top = 8.0
+foot = 1.0
+
+[node name="Ramp" type="Node3D" parent="Lower"]
+script = ExtResource("4_ramp")
+
+[node name="Lower" type="Marker3D" parent="Lower/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, -14, 0)
+
+[node name="Upper" type="Marker3D" parent="Lower/Ramp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, -38, 0)
+
+[node name="Middle" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-31, -60, -32, -30, -25, -12, -8, -9, 9, -9, 23, -13, 31, -28, 30, -60)
+depth = 7
+script = ExtResource("2_platform")
+kind = 0
+top = 10.0
+foot = 3.0
+
+[node name="High" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 6, 0)
+polygon = PackedVector2Array(-26, -60, -28, -38, -19, -26, -6, -28, 7, -28, 17, -24, 27, -34, 25, -60)
+depth = 20
+script = ExtResource("2_platform")
+kind = 0
+top = 26.0
+foot = 6.0
+
+[node name="Climb" type="Node3D" parent="High"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -25.4, 0)
+script = ExtResource("5_climb")
+width = 6.0
+
+[node name="Slope" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-26, 5, -25, 20, -12, 28, 12, 28, 25, 20, 26, 5, 12, 3, -12, 3)
+depth = 0.05
+script = ExtResource("10_area")
+kind = 0
+roundness = 0.6
+
+[node name="Upper" type="Path3D" parent="Slope"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("SlopeUpper")
+script = ExtResource("11_seam")
+
+[node name="Terrace" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(-72, -60, -73, -18, -66, -11, -48, -11, -43, -18, -42, -60)
+depth = 7
+script = ExtResource("2_platform")
+kind = 0
+top = 8.0
+foot = 1.0
+
+[node name="Half" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-69, -16, -68, -3.5, -46, -3.5, -46, -16)
+depth = 3
+script = ExtResource("2_platform")
+kind = 0
+top = 6.0
+foot = 3.0
+to_be_smoothed = true
+
+[node name="HalfLedge" type="Node3D" parent="Half"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, -5, 0)
+script = ExtResource("7_half")
+length = 2
+fade = 3
+
+[node name="Shelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-70, -60, -71, -40, -66, -29, -50, -29, -45, -40, -45, -60)
+depth = 13
+script = ExtResource("2_platform")
+kind = 0
+top = 16.0
+foot = 3.0
+
+[node name="Climb" type="Node3D" parent="Shelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, -29, 0)
+script = ExtResource("5_climb")
+width = 4.0
+
+[node name="Cracked" type="Node3D" parent="Shelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, -29, 0)
+script = ExtResource("5_climb")
+width = 5.0
+loose = true
+
+[node name="Crag" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(50, -60, 51, -49, 55, -46, 57, -38, 65, -36, 70, -40, 69, -47, 72, -52, 71, -60)
+depth = 29
+script = ExtResource("2_platform")
+kind = 1
+top = 32.0
+foot = 3.0
+roundness = 0.5
+
+[node name="KnobWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-73, -20, -73, -6, -70, 2, -64, 2, -61, -8, -64, -20)
+depth = 10
+script = ExtResource("2_platform")
+kind = 1
+top = 13.0
+foot = 3.0
+
+[node name="KnobEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-50, -20, -52, -8, -49, 2, -42, 2, -38, -8, -41, -20)
+depth = 9
+script = ExtResource("2_platform")
+kind = 1
+top = 12.0
+foot = 3.0
+
+[node name="Knob" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(52, -22, 53, -13, 59, -9, 65, -13, 66, -22, 59, -26)
+depth = 8
+script = ExtResource("2_platform")
+kind = 1
+top = 11.0
+foot = 3.0
+
+[node name="Hill" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(44, 8, 38, 20, 42, 34, 54, 40, 67, 32, 68, 16, 58, 7)
+depth = 0.05
+script = ExtResource("10_area")
+kind = 0
+
+[node name="Crest" type="Path3D" parent="Hill"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("HillCrest")
+script = ExtResource("11_seam")
+
+[node name="Step" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-52, 30, -51, 38, -43, 39, -40, 32, -44, 27)
+depth = 1.5
+script = ExtResource("2_platform")
+kind = 1
+top = 4.5
+foot = 3.0
+
+[node name="Jump" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-38, 29, -39, 37, -32, 40, -27, 34, -30, 28)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 5.0
+foot = 3.0
+
+[node name="Block" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-25, 30, -26, 41, -16, 43, -12, 37, -14, 31)
+depth = 3
+script = ExtResource("2_platform")
+kind = 1
+top = 6.0
+foot = 3.0
+
+[node name="IslandWest" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(-19, 33, -18, 42, -9, 43, -6, 38, -9, 33)
+depth = 5
+script = ExtResource("2_platform")
+kind = 1
+top = 8.0
+foot = 3.0
+
+[node name="IslandEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(12, 33, 10, 38, 13, 43, 21, 42, 23, 36, 19, 32)
+depth = 5
+script = ExtResource("2_platform")
+kind = 1
+top = 8.0
+foot = 3.0
+
+[node name="Bridge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 7.2, 0)
+polygon = PackedVector2Array(-10, 36, -10, 40, 14, 40, 14, 36)
+depth = 0.7999999999999998
+script = ExtResource("2_platform")
+kind = 1
+top = 8.0
+foot = 7.2
+roundness = 0.0
+
+[node name="Names" type="Node3D" parent="."]
+
+[node name="Waterfall" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -34)
+
+[node name="Climb" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -29)
+
+[node name="River slope" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 16)
+
+[node name="Ramp" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 0, -25)
+
+[node name="Slope with half ledge" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 0, -9)
+
+[node name="Low climb" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -33)
+
+[node name="Cracked climb" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53, 0, -33)
+
+[node name="Crag" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, -46)
+
+[node name="Hill" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0, 22)
+
+[node name="Step" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, 33)
+
+[node name="Jump" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, 34)
+
+[node name="Grab" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 36)
+
+[node name="Bridge" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 38)
+

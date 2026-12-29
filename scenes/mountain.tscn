@@ -1,0 +1,407 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_0xx46"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="2_xpq3o"]
+[ext_resource type="Script" path="res://scripts/cliff.gd" id="3_efrxj"]
+[ext_resource type="Script" path="res://scripts/ledge.gd" id="4_gqww1"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="5_efrxj"]
+[ext_resource type="Shader" path="res://shaders/valley.gdshader" id="5_hr2jt"]
+[ext_resource type="Script" path="res://scripts/valley.gd" id="6_oi8l3"]
+[ext_resource type="Shader" path="res://shaders/clouds.gdshader" id="7_euwbe"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="9_gqww1"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="10_hr2jt"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="11_oi8l3"]
+[ext_resource type="Script" path="res://scripts/motes.gd" id="13_motes"]
+[ext_resource type="Script" path="res://scripts/loose_rock.gd" id="14_loose"]
+[ext_resource type="PackedScene" path="res://scenes/boulder.tscn" id="boulder"]
+[ext_resource type="PackedScene" path="res://scenes/wild_goat.tscn" id="wild_goat"]
+[ext_resource type="Script" path="res://scripts/background_sound.gd" id="background_sound"]
+[ext_resource type="AudioStream" path="res://sounds/ledge_climb.ogg" id="ledge_climb"]
+[ext_resource type="AudioStream" path="res://sounds/snowy_wind.ogg" id="snowy_wind"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6e1w7"]
+shader = ExtResource("2_xpq3o")
+shader_parameter/zenith = null
+shader_parameter/mid = null
+shader_parameter/horizon = null
+shader_parameter/haze = null
+
+[sub_resource type="Sky" id="Sky_ooty6"]
+sky_material = SubResource("ShaderMaterial_6e1w7")
+
+[sub_resource type="Environment" id="Environment_irifh"]
+background_mode = 2
+sky = SubResource("Sky_ooty6")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.74, 0.95, 1)
+ambient_light_energy = 0.5
+ssao_enabled = true
+ssao_radius = 1.5
+ssao_intensity = 1.5
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.8, 0.87, 0.95, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_height = -8.0
+fog_height_density = 0.055
+fog_depth_curve = 1.0
+fog_depth_begin = 25.0
+fog_depth_end = 160.0
+
+[sub_resource type="Curve3D" id="Curve3D_wydoo"]
+_data = {
+"points": PackedVector3Array(-0.7892024, -0.046161335, 0.50685626, 0.7892024, 0.046161335, -0.50685626, 24.323294, -5, 38.925407, -1.4006103, -0.16520898, 1.2202257, 1.4006103, 0.16520898, -1.2202257, 29.058508, -4.723032, 35.88427, -1.2410663, -0.281827, 1.3959751, 1.2410663, 0.281827, -1.3959751, 32.726955, -4.008746, 31.604053, -1.1700102, -0.34013602, 1.4426838, 1.1700102, 0.34013602, -1.4426838, 36.504906, -3.03207, 27.508419, -0.8489736, -0.34013605, 1.6417996, 0.8489736, 0.34013605, -1.6417996, 39.747017, -1.9679301, 22.94795, -0.6553669, -0.281827, 1.7371894, 0.6553669, 0.281827, -1.7371894, 41.598747, -0.9912537, 17.657621, -0.589112, -0.16520895, 1.7515316, 0.589112, 0.16520895, -1.7515316, 43.67922, -0.27696794, 12.524814, -0.24236679, -0.046161324, 0.89606375, 0.24236679, 0.046161324, -0.89606375, 45.13342, 0, 7.1484313),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[sub_resource type="Curve3D" id="Curve3D_3yeag"]
+_data = {
+"points": PackedVector3Array(0.07863299, -0.025065104, 0.9472496, -0.07863299, 0.025065104, -0.9472496, 44.790627, 7, -3.1320658, 0.42534065, -0.091145836, 1.8334612, -0.42534065, 0.091145836, -1.8334612, 44.31883, 7.1503906, -8.815563, 0.6619873, -0.1595052, 1.7742456, -0.6619873, 0.1595052, -1.7742456, 42.238583, 7.546875, -14.132833, 0.7463646, -0.20052083, 1.7315091, -0.7463646, 0.20052083, -1.7315091, 40.346905, 8.107422, -19.461037, 1.0825615, -0.2141927, 1.5327336, -1.0825615, 0.2141927, -1.5327336, 37.760395, 8.75, -24.521887, 1.269659, -0.20052083, 1.3954693, -1.269659, 0.20052083, -1.3954693, 33.851536, 9.392578, -28.657438, 1.3266993, -0.1595052, 1.32966, -1.3266993, 0.1595052, -1.32966, 30.14244, 9.953125, -32.894703, 1.5622206, -0.091145836, 1.0277208, -1.5622206, 0.091145836, -1.0277208, 25.89134, 10.349609, -36.6354, 0.8537038, -0.025065104, 0.40427145, -0.8537038, 0.025065104, -0.40427145, 20.769117, 10.5, -39.061028),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 9
+
+[sub_resource type="Curve3D" id="Curve3D_ry1e1"]
+_data = {
+"points": PackedVector3Array(0.1248703, 0, 0.25237307, -0.1248703, 0, -0.25237307, 34.339394, 16.2, -24.494051, 0.376887, 0, 0.4037746, -0.376887, 0, -0.4037746, 33.59017, 16.2, -26.00829, 0.2520167, 0, 0.15140152, -0.2520167, 0, -0.15140152, 32.07807, 16.2, -26.916698),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_1a6lm"]
+_data = {
+"points": PackedVector3Array(0.63623077, -0.026000023, 0.645498, -0.63623077, 0.026000023, -0.645498, 31.003546, 23, -29.939775, 1.4345436, -0.08799998, 1.0774775, -1.4345436, 0.08799998, -1.0774775, 27.186161, 23.156, -33.812763, 1.5698471, -0.13599999, 0.8924236, -1.5698471, 0.13599999, -0.8924236, 22.396284, 23.528, -36.40464, 1.6004268, -0.13599999, 0.8208669, -1.6004268, 0.13599999, -0.8208669, 17.767078, 23.972, -39.167305, 1.727059, -0.08799998, 0.47116217, -1.727059, 0.08799998, -0.47116217, 12.793723, 24.344, -41.32984, 0.8981665, -0.026000023, 0.11073939, -0.8981665, 0.026000023, -0.11073939, 7.404724, 24.5, -41.994278),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pmum1"]
+albedo_color = Color(0.36, 0.38, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24cru"]
+albedo_color = Color(0.36, 0.38, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5xsun"]
+albedo_color = Color(0.36, 0.38, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vdho"]
+albedo_color = Color(0.05, 0.06, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7ftn"]
+albedo_color = Color(1, 0.65, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.15, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_euwbe"]
+size = Vector3(1.6, 2.4, 0.7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0n42y"]
+render_priority = 0
+shader = ExtResource("5_hr2jt")
+shader_parameter/haze = null
+shader_parameter/haze_distance = null
+shader_parameter/sun_direction = null
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_do8h8"]
+frequency = 0.008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pd780"]
+noise = SubResource("FastNoiseLite_do8h8")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_isyhs"]
+render_priority = 0
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 20.0
+shader_parameter/open_radius = 110.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 0.6
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7wylw"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_imyre"]
+render_priority = -1
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 35.0
+shader_parameter/open_radius = 150.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 0.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8ecf1"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0vbx2"]
+render_priority = -2
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 45.0
+shader_parameter/open_radius = 190.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5d3qh"]
+size = Vector2(1400, 1400)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q0k7v"]
+render_priority = -3
+shader = ExtResource("7_euwbe")
+shader_parameter/noise = SubResource("NoiseTexture2D_pd780")
+shader_parameter/tint = null
+shader_parameter/shade = null
+shader_parameter/drift = null
+shader_parameter/noise_scale = null
+shader_parameter/solid_radius = 60.0
+shader_parameter/open_radius = 230.0
+shader_parameter/end_radius = null
+shader_parameter/opacity = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4kqcu"]
+size = Vector2(1400, 1400)
+
+[node name="Mountain" type="Node3D" unique_id=503673779]
+script = ExtResource("1_0xx46")
+shortcut_scene = "res://scenes/mine.tscn"
+shortcut_marker = &"FromMountain"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1730700230]
+environment = SubResource("Environment_irifh")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1827866365]
+transform = Transform3D(-0.7880108, -0.3618767, 0.49808058, 0, 0.809017, 0.58778524, -0.61566144, 0.4631811, -0.6375141, 0, 0, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_blur = 0.6
+directional_shadow_max_distance = 140.0
+
+[node name="Cliff" type="Node3D" parent="." unique_id=633533055 groups=["climbable"]]
+script = ExtResource("3_efrxj")
+
+[node name="Ledges" type="Node3D" parent="." unique_id=780854098]
+
+[node name="LowerPath" type="Path3D" parent="Ledges" unique_id=79718559 groups=["climbable"]]
+curve = SubResource("Curve3D_wydoo")
+script = ExtResource("4_gqww1")
+shape_seed = 3
+
+[node name="UpperLedge" type="Path3D" parent="Ledges" unique_id=1393331798 groups=["climbable"]]
+curve = SubResource("Curve3D_3yeag")
+script = ExtResource("4_gqww1")
+width = 3.6
+face_depth = 90.0
+shape_seed = 5
+
+[node name="Breather" type="Path3D" parent="Ledges" unique_id=310607749 groups=["climbable"]]
+curve = SubResource("Curve3D_ry1e1")
+script = ExtResource("4_gqww1")
+width = 1.8
+face_depth = 7.0
+taper = 0.0
+undercut = 0.42
+roughness = 0.15
+shape_seed = 9
+
+[node name="HighShelf" type="Path3D" parent="Ledges" unique_id=251073667 groups=["climbable"]]
+curve = SubResource("Curve3D_1a6lm")
+script = ExtResource("4_gqww1")
+face_depth = 11.0
+taper = 0.0
+undercut = 0.42
+shape_seed = 11
+
+[node name="LooseRock" type="Node3D" parent="."]
+transform = Transform3D(-0.649448, 0, 0.760406, 0, 1, 0, -0.760406, 0, -0.649448, 31.5568, 17.5, -26.9521)
+script = ExtResource("14_loose")
+size = Vector2(15, 10.2)
+
+[node name="Doorway" type="Node3D" parent="." unique_id=1396222770]
+transform = Transform3D(-0.9612617, 0, 0.27563736, 0, 1, 0, -0.27563736, 0, -0.9612617, 10.791203, 24.5, -37.633396)
+
+[node name="PostLeft" type="CSGBox3D" parent="Doorway" unique_id=836847467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.2, 0)
+use_collision = true
+size = Vector3(0.6, 2.6, 1.2)
+material = SubResource("StandardMaterial3D_pmum1")
+
+[node name="PostRight" type="CSGBox3D" parent="Doorway" unique_id=928956143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.2, 0)
+use_collision = true
+size = Vector3(0.6, 2.6, 1.2)
+material = SubResource("StandardMaterial3D_24cru")
+
+[node name="Lintel" type="CSGBox3D" parent="Doorway" unique_id=1785067004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+use_collision = true
+size = Vector3(3.4, 0.6, 1.5)
+material = SubResource("StandardMaterial3D_5xsun")
+
+[node name="Dark" type="CSGBox3D" parent="Doorway" unique_id=790692375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.1)
+use_collision = true
+size = Vector3(1.7, 2.6, 0.9)
+material = SubResource("StandardMaterial3D_2vdho")
+
+[node name="Lantern" type="CSGBox3D" parent="Doorway" unique_id=2048295345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2.2, 0.75)
+size = Vector3(0.25, 0.35, 0.25)
+material = SubResource("StandardMaterial3D_b7ftn")
+
+[node name="LanternLight" type="OmniLight3D" parent="Doorway" unique_id=1446807058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2.1, 1.3)
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 2.5
+omni_range = 7.0
+
+[node name="Door" type="Area3D" parent="Doorway" unique_id=803239609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.65)
+script = ExtResource("5_efrxj")
+scene = "res://scenes/mine.tscn"
+marker = &"FromMountain"
+
+[node name="Shape" type="CollisionShape3D" parent="Doorway/Door" unique_id=1882172510]
+shape = SubResource("BoxShape3D_euwbe")
+
+[node name="Valley" type="MeshInstance3D" parent="." unique_id=849272906]
+material_override = SubResource("ShaderMaterial_0n42y")
+cast_shadow = 0
+script = ExtResource("6_oi8l3")
+
+[node name="Clouds" type="Node3D" parent="." unique_id=752767743]
+
+[node name="Sheet1" type="MeshInstance3D" parent="Clouds" unique_id=1386957000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+material_override = SubResource("ShaderMaterial_isyhs")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_7wylw")
+
+[node name="Sheet2" type="MeshInstance3D" parent="Clouds" unique_id=425106978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -42, 0)
+material_override = SubResource("ShaderMaterial_imyre")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_8ecf1")
+
+[node name="Sheet3" type="MeshInstance3D" parent="Clouds" unique_id=1466635990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -56, 0)
+material_override = SubResource("ShaderMaterial_0vbx2")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_5d3qh")
+
+[node name="Sheet4" type="MeshInstance3D" parent="Clouds" unique_id=1098259694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -72, 0)
+material_override = SubResource("ShaderMaterial_q0k7v")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_4kqcu")
+
+[node name="Snow" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("13_motes")
+size = 0.035
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ledge_climb")
+volume_db = -10.0
+bus = &"Music"
+script = ExtResource("background_sound")
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("snowy_wind")
+volume_db = -8.0
+bus = &"Ambience"
+script = ExtResource("background_sound")
+fade_in = 1.5
+
+[node name="Player" parent="." unique_id=1023876088 instance=ExtResource("9_gqww1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.47549, -2.6, 33.93577)
+
+[node name="CameraRig" parent="." unique_id=156842201 node_paths=PackedStringArray("player") instance=ExtResource("10_hr2jt")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." unique_id=1762914585 instance=ExtResource("11_oi8l3")]
+
+[node name="Arrivals" type="Node3D" parent="." unique_id=290711941]
+
+[node name="Start" type="Marker3D" parent="Arrivals" unique_id=1185200915]
+transform = Transform3D(0.64278764, 0, -0.7660444, 0, 1, 0, 0.7660444, 0, 0.64278764, 28.47549, -2.6, 33.93577)
+
+[node name="FromMine" type="Marker3D" parent="Arrivals" unique_id=165187429]
+transform = Transform3D(-0.2756372, 0, -0.96126175, 0, 1, 0, 0.96126175, 0, -0.2756372, 11.397605, 25.4, -39.748173)
+
+[node name="ClimbTips" type="Node3D" parent="." unique_id=1177662821]
+
+[node name="Chasm" type="Marker3D" parent="ClimbTips" unique_id=566706287 groups=["climb_tips"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.55, 1.5, 7.55)
+
+[node name="UpperLedge" type="Marker3D" parent="ClimbTips" unique_id=1690639452 groups=["climb_tips"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.41, 10.6, -23.4)
+
+[node name="Boulders" type="Node3D" parent="."]
+
+[node name="Boulder1" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.7202061, 0, 0.6937602, 0, 1, 0, -0.6937602, 0, -0.7202061, 34.932053, 23.30619, -17.47683)
+width = 1.45
+shape_seed = 7
+
+[node name="Boulder2" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.06326002, 0, 0.9979971, 0, 1, 0, -0.9979971, 0, -0.06326002, 36.99554, 25.243355, -12.086049)
+width = 1.1
+shape_seed = 14
+
+[node name="Boulder3" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.55467355, 0, 0.83206797, 0, 1, 0, -0.83206797, 0, -0.55467355, 38.69953, 20.86753, -10.262822)
+width = 1.35
+shape_seed = 21
+
+[node name="Boulder4" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.69760245, 0, 0.7164851, 0, 1, 0, -0.7164851, 0, -0.69760245, 36.949474, 13.317326, -17.743458)
+width = 1.25
+shape_seed = 28
+
+[node name="Boulder5" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.1566994, 0, 0.98764634, 0, 1, 0, -0.98764634, 0, -0.1566994, 38.18684, 18.157866, -14.488359)
+width = 1.45
+shape_seed = 35
+
+[node name="Boulder6" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.35353202, 0, 0.9354225, 0, 1, 0, -0.9354225, 0, -0.35353202, 34.88742, 17.852257, -19.258923)
+width = 1.1
+shape_seed = 42
+
+[node name="Boulder7" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.1566994, 0, 0.98764634, 0, 1, 0, -0.98764634, 0, -0.1566994, 38.81044, 12.817253, -12.846798)
+width = 1.35
+shape_seed = 49
+
+[node name="Boulder8" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.26481938, 0, 0.96429807, 0, 1, 0, -0.96429807, 0, -0.26481938, 39.163074, 23.468054, -7.9135017)
+width = 1.25
+shape_seed = 56
+
+[node name="Boulder9" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.38406953, 0, 0.9233042, 0, 1, 0, -0.9233042, 0, -0.38406953, 37.413315, 21.562965, -15.3604765)
+width = 1.45
+shape_seed = 63
+
+[node name="Boulder10" parent="Boulders" instance=ExtResource("boulder")]
+transform = Transform3D(-0.26606727, 0, 0.9639545, 0, 1, 0, -0.9639545, 0, -0.26606727, 39.537903, 13.903175, -9.34865)
+width = 1.1
+shape_seed = 70
+
+[node name="WildGoat" parent="." instance=ExtResource("wild_goat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.932053, 23.30619, -17.47683)

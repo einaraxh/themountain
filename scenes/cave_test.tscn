@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cave_viewer.gd" id="1_shore"]
+[ext_resource type="Script" path="res://scripts/cave_land.gd" id="2_land"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://maps/cave_test.tscn" id="7_map"]
+[ext_resource type="Script" path="res://scripts/round_shadow.gd" id="8_shadow"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 1
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 1.25
+fog_mode = 1
+fog_light_color = Color(0.76, 0.8, 0.82, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 160.0
+fog_depth_end = 900.0
+
+[node name="CaveTest" type="Node3D"]
+script = ExtResource("1_shore")
+start_distance = 220.0
+start_focus = Vector3(0, 20, -90)
+on_foot = true
+start_place = Vector3(3, 40, 22)
+start_turn = 5.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2_land")
+words = "The cave engine, stage 1: one curve for the tunnel, a room with a floor, and a pit
+Ropes: red cliff, blue climb. Brown is the floor, grey the skin of the cave
+J hides the outside. K hides ropes. H hides the lines round the triangles"
+pit_level = 4.0
+
+[node name="Cave" parent="Land" instance=ExtResource("7_map")]
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3)
+step_height = 0.5
+
+[node name="RoundShadow" type="MeshInstance3D" parent="Player"]
+script = ExtResource("8_shadow")
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

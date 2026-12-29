@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/spider.gd" id="1_c7em6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_algeo"]
+radius = 0.34
+
+[node name="Spider" type="CharacterBody3D" unique_id=1434854448]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_c7em6")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1331691577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+shape = SubResource("SphereShape3D_algeo")
+
+[node name="Visual" type="Node3D" parent="." unique_id=904069077]

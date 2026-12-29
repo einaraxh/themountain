@@ -1,0 +1,487 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/axe_model.gd" id="axe_model"]
+[ext_resource type="Script" path="res://scripts/shotgun.gd" id="7_shotg"]
+[ext_resource type="Script" path="res://scripts/axe.gd" id="8_axe"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" path="res://scripts/blunderbuss.gd" id="2_qhqgy"]
+[ext_resource type="Script" path="res://scripts/hammer.gd" id="3_dqkch"]
+[ext_resource type="Script" path="res://scripts/harness_line.gd" id="4_qlg0r"]
+[ext_resource type="Script" path="res://scripts/zip_tool.gd" id="5_zipto"]
+[ext_resource type="Script" path="res://scripts/son.gd" id="6_sonny"]
+
+[ext_resource type="Script" path="res://scripts/pickaxe.gd" id="9_pick"]
+[ext_resource type="Script" path="res://scripts/hands.gd" id="10_hands"]
+[ext_resource type="Script" path="res://scripts/nail_mark.gd" id="11_mark"]
+[ext_resource type="PackedScene" path="res://scenes/dwarf.tscn" id="12_dwarf"]
+[ext_resource type="PackedScene" path="res://scenes/son_figure.tscn" id="13_sonfig"]
+[ext_resource type="Script" path="res://scripts/pump_shotgun.gd" id="13_pump"]
+[ext_resource type="Script" path="res://scripts/profile_mesh.gd" id="16_prof"]
+[ext_resource type="AudioStream" path="res://sounds/pump_shot.wav" id="14_pshot"]
+[ext_resource type="AudioStream" path="res://sounds/pump_rack.wav" id="15_prack"]
+[ext_resource type="Script" path="res://scripts/bait.gd" id="16_bait"]
+[ext_resource type="Script" path="res://scripts/catch_mark.gd" id="17_catch"]
+
+[ext_resource type="Script" path="res://scripts/lantern_tool.gd" id="18_lantern"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pumpdark"]
+albedo_color = Color(0.17, 0.175, 0.2, 1)
+metallic = 0.3
+roughness = 0.55
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pumpbarrel"]
+top_radius = 0.031
+bottom_radius = 0.031
+height = 0.84
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pumptube"]
+top_radius = 0.027
+bottom_radius = 0.027
+height = 0.84
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pumpcap"]
+top_radius = 0.033
+bottom_radius = 0.033
+height = 0.05
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pumpslide"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.3
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pumpclamp"]
+size = Vector3(0.05, 0.1, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pumpsight"]
+size = Vector3(0.012, 0.025, 0.02)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ckq13"]
+radius = 0.36
+height = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dqkch"]
+albedo_color = Color(0.3, 0.31, 0.35, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qlg0r"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.62
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tuyoq"]
+top_radius = 0.15
+bottom_radius = 0.05
+height = 0.24
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fjrip"]
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.05
+radial_segments = 8
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_smehm"]
+albedo_color = Color(0.42, 0.26, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ur7pv"]
+size = Vector3(0.09, 0.14, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tuyoq"]
+albedo_color = Color(0.55, 0.13, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_smehm"]
+top_radius = 0.03
+bottom_radius = 0.035
+height = 0.6
+radial_segments = 6
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ur7pv"]
+albedo_color = Color(0.3, 0.31, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y4r1p"]
+size = Vector3(0.14, 0.15, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v2ag"]
+albedo_color = Color(0.78, 0.62, 0.38, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_jej6c"]
+inner_radius = 0.1
+outer_radius = 0.19
+rings = 12
+ring_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_axe"]
+top_radius = 0.028
+bottom_radius = 0.034
+height = 0.85
+radial_segments = 6
+rings = 0
+
+[sub_resource type="PrismMesh" id="PrismMesh_pick"]
+size = Vector3(0.12, 0.46, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lanternglass"]
+albedo_color = Color(1, 0.65, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.25, 1)
+emission_energy_multiplier = 2.5
+disable_fog = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lanternglass"]
+top_radius = 0.1
+bottom_radius = 0.115
+height = 0.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lanternroof"]
+top_radius = 0.06
+bottom_radius = 0.165
+height = 0.09
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lanternfoot"]
+top_radius = 0.145
+bottom_radius = 0.16
+height = 0.07
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_lanternbar"]
+size = Vector3(0.034, 0.21, 0.034)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lanterngrip"]
+size = Vector3(0.23, 0.04, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lanternpost"]
+size = Vector3(0.032, 0.15, 0.04)
+
+[node name="Player" type="CharacterBody3D" unique_id=1023876088]
+collision_mask = 5
+script = ExtResource("1_g2els")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=686786987]
+shape = SubResource("CapsuleShape3D_ckq13")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1671238909]
+
+[node name="Dwarf" parent="Visual" unique_id=815178001 instance=ExtResource("12_dwarf")]
+
+[node name="Son" type="Node3D" parent="Visual" unique_id=1713892128 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.4)
+script = ExtResource("6_sonny")
+player = NodePath("../..")
+
+[node name="Figure" parent="Visual/Son" instance=ExtResource("13_sonfig")]
+
+[node name="Blunderbuss" type="Node3D" parent="Visual" unique_id=992578037 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.02, -0.12)
+script = ExtResource("2_qhqgy")
+player = NodePath("../..")
+title = "Blunderbuss"
+shot_range = 7.0
+recoil = 9.0
+air_recoil = 10.5
+air_lift = 3.5
+view_kick = 9.0
+ammo_name = "powder"
+reload_time = 3.2
+start_ammo = 3
+max_ammo = 6
+
+[node name="Barrel" type="MeshInstance3D" parent="Visual/Blunderbuss" unique_id=461543391]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.03, -0.38)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_qlg0r")
+
+[node name="Bell" type="MeshInstance3D" parent="Visual/Blunderbuss" unique_id=1842591894]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.03, -0.78)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_tuyoq")
+
+[node name="Band" type="MeshInstance3D" parent="Visual/Blunderbuss" unique_id=223326642]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.03, -0.2)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_fjrip")
+
+[node name="Stock" type="MeshInstance3D" parent="Visual/Blunderbuss" unique_id=1191011952]
+transform = Transform3D(1, 0, 0, 0, 0.990216, 0.13954312, 0, -0.13954312, 0.990216, 0, -0.05, 0.02)
+material_override = SubResource("StandardMaterial3D_smehm")
+mesh = SubResource("BoxMesh_ur7pv")
+
+[node name="Muzzle" type="Marker3D" parent="Visual/Blunderbuss" unique_id=600364097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.95)
+
+[node name="Hammer" type="Node3D" parent="Visual" unique_id=12859933 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.05, -0.18)
+script = ExtResource("3_dqkch")
+player = NodePath("../..")
+title = "Hammer and pitons"
+
+[node name="Handle" type="MeshInstance3D" parent="Visual/Hammer" unique_id=361495426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.05)
+material_override = SubResource("StandardMaterial3D_tuyoq")
+mesh = SubResource("CylinderMesh_smehm")
+
+[node name="Head" type="MeshInstance3D" parent="Visual/Hammer" unique_id=404679115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.05)
+material_override = SubResource("StandardMaterial3D_ur7pv")
+mesh = SubResource("BoxMesh_y4r1p")
+
+[node name="ZipTool" type="Node3D" parent="Visual/Hammer" unique_id=1530482211 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, -0.03, 0)
+script = ExtResource("5_zipto")
+player = NodePath("../../..")
+title = "Zipline"
+
+[node name="Bundle" type="MeshInstance3D" parent="Visual/Hammer/ZipTool" unique_id=1530482212]
+transform = Transform3D(1.6, 0, 0, 0, 0, 1.6, 0, -1.6, 0, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_smehm")
+mesh = SubResource("CylinderMesh_smehm")
+
+[node name="Shotgun" type="Node3D" parent="Visual" unique_id=771203311 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.02, -0.12)
+script = ExtResource("7_shotg")
+player = NodePath("../..")
+title = "Shotgun"
+shot_range = 15.0
+recoil = 3.0
+view_kick = 3.0
+capacity = 2
+reload_time = 1.5
+
+[node name="BarrelLeft" type="MeshInstance3D" parent="Visual/Shotgun" unique_id=771203312]
+transform = Transform3D(0.6, 0, 0, 0, 0, 0.6, 0, -1.45, 0, -0.035, 0.03, -0.5)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_qlg0r")
+
+[node name="BarrelRight" type="MeshInstance3D" parent="Visual/Shotgun" unique_id=771203313]
+transform = Transform3D(0.6, 0, 0, 0, 0, 0.6, 0, -1.45, 0, 0.035, 0.03, -0.5)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_qlg0r")
+
+[node name="Stock" type="MeshInstance3D" parent="Visual/Shotgun" unique_id=771203314]
+transform = Transform3D(1, 0, 0, 0, 0.990216, 0.13954312, 0, -0.13954312, 0.990216, 0, -0.05, 0.02)
+material_override = SubResource("StandardMaterial3D_smehm")
+mesh = SubResource("BoxMesh_ur7pv")
+
+[node name="Muzzle" type="Marker3D" parent="Visual/Shotgun" unique_id=771203315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -1.0)
+
+[node name="Axe" type="Node3D" parent="Visual" node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.02, -0.18)
+script = ExtResource("8_axe")
+player = NodePath("../..")
+title = "Axe"
+
+[node name="Model" type="Node3D" parent="Visual/Axe"]
+script = ExtResource("axe_model")
+
+[node name="Pickaxe" type="Node3D" parent="Visual" node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.02, -0.18)
+script = ExtResource("9_pick")
+player = NodePath("../..")
+title = "Pickaxe"
+
+[node name="Handle" type="MeshInstance3D" parent="Visual/Pickaxe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = SubResource("StandardMaterial3D_smehm")
+mesh = SubResource("CylinderMesh_axe")
+
+[node name="PointFront" type="MeshInstance3D" parent="Visual/Pickaxe"]
+transform = Transform3D(1, 0, 0, 0, -0.25, 0.968, 0, -0.968, -0.25, 0, 0.55, -0.22)
+material_override = SubResource("StandardMaterial3D_ur7pv")
+mesh = SubResource("PrismMesh_pick")
+
+[node name="PointBack" type="MeshInstance3D" parent="Visual/Pickaxe"]
+transform = Transform3D(1, 0, 0, 0, -0.25, -0.968, 0, 0.968, -0.25, 0, 0.55, 0.22)
+material_override = SubResource("StandardMaterial3D_ur7pv")
+mesh = SubResource("PrismMesh_pick")
+
+[node name="PumpShotgun" type="Node3D" parent="Visual" node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.02, -0.12)
+script = ExtResource("13_pump")
+shot_sound = ExtResource("14_pshot")
+pump_sound = ExtResource("15_prack")
+player = NodePath("../..")
+title = "Pump shotgun"
+carry_at = Vector3(0.26, -0.14, -0.47)
+aim_at = Vector3(0.29, 0.03, -0.1)
+aim_twist = 42.0
+chest_at = Vector3(0.26, -0.1, -0.47)
+shot_range = 15.0
+recoil = 3.5
+view_kick = 4.0
+start_ammo = 0
+max_ammo = 0
+
+[node name="Barrel" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.045, -0.66)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_pumpbarrel")
+
+[node name="Tube" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.022, -0.66)
+material_override = SubResource("StandardMaterial3D_dqkch")
+mesh = SubResource("CylinderMesh_pumptube")
+
+[node name="TubeCap" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.022, -1.08)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("CylinderMesh_pumpcap")
+
+[node name="Clamp" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -0.98)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_pumpclamp")
+
+[node name="Sight" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, -1.07)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_pumpsight")
+
+[node name="Slide" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.022, -0.63)
+material_override = SubResource("StandardMaterial3D_smehm")
+mesh = SubResource("CylinderMesh_pumpslide")
+
+[node name="Receiver" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+material_override = SubResource("StandardMaterial3D_pumpdark")
+script = ExtResource("16_prof")
+profile = PackedVector2Array(-0.02, -0.05, -0.02, 0.062, 0.03, 0.082, 0.25, 0.082, 0.28, 0.06, 0.28, -0.055, 0.0, -0.055)
+thickness = 0.078
+
+[node name="Guard" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+material_override = SubResource("StandardMaterial3D_pumpdark")
+script = ExtResource("16_prof")
+profile = PackedVector2Array(0.0, -0.055, 0.02, -0.1, 0.1, -0.1, 0.12, -0.055, 0.105, -0.055, 0.092, -0.088, 0.03, -0.088, 0.014, -0.055)
+thickness = 0.022
+
+[node name="Stock" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+material_override = SubResource("StandardMaterial3D_smehm")
+script = ExtResource("16_prof")
+profile = PackedVector2Array(-0.0, 0.055, -0.34, 0.045, -0.34, -0.105, -0.14, -0.06, -0.03, -0.06, 0.0, -0.05)
+thickness = 0.062
+
+[node name="Pad" type="MeshInstance3D" parent="Visual/PumpShotgun"]
+material_override = SubResource("StandardMaterial3D_pumpdark")
+script = ExtResource("16_prof")
+profile = PackedVector2Array(-0.34, 0.047, -0.365, 0.045, -0.365, -0.112, -0.34, -0.107)
+thickness = 0.066
+
+[node name="Muzzle" type="Marker3D" parent="Visual/PumpShotgun"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -1.12)
+
+[node name="Bait" type="Node3D" parent="Visual" node_paths=PackedStringArray("player")]
+script = ExtResource("16_bait")
+player = NodePath("../..")
+title = "Bait"
+
+[node name="Lantern" type="Node3D" parent="Visual" node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.74, 0.36, -0.26)
+script = ExtResource("18_lantern")
+player = NodePath("../..")
+title = "Lantern"
+
+[node name="Body" type="Node3D" parent="Visual/Lantern"]
+
+[node name="Grip" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_smehm")
+mesh = SubResource("BoxMesh_lanterngrip")
+
+[node name="PostLeft" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, -0.075, 0)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternpost")
+
+[node name="PostRight" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, -0.075, 0)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternpost")
+
+[node name="Roof" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.175, 0)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("CylinderMesh_lanternroof")
+
+[node name="Glass" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+material_override = SubResource("StandardMaterial3D_lanternglass")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_lanternglass")
+
+[node name="Bar1" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.32, 0.12)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternbar")
+
+[node name="Bar2" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0.1039, -0.32, 0.06)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternbar")
+
+[node name="Bar3" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 0.1039, -0.32, -0.06)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternbar")
+
+[node name="Bar4" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(-1, 0, 1.225e-16, 0, 1, 0, -1.225e-16, 0, -1, 1.47e-17, -0.32, -0.12)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternbar")
+
+[node name="Bar5" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, -0.1039, -0.32, -0.06)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternbar")
+
+[node name="Bar6" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -0.1039, -0.32, 0.06)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("BoxMesh_lanternbar")
+
+[node name="Foot" type="MeshInstance3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.445, 0)
+material_override = SubResource("StandardMaterial3D_pumpdark")
+mesh = SubResource("CylinderMesh_lanternfoot")
+
+[node name="Flame" type="Marker3D" parent="Visual/Lantern/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="Coil" type="MeshInstance3D" parent="Visual" unique_id=391320719]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.42, -0.16, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_3v2ag")
+mesh = SubResource("TorusMesh_jej6c")
+
+[node name="HarnessLine" type="MeshInstance3D" parent="." unique_id=290292606 node_paths=PackedStringArray("player")]
+script = ExtResource("4_qlg0r")
+player = NodePath("..")
+
+[node name="NailMark" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("11_mark")
+player = NodePath("..")
+
+[node name="CatchMark" type="MeshInstance3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("17_catch")
+player = NodePath("..")
+
+[node name="Hands" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("10_hands")
+player = NodePath("..")

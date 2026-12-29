@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/saw_yard.gd" id="1_shore"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://maps/saw_yard.tscn" id="7_map"]
+[ext_resource type="PackedScene" path="res://scenes/saw_machine.tscn" id="8_machine"]
+[ext_resource type="Script" path="res://scripts/giant_tree.gd" id="9_tree"]
+[ext_resource type="Script" path="res://scripts/waterfall.gd" id="10_fall"]
+[ext_resource type="Shader" path="res://shaders/waterfall.gdshader" id="11_paint"]
+[ext_resource type="Script" path="res://scripts/round_shadow.gd" id="20_shadow"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 2
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 1.25
+fog_mode = 1
+fog_light_color = Color(0.76, 0.8, 0.82, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 70.0
+fog_depth_end = 900.0
+
+[sub_resource type="ShaderMaterial" id="FallPaint"]
+shader = ExtResource("11_paint")
+
+[sub_resource type="StandardMaterial3D" id="Timber"]
+albedo_color = Color(0.5, 0.35, 0.23, 1)
+roughness = 1.0
+metallic_specular = 0.0
+
+[node name="SawYard" type="Node3D"]
+script = ExtResource("1_shore")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Map" parent="." instance=ExtResource("7_map")]
+
+[node name="SawMachine" parent="." instance=ExtResource("8_machine")]
+
+[node name="WestFall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6, 0, -31.1)
+material_override = SubResource("FallPaint")
+script = ExtResource("10_fall")
+points = PackedVector3Array(0, 11.9, 0, 0, 11, 0.35, 0, 3.8, 0.6)
+width = 2.9
+
+[node name="EastFall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -31.1)
+material_override = SubResource("FallPaint")
+script = ExtResource("10_fall")
+points = PackedVector3Array(0, 11.9, 0, 0, 11, 0.35, 0, 3.8, 0.6)
+width = 2.9
+
+[node name="GiantTree" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 12, -35)
+script = ExtResource("9_tree")
+waters = Array[Vector2]([Vector2(11.5, 11.85), Vector2(3.3, 3.85)])
+courses = Array[PackedVector3Array]([PackedVector3Array(-7.4, 11.85, -80, -7.4, 11.85, -31, -7.8, 3.85, -29.4, -11.3, 3.85, -21, -11.3, 3.85, -16), PackedVector3Array(-15.6, 11.85, -80, -15.6, 11.85, -31, -15.2, 3.85, -29.4, -11.3, 3.85, -21, -11.3, 3.85, -16)])
+berths = PackedVector3Array(-11.3, 3.85, -7.2, -9.7, 3.85, -7.3, -12.9, 3.85, -7.1, -11.4, 3.85, -9.9, -9.8, 3.85, -10, -12.9, 3.85, -9.8, -11.3, 3.85, -12.6)
+
+[node name="AtTree" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5, 12.7, -36)
+
+[node name="LogBoom" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -11.3, 3.95, -5.6)
+radius = 0.2
+height = 5.8
+material = SubResource("Timber")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.8, 11)
+step_height = 0.5
+
+[node name="RoundShadow" type="MeshInstance3D" parent="Player"]
+script = ExtResource("20_shadow")
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

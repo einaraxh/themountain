@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/crosshair.gd" id="9_cross"]
+[ext_resource type="Script" path="res://scripts/health_bars.gd" id="10_bars"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="Script" path="res://scripts/target_marker.gd" id="2_5ysmq"]
+[ext_resource type="Script" path="res://scripts/toolbar.gd" id="3_6fi6k"]
+[ext_resource type="Script" path="res://scripts/hammer_ring.gd" id="4_uo2fv"]
+[ext_resource type="Script" path="res://scripts/hint.gd" id="9_hint"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1762914585]
+script = ExtResource("1_oo0fn")
+
+[node name="Bars" type="VBoxContainer" parent="." unique_id=1312751370]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -204.0
+offset_right = 130.0
+offset_bottom = -148.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Reload" type="ProgressBar" parent="Bars" unique_id=1153841002]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(260, 12)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="Health" type="ProgressBar" parent="Bars" unique_id=62162005]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(260, 12)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="Grip" type="ProgressBar" parent="Bars" unique_id=126091428]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(260, 12)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+
+[node name="Prompt" type="Label" parent="." unique_id=1384392397]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -296.0
+offset_bottom = -250.0
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_outline_color = Color(0.1, 0.16, 0.28, 0.85)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="." unique_id=508274408]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -246.0
+offset_bottom = -204.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_outline_color = Color(0.1, 0.16, 0.28, 0.85)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="TargetMarker" type="Control" parent="." unique_id=1401525892]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_5ysmq")
+
+[node name="HealthBars" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_bars")
+
+[node name="Crosshair" type="Control" parent="." unique_id=1822904417]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("9_cross")
+
+[node name="Toolbar" type="Control" parent="." unique_id=1336319629]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -309.0
+offset_top = -90.0
+offset_right = 309.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_6fi6k")
+
+[node name="HammerRing" type="Control" parent="." unique_id=325234785]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("4_uo2fv")
+
+[node name="Hint" type="PanelContainer" parent="."]
+mouse_filter = 2
+script = ExtResource("9_hint")
+
+[node name="Sting" type="ColorRect" parent="." unique_id=1968533533]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0.1, 0.05, 0)
+
+[node name="Fade" type="ColorRect" parent="." unique_id=105218967]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0.87, 0.95, 0)
