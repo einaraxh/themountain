@@ -1,0 +1,16 @@
+{
+  "name": "stage0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@kninnug/constrainautor": "^4.1.0",
+    "delaunator": "^5.1.0",
+    "esbuild": "^0.28.2",
+    "polygon-clipping": "^0.15.7",
+    "three": "^0.188.0"
+  }
+}

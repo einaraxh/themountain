@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/crag_spider.gd" id="1_spider"]
+[ext_resource type="Script" path="res://scripts/crag_spider_model.gd" id="2_model"]
+[ext_resource type="Script" path="res://scripts/round_shadow.gd" id="3_shadow"]
+
+[sub_resource type="SphereShape3D" id="ShellShape"]
+radius = 0.29
+
+[node name="CragSpider" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 2
+collision_mask = 13
+motion_mode = 1
+script = ExtResource("1_spider")
+
+[node name="Shell" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("ShellShape")
+
+[node name="Pose" type="Node3D" parent="."]
+
+[node name="Model" type="Node3D" parent="Pose"]
+position = Vector3(0, -0.35, 0)
+script = ExtResource("2_model")
+
+[node name="ContactShadow" type="MeshInstance3D" parent="."]
+script = ExtResource("3_shadow")
+size = 2.3
+darkness = 0.48
+follows_surface = true
+reach = 2.6

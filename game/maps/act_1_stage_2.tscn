@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://maps/act_1.tscn" id="1_base"]
+[ext_resource type="Script" path="res://map_tools/map_shape.gd" id="2_shape"]
+[ext_resource type="PackedScene" path="res://maps/spider_hall.tscn" id="3_cave"]
+
+[node name="Act1Stage2" instance=ExtResource("1_base")]
+stage = 2
+
+[node name="Bluff" parent="." index="25"]
+polygon = PackedVector2Array(-166, 60, -164, 30, -161, 2, -180, -4, -178, -20, -159, -24, -158, -32, -150, -60, -146, -84, -140, -112, -146, -126, -159, -136, -165, -152, -159, -169, -141, -179, -116, -177, -88, -170, -64, -176, -40, -174, -22, -172, 30, -171, 38, -166, 48, -165, 56, -170, 61, -177, 61, -232, 60, -330, -215, -330, -253, -329, -282, -311, -284, -267, -269, -231, -270, -190, -246, -150, -215, -116, -215, 60)
+
+[node name="Shape" type="Node3D" parent="."]
+script = ExtResource("2_shape")
+swell = 0.5
+uneven = 0.07
+rock = 0.75
+jagged = 0.65
+
+[node name="SpiderCave" parent="." instance=ExtResource("3_cave")]
+transform = Transform3D(0.316228, 0, 0.948683, 0, 1, 0, -0.948683, 0, 0.316228, -214.93245, -30, -244.1766)
+build_exterior = false
+
+[node name="Spider cave entrance" type="Marker3D" parent="Names"]
+position = Vector3(-151, 0, -158)

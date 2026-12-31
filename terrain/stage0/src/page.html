@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 0</title>
+<style>
+:root { color-scheme: dark; --bg: #191c20; --panel: #22262b; --line: #353b42; --text: #e6e9ec; --quiet: #a3abb4; --mark: #4fa3ff; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 248px; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, sans-serif; overflow: hidden; }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header .gap { flex: 1; }
+header .rule { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+button, input, select { font: inherit; color: inherit; background: #2d3238; border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px; min-width: 0; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: #3a4047; }
+button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed=true] { background: #21507f; border-color: var(--mark); }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; }
+label { color: var(--quiet); }
+#map-name { width: 150px; }
+#views { position: relative; display: grid; grid-template-columns: var(--left, 55%) 6px minmax(0, 1fr); min-width: 0; min-height: 0; }
+.view { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.view > .tag { position: absolute; left: 10px; top: 10px; display: flex; gap: 8px; align-items: center; }
+.view > .tag b, .view > p { background: rgba(20, 23, 27, .8); border-radius: 5px; padding: 5px 9px; font-weight: 600; }
+.view > p { position: absolute; left: 10px; bottom: 10px; margin: 0; max-width: calc(100% - 20px); font-weight: 400; pointer-events: none; }
+#right { display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; min-height: 0; }
+#right.walled { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+#wall { display: none; border-top: 4px solid var(--line); }
+#right.walled #wall { display: block; }
+#bar { cursor: col-resize; background: var(--line); touch-action: none; }
+#bar:hover { background: var(--mark); }
+aside { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 16px; }
+h2 { font-size: 13px; margin: 0 0 8px; }
+.row { display: flex; gap: 6px; align-items: center; }
+.row > * { flex: 1; }
+input[type=range] { padding: 0; accent-color: var(--mark); }
+.row button { padding: 5px 4px; }
+.field { display: grid; gap: 4px; margin-bottom: 12px; }
+#out-row, #at-row { display: grid; gap: 4px; }
+#out-row output, #at-row output { color: var(--text); font-weight: 600; }
+label.check { display: flex; gap: 8px; align-items: center; }
+.check input { accent-color: var(--mark); }
+#heights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+#heights button { padding: 5px 0; }
+.row output { text-align: center; font-weight: 600; }
+.warn { white-space: pre-line; color: #ff9d94; margin: 0 0 12px; }
+.quiet { color: var(--quiet); margin: 0; }
+p.field { margin-bottom: 12px; }
+#list { display: grid; gap: 3px; }
+#list button { display: flex; justify-content: space-between; gap: 8px; text-align: left; }
+#list span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list .broken { flex: 1; color: #ff9d94; text-align: right; }
+#list span:last-child { color: var(--quiet); white-space: nowrap; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+li { display: flex; align-items: center; gap: 7px; }
+li i { width: 18px; height: 4px; border-radius: 2px; }
+#say { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: #1f5130; padding: 8px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#say.bad { background: #7a2a24; }
+#say.on { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+	<input id="map-name" aria-label="Map name">
+	<button id="new">New</button>
+	<button id="open">Open</button>
+	<button id="save">Save</button>
+	<span class="rule"></span>
+	<button id="select" title="V">Select</button>
+	<button id="draw" title="T">Terrace</button>
+	<button id="river" title="R">River</button>
+	<button id="ramp" title="G">Ramp</button>
+	<button id="slope" title="H">Slope</button>
+	<button id="climb" title="C">Climb</button>
+	<button id="bridge" title="B">Bridge</button>
+	<span class="rule"></span>
+	<button id="undo" title="Ctrl+Z">Undo</button>
+	<button id="redo" title="Ctrl+Shift+Z">Redo</button>
+	<span class="gap"></span>
+	<label for="grid">Snap points to</label>
+	<select id="grid"><option value="4" selected>4 m</option><option value="2">2 m</option><option value="1">1 m</option><option value="0.5">0.5 m</option><option value="0">Off</option></select>
+	<input id="pick" type="file" accept=".json,application/json" hidden>
+</header>
+<main id="views">
+	<section class="view" aria-label="3D view">
+		<canvas id="world"></canvas>
+		<div class="tag"><b>3D</b><button id="home">Reset camera</button></div>
+		<p>Right-drag to look, WASD to fly, Q and E for down and up. Left-drag to orbit. F flies to what is selected.</p>
+	</section>
+	<div id="bar" role="separator" aria-label="Resize the views"></div>
+	<div id="right">
+	<section class="view" aria-label="Top view">
+		<canvas id="plan"></canvas>
+		<div class="tag"><b>From above</b><button id="fit">Show all</button><button id="plan-simple" title="Drag shapes out, and stretch them with a frame">Simple</button></div>
+		<p id="hint"></p>
+	</section>
+	<section class="view" id="wall" aria-label="Side view of the wall">
+		<canvas id="side"></canvas>
+		<div class="tag"><b>From the side</b><span id="ends" hidden><button id="end-0"></button><button id="end-2"></button><button id="end-1"></button></span><button id="side-simple" title="Drag shapes out, and stretch them with a frame">Simple</button></div>
+		<p id="side-hint"></p>
+	</section>
+	</div>
+</main>
+<aside>
+	<section id="none"><h2>Ground</h2>
+		<div class="row">
+			<label class="field">Width, m<input id="width" type="number" step="4"></label>
+			<label class="field">Depth, m<input id="depth" type="number" step="4"></label>
+		</div>
+	</section>
+	<section id="one" hidden>
+		<h2 id="title"></h2>
+		<label class="field">Name<input id="name"></label>
+		<p id="warn" class="warn" hidden></p>
+		<div id="for-river">
+			<label class="field"><span>Width <output id="river-wide"></output></span><input id="river-width" type="range" step="1"></label>
+			<div class="field"><button id="reverse">Turn the other way</button></div>
+		</div>
+		<div id="for-slope"><p class="quiet field" id="slopes"></p></div>
+		<div id="for-ramp">
+			<div class="field"><span class="quiet">At the ledge</span>
+				<div class="row"><button id="ledge-in">Inside</button><button id="ledge-out">Outside</button><input id="ledge-width" type="number" step="1" aria-label="Width at the ledge, metres"></div>
+			</div>
+			<div class="field"><span class="quiet">At the foot</span>
+				<div class="row"><button id="foot-in">Inside</button><button id="foot-out">Outside</button><input id="foot-width" type="number" step="1" aria-label="Width at the foot, metres"></div>
+			</div>
+			<p class="quiet field" id="steep"></p>
+		</div>
+		<div id="for-bridge"><p class="quiet field" id="bridges"></p><div id="for-middle"><label class="field"><span>How fast the bases thin out</span><input id="taper" type="range" min="1.5" max="8" step="0.5"></label><div class="field"><button id="no-middle">Remove the middle</button></div></div><div class="field"><div class="row"><label for="arc" class="quiet">Arc, m up in the middle</label><input id="arc" type="number" min="-40" max="40" step="0.5"></div><label class="check"><input id="straight-bridge" type="checkbox"> Flat, straight from ledge to ledge</label></div><div class="field"><button id="again">Draw this area again</button></div></div>
+		<div id="for-climb"><p class="quiet field" id="climbs"></p></div>
+		<div id="for-terrace">
+		<div class="field"><span class="quiet">Height over what it stands on, m</span>
+			<div id="heights"></div>
+			<div class="row"><button id="lower" aria-label="Lower">−</button><output id="height"></output><button id="raise" aria-label="Raise">+</button></div>
+			<span class="quiet">Top is <span id="top"></span> over the ground.</span>
+		</div>
+		<div class="field" id="key-one"><label for="key-height" class="quiet">Height at this point, m</label>
+			<div class="row"><input id="key-height" type="number"><button id="key-toggle" title="K"></button></div>
+			<span class="quiet" id="key-note"></span>
+		</div>
+		<div class="field" id="keys"><span class="quiet" id="keys-note"></span><button id="flatten">Flatten the top</button></div>
+		<p class="quiet field" id="keys-how">To slope the top, select a point and press K. Then drag its arrow in 3D.</p>
+		<label class="field check" id="level-row"><input id="level" type="checkbox"> Level, though it stands on a slope</label>
+		<div class="field"><span class="quiet">Walls: change the outline of</span>
+			<div class="row" id="levels"><button id="level-top">Top</button><button id="level-layer"></button><button id="level-bottom">Bottom</button></div>
+			<label id="out-row"><span><span id="out-name"></span> <output id="out-text"></output></span><input id="out" type="range" min="-12" max="12" step="0.5"></label>
+			<label id="at-row"><span>Height of the key layer <output id="at-text"></output></span><input id="at" type="range" min="15" max="85" step="5"></label>
+			<div class="row" id="wall-row"><button id="no-layer">Remove layer</button><button id="upright">Upright walls</button></div>
+		</div>
+		<label class="field">Stands on<select id="stands"></select></label>
+		</div>
+		<div class="field" id="for-points"><span class="quiet" id="which"></span>
+			<div class="row"><button id="smooth">Smooth</button><button id="corner">Corner</button><button id="free">Handles</button></div>
+		</div>
+		<div class="row"><button id="copy" title="Ctrl+D">Duplicate</button><button id="remove" title="Delete">Delete</button></div>
+	</section>
+	<section><h2>On the map</h2><div id="list"></div><p id="empty" class="quiet">None yet.</p></section>
+	<section><h2>Ledge colours</h2><ul id="key"></ul></section>
+</aside>
+<div id="say" role="status"></div>
+<script src="../limits.js"></script>
+<script>/*CODE*/</script>
+</body>
+</html>

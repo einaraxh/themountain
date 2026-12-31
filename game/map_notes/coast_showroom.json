@@ -1,0 +1,37 @@
+[
+	{
+		"location": "(-60.3, 46.9, 34.2)",
+		"looking_at": "(-56.4, 40.0, 29.3), Land/Layers/Ground",
+		"note": "missing tile, somehow"
+	},
+	{
+		"location": "(-88.3, 80.2, -57.8)",
+		"looking_at": "(-85.4, 44.0, -90.6), Land/Layers/StreamShelf",
+		"note": "please generate the cliffs with smooth splines for a natural look. That should already be in the toolbox"
+	},
+	{
+		"location": "(90.0, 50.1, -106.8)",
+		"looking_at": "(91.0, 45.9, -114.5), Land/Map/Carved",
+		"note": "Ledge registres as black baseline"
+	},
+	{
+		"location": "(193.3, 67.3, -15.6)",
+		"looking_at": "(184.0, 40.0, 13.6), Land/Map/Ground",
+		"note": "Briges need one of two solutions\n\n1. Briges keep going wiht good margin into the cliff object\n\n2. bridges are stiched into the cliff mesh, and stretched with the nosie. Since the top part seems to be stiched, maybe bottom should be too. idea is that the objects share a single common intersecting line where mesh meet."
+	},
+	{
+		"location": "(211.2, 59.9, 0.2)",
+		"looking_at": "(211.4, 59.9, -1.0), Land/Map/RightBank",
+		"note": "random baseline here"
+	},
+	{
+		"location": "(206.0, 60.0, 0.6)",
+		"looking_at": "(207.2, 60.0, -0.6), Land/Map/NaturalBridge",
+		"note": "ledge not joining properly"
+	},
+	{
+		"location": "(-60.6, 78.0, -88.7)",
+		"looking_at": "(-111.0, 40.0, -142.5), Land/Layers/Ground",
+		"note": "Add a cave enterance here, and render cave geometry aswell"
+	}
+]

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/segment.gd" id="1_segment"]
+[ext_resource type="PackedScene" path="res://maps/stage_1_test.scn" id="2_map"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/round_shadow.gd" id="7_shadow"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 1.25
+
+[node name="Stage1Test" type="Node3D"]
+script = ExtResource("1_segment")
+separate_inventory = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Land" parent="." instance=ExtResource("2_map")]
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector3(27, 1.2, 63)
+step_height = 0.5
+
+[node name="RoundShadow" type="MeshInstance3D" parent="Player"]
+script = ExtResource("7_shadow")
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

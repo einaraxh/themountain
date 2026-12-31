@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/duel.gd" id="1_shore"]
+[ext_resource type="Script" path="res://scripts/duel_land.gd" id="2_land"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://maps/duel_yard.tscn" id="7_yard"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 2
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 1.25
+fog_mode = 1
+fog_light_color = Color(0.76, 0.8, 0.82, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 70.0
+fog_depth_end = 900.0
+
+[node name="Duel" type="Node3D"]
+script = ExtResource("1_shore")
+separate_inventory = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2_land")
+
+[node name="Map" parent="Land" instance=ExtResource("7_yard")]
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 9)
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

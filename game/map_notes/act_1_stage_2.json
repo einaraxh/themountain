@@ -1,0 +1,72 @@
+[
+	{
+		"location": "(-92.3, 3.4, 2.5)",
+		"looking_at": "(-88.0, 0.3, -5.0), Land/Ground/_StaticBody3D_9",
+		"note": "Beach cannot noise below sea level, unless its beoynd the shore line."
+	},
+	{
+		"location": "(-158.9, 0.4, -18.9)",
+		"looking_at": "(-160.2, 0.2, -14.0), Land/RampLiftBluff/_StaticBody3D_135",
+		"note": "extend beach so we dont have this grass intrution"
+	},
+	{
+		"location": "(-155.2, 1.5, -31.8)",
+		"looking_at": "(-157.4, 0.4, -33.3), Land/Ground/_StaticBody3D_9",
+		"note": "make grass default ground tile. Sand is added ontop, near ocean"
+	},
+	{
+		"location": "(-152.7, 4.1, -37.7)",
+		"looking_at": "(-152.5, 4.5, -38.5), Land/RampLiftBluff/_StaticBody3D_135",
+		"note": "Steepness like this is against design philosophy. We need a rule that caps steepness. It should either decend slower, or have a cliff/edge added"
+	},
+	{
+		"location": "(-93.7, 14.0, -71.7)",
+		"looking_at": "(-107.3, 10.9, -70.1), Land/LiftBluff/_StaticBody3D_49",
+		"note": "Bluff tops should be slighly convex, noise on top"
+	},
+	{
+		"location": "(-152.8, 10.0, -164.4)",
+		"looking_at": "(-161.4, 15.0, -170.1), Land/CaveEntranceRoof/_StaticBody3D_176",
+		"note": "You added the wrong eterance into the flat clif. THere is no segmentation, stich the Stage 2 spider cave to this wall here"
+	},
+	{
+		"location": "(-110.4, 13.9, -119.6)",
+		"looking_at": "(-108.3, 10.0, -135.7), Land/MillYard/_StaticBody3D_39",
+		"note": "No noise near water, and there is no river geometry. Consult showroom for example. The stages should generate in a rulebased manner. If the showroom do no heed these rules, consult me"
+	},
+	{
+		"location": "(-192.4, 40.8, -78.4)",
+		"looking_at": "(-195.6, 40.7, -79.6), Land/BluffBack/_StaticBody3D_68",
+		"note": "Corrupted/missing wall"
+	},
+	{
+		"location": "(-146.0, 46.6, -271.9)",
+		"looking_at": "(-146.5, 46.0, -286.1), Land/Mountain/_StaticBody3D_70",
+		"note": "Corrupted walls. Other cliffs too"
+	},
+	{
+		"location": "(76.7, 22.7, -147.6)",
+		"looking_at": "(82.7, 26.0, -166.2), Land/GoblinBridge/_StaticBody3D_82",
+		"note": "Bridge generation failed, build a functioning tool"
+	},
+	{
+		"location": "(102.1, 19.8, -102.5)",
+		"looking_at": "(110.9, 12.6, -109.0), Land/RampQuarryYard/_StaticBody3D_165",
+		"note": "Weird passage error here."
+	},
+	{
+		"location": "(101.4, 19.0, -134.9)",
+		"looking_at": "(107.5, 15.6, -135.5), Land/RampQuarryYard/_StaticBody3D_165",
+		"note": "The linear ramp cascade should follow the upper cliif wal more gracefully, and terminate properly"
+	},
+	{
+		"location": "(63.9, 40.6, -32.9)",
+		"looking_at": "(67.1, 36.7, -33.1), Land/NaturalBridge/_StaticBody3D_80",
+		"note": "Bridge botched, make sure there is a tool that handles each object and shape"
+	},
+	{
+		"location": "(-70.1, 0.3, 3.5)",
+		"looking_at": "(-72.3, 0.3, 4.1), Land/Beach/_StaticBody3D_174",
+		"note": "Suspiceous mesh seem here"
+	}
+]

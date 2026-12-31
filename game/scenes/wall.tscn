@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wall.gd" id="1_wall"]
+[ext_resource type="Script" path="res://scripts/wall_land.gd" id="2_land"]
+[ext_resource type="Shader" path="res://shaders/sky.gdshader" id="3_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="5_rig"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/wall_player.gd" id="7_player"]
+[ext_resource type="Script" path="res://scripts/wall_hands.gd" id="8_hands"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 2
+background_color = Color(0.13, 0.16, 0.24, 1)
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.81, 0.84, 1)
+ambient_light_energy = 0.6
+fog_mode = 1
+fog_light_color = Color(0.76, 0.8, 0.82, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 70.0
+fog_depth_end = 900.0
+
+[node name="Wall" type="Node3D"]
+script = ExtResource("1_wall")
+separate_inventory = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.71345, 0.43433, -0.54986, 0.00000, 0.78472, 0.61985, 0.70071, -0.44223, 0.55986, 0.00000, 0.00000, 0.00000)
+light_color = Color(0.98, 0.96, 0.92, 1)
+light_energy = 1.05
+shadow_enabled = true
+shadow_blur = 0.6
+directional_shadow_max_distance = 140.0
+
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("2_land")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+script = ExtResource("7_player")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -3)
+
+[node name="Hands" parent="Player"]
+script = ExtResource("8_hands")
+
+[node name="CameraRig" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_rig")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[editable path="Player"]

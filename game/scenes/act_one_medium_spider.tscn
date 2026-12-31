@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/spider.tscn" id="1_spider"]
+[ext_resource type="Script" path="res://scripts/act_one_medium_spider.gd" id="2_medium"]
+
+[node name="ActOneMediumSpider" instance=ExtResource("1_spider")]
+script = ExtResource("2_medium")
+fixed_health = 30
+stagger_time = 0.0
+waits = true
+climbs = false

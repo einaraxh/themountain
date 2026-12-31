@@ -1,2 +1,6 @@
-.godot/
-build/
+/archive/
+/deleted-maps/
+/old river bluff/
+/einar input/
+/docs/
+node_modules/

@@ -1,0 +1,1239 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_tools/map_rise.gd" id="n_rise"]
+[ext_resource type="Script" path="res://map_tools/map_ramp_land.gd" id="n_ramp"]
+[ext_resource type="Script" path="res://map_tools/map_land.gd" id="n_land"]
+[ext_resource type="Script" path="res://map_tools/map_height_target.gd" id="n_target"]
+[ext_resource type="Script" path="res://map_tools/map_bridge.gd" id="n_bridge"]
+[ext_resource type="Script" path="res://map_tools/map_area.gd" id="q_area"]
+[ext_resource type="Script" path="res://map_tools/map_seam.gd" id="q_seam"]
+[ext_resource type="Script" path="res://map_tools/platform_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://map_tools/map_platform.gd" id="2_platform"]
+[ext_resource type="Script" path="res://map_tools/ledge_ropes.gd" id="3_ropes"]
+[ext_resource type="Script" path="res://map_tools/map_ramp.gd" id="4_ramp"]
+[ext_resource type="Script" path="res://map_tools/map_climb.gd" id="5_climb"]
+[ext_resource type="Script" path="res://map_tools/map_slopes.gd" id="6_slopes"]
+[ext_resource type="Script" path="res://map_tools/map_half_ledge.gd" id="7_half"]
+[ext_resource type="Script" path="res://map_tools/base_ropes.gd" id="6_bases"]
+[ext_resource type="Script" path="res://map_tools/rule_marks.gd" id="7_rules"]
+[ext_resource type="Script" path="res://map_tools/map_stream.gd" id="8_stream"]
+
+[ext_resource type="Shader" path="res://map_tools/platform.gdshader" id="9_matte"]
+
+[sub_resource type="Curve3D" id="Bowl0"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 181.38, 16, -101.18, 0, 0, 0, 0, 0, 0, 179.83, 16, -100.94, 0, 0, 0, 0, 0, 0, 174.01, 16, -96.9, 0, 0, 0, 0, 0, 0, 168.68, 16, -85.47, 0, 0, 0, 0, 0, 0, 169.67, 16, -82.16, 0, 0, 0, 0, 0, 0, 170.9, 16, -80.37, 0, 0, 0, 0, 0, 0, 175.57, 16, -79.36, 0, 0, 0, 0, 0, 0, 183.27, 16, -75.82, 0, 0, 0, 0, 0, 0, 184.35, 16, -75.97, 0, 0, 0, 0, 0, 0, 191.63, 16, -79.07, 0, 0, 0, 0, 0, 0, 192.87, 16, -81.74, 0, 0, 0, 0, 0, 0, 192.96, 16, -86.46, 0, 0, 0, 0, 0, 0, 194.18, 16, -90.45, 0, 0, 0, 0, 0, 0, 192.45, 16, -94.16, 0, 0, 0, 0, 0, 0, 185.41, 16, -97.58, 0, 0, 0, 0, 0, 0, 181.38, 16, -101.18),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 16
+
+[sub_resource type="Curve3D" id="Bowl1"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 184.5, 16.8, -107.73, 0, 0, 0, 0, 0, 0, 177.5, 16.8, -106.66, 0, 0, 0, 0, 0, 0, 171.91, 16.8, -102.65, 0, 0, 0, 0, 0, 0, 169.49, 16.8, -101.4, 0, 0, 0, 0, 0, 0, 162.28, 16.8, -85.94, 0, 0, 0, 0, 0, 0, 164.19, 16.8, -79.55, 0, 0, 0, 0, 0, 0, 167.87, 16.8, -74.19, 0, 0, 0, 0, 0, 0, 170.43, 16.8, -74.39, 0, 0, 0, 0, 0, 0, 173.12, 16.8, -73.87, 0, 0, 0, 0, 0, 0, 182.33, 16.8, -69.64, 0, 0, 0, 0, 0, 0, 186.1, 16.8, -70.15, 0, 0, 0, 0, 0, 0, 192.08, 16.8, -72.96, 0, 0, 0, 0, 0, 0, 195.66, 16.8, -73.53, 0, 0, 0, 0, 0, 0, 199.15, 16.8, -81, 0, 0, 0, 0, 0, 0, 198.85, 16.8, -85.32, 0, 0, 0, 0, 0, 0, 200.67, 16.8, -90.17, 0, 0, 0, 0, 0, 0, 198.98, 16.8, -94.8, 0, 0, 0, 0, 0, 0, 196.73, 16.8, -98.78, 0, 0, 0, 0, 0, 0, 188.06, 16.8, -103.02, 0, 0, 0, 0, 0, 0, 185.96, 16.8, -105.06, 0, 0, 0, 0, 0, 0, 184.5, 16.8, -107.73),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 21
+
+[sub_resource type="Curve3D" id="Bowl2"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 189.62, 18.2, -108.55, 0, 0, 0, 0, 0, 0, 187.88, 18.2, -111.68, 0, 0, 0, 0, 0, 0, 185.34, 18.2, -112.78, 0, 0, 0, 0, 0, 0, 176, 18.2, -111.47, 0, 0, 0, 0, 0, 0, 168.67, 18.2, -106.51, 0, 0, 0, 0, 0, 0, 166.44, 18.2, -105.59, 0, 0, 0, 0, 0, 0, 165.47, 18.2, -104.58, 0, 0, 0, 0, 0, 0, 157.15, 18.2, -86.16, 0, 0, 0, 0, 0, 0, 159.73, 18.2, -77.24, 0, 0, 0, 0, 0, 0, 164.56, 18.2, -70.17, 0, 0, 0, 0, 0, 0, 165.64, 18.2, -69.21, 0, 0, 0, 0, 0, 0, 167.05, 18.2, -68.87, 0, 0, 0, 0, 0, 0, 169.62, 18.2, -69.39, 0, 0, 0, 0, 0, 0, 171.08, 18.2, -69.26, 0, 0, 0, 0, 0, 0, 180.75, 18.2, -64.86, 0, 0, 0, 0, 0, 0, 182.14, 18.2, -64.58, 0, 0, 0, 0, 0, 0, 187.7, 18.2, -65.39, 0, 0, 0, 0, 0, 0, 193.7, 18.2, -68.23, 0, 0, 0, 0, 0, 0, 197.82, 18.2, -68.55, 0, 0, 0, 0, 0, 0, 199.45, 18.2, -69.86, 0, 0, 0, 0, 0, 0, 204.13, 18.2, -79.9, 0, 0, 0, 0, 0, 0, 203.79, 18.2, -84.52, 0, 0, 0, 0, 0, 0, 205.66, 18.2, -89.08, 0, 0, 0, 0, 0, 0, 205.74, 18.2, -90.82, 0, 0, 0, 0, 0, 0, 203.53, 18.2, -96.9, 0, 0, 0, 0, 0, 0, 200.41, 18.2, -102.31, 0, 0, 0, 0, 0, 0, 190.94, 18.2, -107.11, 0, 0, 0, 0, 0, 0, 189.62, 18.2, -108.55),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 28
+
+[sub_resource type="Curve3D" id="Bowl3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 193.85, 20, -110.61, 0, 0, 0, 0, 0, 0, 192.01, 20, -113.89, 0, 0, 0, 0, 0, 0, 189.91, 20, -115.72, 0, 0, 0, 0, 0, 0, 186.7, 20, -117.1, 0, 0, 0, 0, 0, 0, 183.78, 20, -117.23, 0, 0, 0, 0, 0, 0, 173.58, 20, -115.37, 0, 0, 0, 0, 0, 0, 166.41, 20, -110.41, 0, 0, 0, 0, 0, 0, 164.02, 20, -109.38, 0, 0, 0, 0, 0, 0, 161.98, 20, -107.45, 0, 0, 0, 0, 0, 0, 153.35, 20, -89.27, 0, 0, 0, 0, 0, 0, 152.65, 20, -86.26, 0, 0, 0, 0, 0, 0, 152.96, 20, -83.95, 0, 0, 0, 0, 0, 0, 155.78, 20, -75.1, 0, 0, 0, 0, 0, 0, 160.84, 20, -67.63, 0, 0, 0, 0, 0, 0, 162.93, 20, -65.59, 0, 0, 0, 0, 0, 0, 166.35, 20, -64.4, 0, 0, 0, 0, 0, 0, 170.01, 20, -64.88, 0, 0, 0, 0, 0, 0, 179.51, 20, -60.51, 0, 0, 0, 0, 0, 0, 182.32, 20, -60.08, 0, 0, 0, 0, 0, 0, 189.22, 20, -61.15, 0, 0, 0, 0, 0, 0, 195.3, 20, -64.01, 0, 0, 0, 0, 0, 0, 199.23, 20, -64.27, 0, 0, 0, 0, 0, 0, 201.26, 20, -65.31, 0, 0, 0, 0, 0, 0, 203.32, 20, -67.55, 0, 0, 0, 0, 0, 0, 208.6, 20, -79.18, 0, 0, 0, 0, 0, 0, 208.77, 20, -81.52, 0, 0, 0, 0, 0, 0, 208.25, 20, -83.88, 0, 0, 0, 0, 0, 0, 210.11, 20, -88.3, 0, 0, 0, 0, 0, 0, 210.09, 20, -91.94, 0, 0, 0, 0, 0, 0, 207.62, 20, -98.78, 0, 0, 0, 0, 0, 0, 203.79, 20, -105.28, 0, 0, 0, 0, 0, 0, 202.01, 20, -106.76, 0, 0, 0, 0, 0, 0, 193.85, 20, -110.61),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 33
+
+[sub_resource type="Curve3D" id="RampEastMeadowLine"]
+_data = {
+"points": PackedVector3Array(-0, -0.6, 3.15, 0, 0.6, -3.15, 50, 8, -93, -0, -0.6, 3.15, 0, 0.6, -3.15, 50, 12, -114),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="RampLiftBluffLine"]
+_data = {
+"points": PackedVector3Array(1.95, -0.51, 1.5, -1.95, 0.51, -1.5, -118, 0, -10, 6.9, -2.2, 7.8, -6.9, 2.2, -7.8, -131, 3.42, -20, 4.2, -2.58, 11.4, -4.2, 2.58, -11.4, -141, 7.34, -36, 0.6, -0.7, 3.3, -0.6, 0.7, -3.3, -145, 12, -58),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="RampMeadowLine"]
+_data = {
+"points": PackedVector3Array(-0.6, -0.6, 5.1, 0.6, 0.6, -5.1, -50, 4, -52, -0.6, -0.6, 5.1, 0.6, 0.6, -5.1, -46, 8, -86),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="RampLiftBluffEastLine"]
+_data = {
+"points": PackedVector3Array(2.25, -0.17, -0.15, -2.25, 0.17, 0.15, -60, 8, -83, 5.72, -0.466, -1.76, -5.72, 0.466, 1.76, -75, 9.135, -82, 2.86, -0.419, -4.18, -2.86, 0.419, 4.18, -86, 10.12, -75, 2.42, -0.414, -4.62, -2.42, 0.414, 4.62, -88, 11.039, -63, 1.35, -0.144, -1.35, -1.35, 0.144, 1.35, -97, 12, -54),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="RampCartBluffLine"]
+_data = {
+"points": PackedVector3Array(0.9, -0.245, 1.65, -0.9, 0.245, -1.65, -29, 8, -121, 1.76, -0.88, 6.38, -1.76, 0.88, -6.38, -35, 9.636, -132, 0.3, -0.355, 2.7, -0.3, 0.355, -2.7, -37, 12, -150),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="RampBeachLine"]
+_data = {
+"points": PackedVector3Array(-0.3, -0.28, 2.4, 0.3, 0.28, -2.4, 62, 0, -8, -0.6, -1.2, 10.2, 0.6, 1.2, -10.2, 64, 1.89, -24, -0, -0.32, 2.7, 0, 0.32, -2.7, 64, 4, -42),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="RampUpperLine"]
+_data = {
+"points": PackedVector3Array(-0, -0.6, 3.75, 0, 0.6, -3.75, 50, 4, -66, -0, -0.6, 3.75, 0, 0.6, -3.75, 50, 8, -91),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="RampShelfLine"]
+_data = {
+"points": PackedVector3Array(1.95, -0.38, 0.3, -1.95, 0.38, -0.3, 29, 12, -126, 6.6, -1.51, 3.3, -6.6, 1.51, -3.3, 16, 14.57, -128, 3.3, -1.63, 7.2, -3.3, 1.63, -7.2, 7, 17.05, -137, 0.3, -0.44, 2.25, -0.3, 0.44, -2.25, 5, 20, -152),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="RampBluffLine"]
+_data = {
+"points": PackedVector3Array(-2.55, -0.618, 0.15, 2.55, 0.618, -0.15, -15, 20, -167.5, -7.04, -1.725, 0.99, 7.04, 1.725, -0.99, 2, 24.117, -168.5, -6.38, -1.734, 2.97, 6.38, 1.734, -2.97, 17, 27.841, -172, -2.1, -0.624, 1.5, 2.1, 0.624, -1.5, 31, 32, -182),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="RampQuarryYardLine"]
+_data = {
+"points": PackedVector3Array(-1.8, -0.498, 1.275, 1.8, 0.498, -1.275, 81, 12, -110, -7.04, -1.76, 3.08, 7.04, 1.76, -3.08, 93, 15.319, -118.5, -3, -0.702, 0.825, 3, 0.702, -0.825, 113, 20, -124),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="RampGateLine"]
+_data = {
+"points": PackedVector3Array(-2.25, -0.58, -1.05, 2.25, 0.58, 1.05, 118, 20, -121.5, -6.82, -1.76, -3.19, 6.82, 1.76, 3.19, 133, 23.869, -114.5, -2.4, -0.62, -1.125, 2.4, 0.62, 1.125, 149, 28, -107),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="RampLiftShelfLine"]
+_data = {
+"points": PackedVector3Array(-2.1, -0.53, -0.15, 2.1, 0.53, 0.15, 203, 52, -31, -9.6, -2.4, -0, 9.6, 2.4, 0, 217, 55.5, -30, -2.7, -0.67, 0.15, 2.7, 0.67, -0.15, 235, 60, -31),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="RampMillYardLine"]
+_data = {
+"points": PackedVector3Array(1.65, -0.148, 0.45, -1.65, 0.148, -0.45, -44, 8, -122, 4.84, -0.44, 1.54, -4.84, 0.44, -1.54, -55, 8.987, -125, 1.65, -0.152, 0.6, -1.65, 0.152, -0.6, -66, 10, -129),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="RampMillBluffLine"]
+_data = {
+"points": PackedVector3Array(-2.25, -0.3, -0, 2.25, 0.3, 0, -64, 10, -153, -2.25, -0.3, -0, 2.25, 0.3, 0, -49, 12, -153),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve3D" id="BeachWater"]
+_data = {
+"points": PackedVector3Array(-2.25, -0, 0.254, 2.25, 0, -0.254, -190, -0.2, 32.95, -6.6, -0, 1.146, 6.6, 0, -1.146, -175, -0.2, 31.26, -6.6, -0, 0.629, 6.6, 0, -0.629, -160, -0.2, 27.74, -6.6, -0, 0.328, 6.6, 0, -0.328, -145, -0.2, 28.4, -6.6, -0, 1.582, 6.6, 0, -1.582, -130, -0.2, 26.25, -6.6, -0, 1.648, 6.6, 0, -1.648, -115, -0.2, 21.21, -6.6, -0, 0.906, 6.6, 0, -0.906, -100, -0.2, 18.76, -6.6, -0, 1.828, 6.6, 0, -1.828, -85, -0.2, 17.09, -6.6, -0, 2.627, 6.6, 0, -2.627, -70, -0.2, 10.45, -6.6, -0, 1.379, 6.6, 0, -1.379, -55, -0.2, 5.15, -6.6, -0, 0.774, 6.6, 0, -0.774, -40, -0.2, 4.18, -6.6, -0, 0.755, 6.6, 0, -0.755, -25, -0.2, 1.63, -6.6, -0, -0.781, 6.6, 0, 0.781, -10, -0.2, 0.75, -6.6, -0, -1.445, 6.6, 0, 1.445, 5, -0.2, 5.18, -6.6, -0, -0.306, 6.6, 0, 0.306, 20, -0.2, 7.32, -6.6, -0, -0.341, 6.6, 0, 0.341, 35, -0.2, 6.57, -6.6, -0, -0.737, 6.6, 0, 0.737, 50, -0.2, 8.87, -6.6, -0, 0.121, 6.6, 0, -0.121, 65, -0.2, 9.92, -6.6, -0, -0.442, 6.6, 0, 0.442, 80, -0.2, 8.32, -6.6, -0, -2.266, 6.6, 0, 2.266, 95, -0.2, 11.93, -6.6, -0, -2.429, 6.6, 0, 2.429, 110, -0.2, 18.62, -6.6, -0, -2.521, 6.6, 0, 2.521, 125, -0.2, 22.97, -6.6, -0, -2.983, 6.6, 0, 2.983, 140, -0.2, 30.08, -6.6, -0, -0.935, 6.6, 0, 0.935, 155, -0.2, 36.53, -2.25, -0, 0.33, 2.25, 0, -0.33, 170, -0.2, 34.33),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="Curve3D" id="BeachFloor"]
+_data = {
+"points": PackedVector3Array(-2.25, -0, 0.253, 2.25, 0, -0.253, -190, -4.5, 57.45, -6.6, -0, 1.146, 6.6, 0, -1.146, -175, -4.5, 55.76, -6.6, -0, 0.629, 6.6, 0, -0.629, -160, -4.5, 52.24, -6.6, -0, 0.328, 6.6, 0, -0.328, -145, -4.5, 52.9, -6.6, -0, 1.582, 6.6, 0, -1.582, -130, -4.5, 50.75, -6.6, -0, 1.648, 6.6, 0, -1.648, -115, -4.5, 45.71, -6.6, -0, 0.906, 6.6, 0, -0.906, -100, -4.5, 43.26, -6.6, -0, 1.828, 6.6, 0, -1.828, -85, -4.5, 41.59, -6.6, -0, 2.627, 6.6, 0, -2.627, -70, -4.5, 34.95, -6.6, -0, 1.379, 6.6, 0, -1.379, -55, -4.5, 29.65, -6.6, -0, 0.774, 6.6, 0, -0.774, -40, -4.5, 28.68, -6.6, -0, 0.755, 6.6, 0, -0.755, -25, -4.5, 26.13, -6.6, -0, -0.781, 6.6, 0, 0.781, -10, -4.5, 25.25, -6.6, -0, -1.445, 6.6, 0, 1.445, 5, -4.5, 29.68, -6.6, -0, -0.306, 6.6, 0, 0.306, 20, -4.5, 31.82, -6.6, -0, -0.341, 6.6, 0, 0.341, 35, -4.5, 31.07, -6.6, -0, -0.737, 6.6, 0, 0.737, 50, -4.5, 33.37, -6.6, -0, 0.121, 6.6, 0, -0.121, 65, -4.5, 34.42, -6.6, -0, -0.442, 6.6, 0, 0.442, 80, -4.5, 32.82, -6.6, -0, -2.266, 6.6, 0, 2.266, 95, -4.5, 36.43, -6.6, -0, -2.429, 6.6, 0, 2.429, 110, -4.5, 43.12, -6.6, -0, -2.521, 6.6, 0, 2.521, 125, -4.5, 47.47, -6.6, -0, -2.983, 6.6, 0, 2.983, 140, -4.5, 54.58, -6.6, -0, -0.935, 6.6, 0, 0.935, 155, -4.5, 61.03, -2.25, -0, 0.33, 2.25, 0, -0.33, 170, -4.5, 58.83),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 25
+
+[sub_resource type="ShaderMaterial" id="Fall"]
+shader = ExtResource("9_matte")
+shader_parameter/top_color = Color(0.62, 0.78, 0.86, 1)
+shader_parameter/wall_color = Color(0.55, 0.73, 0.82, 1)
+
+[sub_resource type="Curve3D" id="River2"]
+_data = {
+"points": PackedVector3Array(1, -0, -1, -1, 0, 1, 33, 0, -248, 5, -0, -4.8, -5, 0, 4.8, 23, 0, -238, 7.4, -0, -4.4, -7.4, 0, 4.4, 8, 0, -224, 8.4, -0, 0.4, -8.4, 0, -0.4, -14, 0, -216, 7.6, -0, 5.2, -7.6, 0, -5.2, -34, 0, -226, 8, -0, 2.8, -8, 0, -2.8, -52, 0, -242, 8, -0, -4, -8, 0, 4, -74, 0, -240, 5.8, -0, -8, -5.8, 0, 8, -92, 0, -222, 2.6, -0, -8, -2.6, 0, 8, -103, 0, -200, 0.4, -0, -7.2, -0.4, 0, 7.2, -105, 0, -182, 0.4, -0, -7.2, -0.4, 0, 7.2, -105, 0, -164, -0.2, -0, -7.2, 0.2, 0, 7.2, -107, 0, -146, -3.4, -0, -6.8, 3.4, 0, 6.8, -104, 0, -128, -7.6, -0, -4.6, 7.6, 0, 4.6, -90, 0, -112, -10, -0, -1.2, 10, 0, 1.2, -66, 0, -105, -10.4, -0, 0.8, 10.4, 0, -0.8, -40, 0, -106, -9.6, -0, -0, 9.6, 0, 0, -14, 0, -109, -7.2, -0, -3, 7.2, 0, 3, 8, 0, -106, -3.6, -0, -5.2, 3.6, 0, 5.2, 22, 0, -94, -0.8, -0, -6, 0.8, 0, 6, 26, 0, -80, 1.6, -0, -6, -1.6, 0, 6, 26, 0, -64, 1.8, -0, -5.6, -1.8, 0, 5.6, 18, 0, -50, -0.4, -0, -5.6, 0.4, 0, 5.6, 17, 0, -36, 0.6, -0, -6, -0.6, 0, 6, 20, 0, -22, 1.6, -0, -16.4, -1.6, 0, 16.4, 14, 0, -6, 0.2, -0, -6.6, -0.2, 0, 6.6, 12, 0, 60),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 26
+
+[sub_resource type="ShaderMaterial" id="Stone"]
+shader = ExtResource("9_matte")
+shader_parameter/top_color = Color(0.56, 0.55, 0.52, 1)
+shader_parameter/wall_color = Color(0.43, 0.43, 0.44, 1)
+
+[sub_resource type="CylinderMesh" id="StoneMesh"]
+material = SubResource("Stone")
+top_radius = 1.35
+bottom_radius = 1.5
+height = 2.0
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="StoneShape"]
+radius = 1.35
+
+[node name="Act1" type="Node3D"]
+script = ExtResource("1_map")
+spacing = 1.5
+stage = 1
+
+[node name="LedgeRopes" type="Node3D" parent="."]
+script = ExtResource("3_ropes")
+
+[node name="Slopes" type="Node3D" parent="."]
+script = ExtResource("6_slopes")
+
+[node name="BaseRopes" type="Node3D" parent="."]
+script = ExtResource("6_bases")
+
+[node name="RuleMarks" type="Node3D" parent="."]
+script = ExtResource("7_rules")
+
+[node name="River" type="Path3D" parent="."]
+curve = SubResource("River2")
+script = ExtResource("8_stream")
+width = 14.0
+
+[node name="Ground" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(-215, 33.31, -190, 33.45, -175, 31.76, -160, 28.24, -145, 28.9, -130, 26.75, -115, 21.71, -100, 19.26, -85, 17.59, -70, 10.95, -55, 5.65, -40, 4.68, -25, 2.13, -10, 1.25, 5, 5.68, 20, 7.82, 35, 7.07, 50, 9.37, 65, 10.42, 80, 8.82, 95, 12.43, 110, 19.12, 125, 23.47, 140, 30.58, 155, 37.03, 170, 34.83, 185, 31.8, 200, 32.11, 215, 30.17, 230, 28.48, 245, 32.3, 260, 34.89, 300, 34, 300, -330, -215, -330)
+depth = 4
+script = ExtResource("2_platform")
+kind = 2
+top = 0.0
+foot = -4.0
+
+[node name="Lake" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(-215, -8, 300, -8, 300, 200, -215, 200)
+depth = 3.8
+script = ExtResource("2_platform")
+kind = 3
+top = -0.2
+foot = -4.0
+solid = false
+
+[node name="Meadow" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0)
+polygon = PackedVector2Array(-124, -70, -112, -44, -88, -40, -70, -37, -50, -39, -26, -42, 0, -46, 14, -40, 24, -38, 34, -42, 52, -34, 66, -31, 84, -24, 110, -20, 110, -200, -124, -200)
+depth = 5
+script = ExtResource("2_platform")
+kind = 0
+top = 4.0
+foot = -1.0
+
+[node name="BridgeRock" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0)
+polygon = PackedVector2Array(29, -50, 27, -28, 36, -16, 50, -20, 56, -38, 44, -56)
+depth = 37
+script = ExtResource("2_platform")
+kind = 0
+top = 36.0
+foot = -1.0
+
+[node name="Climb" type="Node3D" parent="BridgeRock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.99, -18.02, 0)
+script = ExtResource("5_climb")
+width = 4
+
+[node name="MeadowRock1" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 3, 0)
+polygon = PackedVector2Array(62, -66, 58, -59, 63, -54, 69, -58, 68, -65)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 5.0
+foot = 3.0
+
+[node name="Upper" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0)
+polygon = PackedVector2Array(-215, -90, -112, -80, -92, -68, -76, -69, -62, -75, -44, -80, -34, -72, -30, -56, -29, -40, -23, -25, -9, -19, 3, -25, 8, -42, 9, -58, 14, -68, 26, -71, 36, -68, 40, -86, 50, -85, 59, -88, 61, -72, 70, -66, 130, -66, 130, -200, -215, -200)
+depth = 9
+script = ExtResource("2_platform")
+kind = 0
+top = 8.0
+foot = -1.0
+
+[node name="Mill" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(-52, -190, -53, -146, -46, -136, -34, -133, -21, -135, -16, -146, -16, -190)
+depth = 11
+script = ExtResource("2_platform")
+kind = 0
+top = 12.0
+foot = 1.0
+
+[node name="YardRock1" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11, 0)
+polygon = PackedVector2Array(88.5, -226, 86.59, -222.88, 81.75, -222.88, 78.83, -226, 81.75, -229.12, 86.59, -229.12)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 13.0
+foot = 11.0
+
+[node name="YardRock2" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11, 0)
+polygon = PackedVector2Array(116.97, -242.3, 111.1, -242.09, 108.51, -245.79, 110.58, -249.7, 116.52, -249.91, 120.32, -246.21)
+depth = 3
+script = ExtResource("2_platform")
+kind = 1
+top = 14.0
+foot = 11.0
+
+[node name="YardRock3" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11, 0)
+polygon = PackedVector2Array(125.92, -205.36, 122.28, -208.62, 125.1, -212.26, 130.39, -212.64, 132.98, -209.38, 131.33, -205.74)
+depth = 3
+script = ExtResource("2_platform")
+kind = 1
+top = 14.0
+foot = 11.0
+
+[node name="YardRock4" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11, 0)
+polygon = PackedVector2Array(96.04, -242.55, 97.16, -245.52, 101.49, -245.97, 104.55, -243.45, 102.47, -240.48, 98.29, -240.03)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 13.0
+foot = 11.0
+
+[node name="YardRock5" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11, 0)
+polygon = PackedVector2Array(100.06, -205.72, 104.7, -206.4, 107.42, -203.68, 106.38, -200.28, 101.52, -199.6, 97.92, -202.32)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 13.0
+foot = 11.0
+
+[node name="YardRock6" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 11, 0)
+polygon = PackedVector2Array(125.7, -232.6, 130.71, -229.12, 128.13, -224.52, 122.04, -223.4, 118.17, -226.88, 119.25, -231.48)
+depth = 3
+script = ExtResource("2_platform")
+kind = 1
+top = 14.0
+foot = 11.0
+
+[node name="MillYard" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(-180, -88, -130, -86, -103, -82, -90, -93, -79, -95, -72, -98, -69.5, -106, -67, -114, -62, -125, -56, -138, -46, -150, -44, -186, -180, -186)
+depth = 9
+script = ExtResource("2_platform")
+kind = 0
+top = 10.0
+foot = 1.0
+roundness = 0.6
+
+[node name="SecretShelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0)
+polygon = PackedVector2Array(-190, -28, -162, -26, -162, 2, -190, 4)
+depth = 17
+script = ExtResource("2_platform")
+kind = 1
+top = 16.0
+foot = -1.0
+
+[node name="Climb" type="Node3D" parent="SecretShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.6, -12, 0)
+script = ExtResource("5_climb")
+width = 8
+loose = true
+
+[node name="Shapes" type="Node3D" parent="."]
+
+[node name="QuarryFall" type="CSGBox3D" parent="Shapes"]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, -0, -0.86603, 0, 0.5, 205.2, 34, -71.2)
+use_collision = false
+size = Vector3(3.6, 36, 0.5)
+material = SubResource("Fall")
+
+[node name="MountainFall" type="CSGBox3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, -0, 0, 1, 258.5, 62, -66)
+use_collision = false
+size = Vector3(0.8, 20, 3.6)
+material = SubResource("Fall")
+
+[node name="MillStone1" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.2, 7.45, -100.5)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MillStone1"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MillStone1"]
+shape = SubResource("StoneShape")
+
+[node name="MillStone2" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.8, 7.45, -104)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MillStone2"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MillStone2"]
+shape = SubResource("StoneShape")
+
+[node name="MillStone3" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.2, 7.45, -107.5)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MillStone3"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MillStone3"]
+shape = SubResource("StoneShape")
+
+[node name="MillStone4" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.8, 7.45, -111)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MillStone4"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MillStone4"]
+shape = SubResource("StoneShape")
+
+[node name="MillStone5" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.2, 7.45, -114.5)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MillStone5"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MillStone5"]
+shape = SubResource("StoneShape")
+
+[node name="MeadowStone1" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, -0.55, -4)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MeadowStone1"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MeadowStone1"]
+shape = SubResource("StoneShape")
+
+[node name="MeadowStone2" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, -0.55, -5.25)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MeadowStone2"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MeadowStone2"]
+shape = SubResource("StoneShape")
+
+[node name="MeadowStone3" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8, -0.55, -6.5)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MeadowStone3"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MeadowStone3"]
+shape = SubResource("StoneShape")
+
+[node name="MeadowStone4" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.7, -0.55, -7.75)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MeadowStone4"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MeadowStone4"]
+shape = SubResource("StoneShape")
+
+[node name="MeadowStone5" type="StaticBody3D" parent="Shapes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.8, -0.55, -9)
+
+[node name="Look" type="MeshInstance3D" parent="Shapes/MeadowStone5"]
+mesh = SubResource("StoneMesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Shapes/MeadowStone5"]
+shape = SubResource("StoneShape")
+
+[node name="Climb" type="Node3D" parent="Upper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -19.6, 0)
+script = ExtResource("5_climb")
+width = 4
+
+[node name="LiftBluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0)
+polygon = PackedVector2Array(-215, -100, -134, -97, -112, -92, -92, -86, -80, -72, -78, -54, -84, -38, -97, -27, -112, -28, -124, -38, -134, -50, -165, -56, -215, -56)
+depth = 13
+script = ExtResource("2_platform")
+kind = 0
+top = 12.0
+foot = -1.0
+
+[node name="Climb" type="Node3D" parent="LiftBluff"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, -27.5, 0)
+script = ExtResource("5_climb")
+width = 4
+
+[node name="BridgeRockLedge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -1, 0)
+polygon = PackedVector2Array(30, -28, 31, -15, 38, -9, 46, -11, 49, -24, 40, -32)
+depth = 21
+script = ExtResource("2_platform")
+kind = 0
+top = 20.0
+foot = -1.0
+
+[node name="Climb" type="Node3D" parent="BridgeRockLedge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, -11.5, 0)
+script = ExtResource("5_climb")
+width = 4
+
+[node name="EastMeadow" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(-16, -195, -16, -139, -8, -128, 6, -119, 24, -114, 42, -108, 60, -106, 76, -99, 84, -86, 130, -86, 130, -195)
+depth = 11
+script = ExtResource("2_platform")
+kind = 0
+top = 12.0
+foot = 1.0
+
+[node name="Shelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 7, 0)
+polygon = PackedVector2Array(-24, -195, -24, -146, -12, -140, 6, -141, 24, -138, 40, -141, 54, -139, 62, -146, 64, -160, 62, -195)
+depth = 13
+script = ExtResource("2_platform")
+kind = 0
+top = 20.0
+foot = 7.0
+
+[node name="Climb" type="Node3D" parent="Shelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, -139.5, 0)
+script = ExtResource("5_climb")
+width = 4.4
+
+[node name="Bluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(-166, 60, -164, 30, -161, 2, -180, -4, -178, -20, -159, -24, -158, -32, -150, -60, -146, -84, -140, -112, -146, -126, -159, -136, -165, -152, -159, -169, -141, -179, -116, -177, -88, -170, -64, -176, -40, -174, -22, -172, 30, -171, 38, -166, 48, -165, 56, -170, 61, -177, 61, -232, 60, -330, -215, -330, -215, 60)
+depth = 50.0
+script = ExtResource("2_platform")
+kind = 0
+out_of_bounds_top = true
+top = 46.0
+foot = -4.0
+sway = 4.0
+sway_length = 75.0
+
+[node name="Land" type="Node3D" parent="Bluff"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -4)
+script = ExtResource("n_land")
+rest = 32.0
+roll = 2.0
+roll_length = 90.0
+
+[node name="SeaEnd" type="Marker3D" parent="Bluff/Land"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190, 46, 32)
+script = ExtResource("n_target")
+full = 35.0
+fade = 95.0
+
+[node name="Climb" type="Node3D" parent="Bluff"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, -165.6, 0)
+script = ExtResource("5_climb")
+width = 4.4
+
+[node name="BluffBack" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(-215, 60, -166, 60, -164, 30, -175, 15, -191, 4, -198, -14, -199, -34, -192, -56, -194, -84, -203, -108, -215, -124)
+depth = 54
+script = ExtResource("2_platform")
+kind = 0
+out_of_bounds_top = true
+top = 50.0
+foot = -4.0
+sway = 4.0
+sway_length = 75.0
+
+[node name="Land" type="Node3D" parent="BluffBack"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -4)
+script = ExtResource("n_land")
+rest = 8.0
+follows = NodePath("../../Bluff")
+
+[node name="Peak" type="Marker3D" parent="BluffBack/Land"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186, 64, 50)
+script = ExtResource("n_target")
+full = 12.0
+fade = 55.0
+
+[node name="Mountain" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(-215, -290, -190, -288, -150, -283, -112, -280, -84, -272, -60, -276, -36, -270, -10, -262, 16, -250, 32, -232, 38, -210, 43, -196, 46, -180, 51, -167, 62, -160, 73, -164, 79, -175, 80, -190, 76, -204, 72, -222, 80, -242, 92, -252, 98, -258, 99, -286, 123, -286, 124, -258, 138, -246, 144, -226, 138, -206, 124, -196, 108, -190, 98, -178, 94, -164, 94, -150, 102, -146, 112, -150, 124, -156, 140, -158, 158, -150, 180, -146, 225, -146, 250, -146, 262, -132, 258, -112, 259, -92, 263, -74, 262, -50, 266, -20, 276, 10, 290, 60, 300, 62, 300, -405, -215, -405)
+depth = 81.0
+script = ExtResource("2_platform")
+kind = 1
+top = 77.0
+foot = -4.0
+roundness = 0.8
+sway = 9.0
+sway_length = 85.0
+
+[node name="Land" type="Node3D" parent="Mountain"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -4)
+script = ExtResource("n_land")
+rest = 72.0
+roll = 5.0
+roll_length = 110.0
+
+[node name="AtTheFall" type="Marker3D" parent="Mountain/Land"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262, 72, -66)
+script = ExtResource("n_target")
+full = 10.0
+fade = 30.0
+
+[node name="Peak1" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 60, 0)
+polygon = PackedVector2Array(-215, -370, -165, -360, -105, -372, -45, -357, 15, -364, 70, -352, 118, -346, 148, -328, 168, -300, 200, -282, 232, -262, 250, -222, 262, -196, 282, -180, 300, -172, 300, -405, -215, -405)
+depth = 47.0
+script = ExtResource("2_platform")
+kind = 1
+top = 107.0
+foot = 60.0
+sway = 12.0
+sway_length = 95.0
+
+[node name="Land" type="Node3D" parent="Peak1"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 60)
+script = ExtResource("n_land")
+rest = 100.0
+roll = 7.0
+roll_length = 130.0
+
+[node name="Peak2" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 84, 0)
+polygon = PackedVector2Array(-215, -392, -140, -385, -60, -393, 20, -386, 90, -378, 150, -364, 190, -340, 222, -310, 254, -288, 270, -250, 284, -226, 300, -214, 300, -405, -215, -405)
+depth = 55.0
+script = ExtResource("2_platform")
+kind = 1
+top = 139.0
+foot = 84.0
+sway = 12.0
+sway_length = 95.0
+
+[node name="Land" type="Node3D" parent="Peak2"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 84)
+script = ExtResource("n_land")
+rest = 130.0
+roll = 9.0
+roll_length = 130.0
+
+[node name="GoblinYard" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(56, -187, 100, -185, 150, -187, 164, -200, 164, -300, 56, -300)
+depth = 11
+script = ExtResource("2_platform")
+kind = 1
+top = 12.0
+foot = 1.0
+
+[node name="Terrace" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(66, -94, 69, -76, 75, -52, 82, -28, 97, -13, 112, 6, 125, 28, 132, 48, 180, 48, 180, -46, 153, -56, 144, -70, 137, -82, 128, -84, 118, -87, 104, -92, 88, -95)
+depth = 40
+script = ExtResource("2_platform")
+kind = 0
+top = 36.0
+foot = -4.0
+
+[node name="NaturalBridge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(56, -34, 76, -34, 66, -30)
+depth = 1.0
+script = ExtResource("n_bridge")
+kind = 0
+top = 36.0
+foot = 35.0
+from_width = 20.0
+to_width = 22.0
+width = 8.0
+
+[node name="From" type="Marker3D" parent="NaturalBridge"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 54, -34, -36)
+
+[node name="To" type="Marker3D" parent="NaturalBridge"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 78, -40, -36)
+
+[node name="GoblinBridge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 18, 0)
+polygon = PackedVector2Array(74, -172, 95, -164, 95, -152)
+depth = 24.0
+script = ExtResource("n_bridge")
+kind = 1
+top = 42.0
+foot = 18.0
+from_width = 25.0
+to_width = 25.0
+width = 18.0
+arch = 2.0
+thickness = 5.0
+brace = 17.0
+height = 40.0
+
+[node name="From" type="Marker3D" parent="GoblinBridge"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 79, -177, -40)
+
+[node name="To" type="Marker3D" parent="GoblinBridge"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 97, -172, -40)
+
+[node name="HighGround" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(165.62, -111.09, 168.62, -117.51, 172.07, -119.99, 186.69, -122.22, 200.48, -115.8, 200.69, -116.25, 207.03, -113.29, 203.86, -106.49, 208.1, -99, 211.48, -89.7, 208.73, -83.81, 211, -82.75, 200.86, -61, 195.42, -63.54, 189.02, -60.45, 180.77, -59.33, 169.89, -64.4, 166.94, -58.06, 159.6, -61.48, 151.41, -73.44, 147.34, -87.03, 147.99, -88.41, 151.61, -86.72, 153.3, -90.35, 146.96, -93.3, 146.11, -91.49, 141.58, -93.61, 133.98, -77.29, 140.56, -65.39, 149.81, -54.46, 152.17, -53.36, 156, -48, 159.2, -33.6, 159.64, -31.16, 159.91, -28.62, 160, -26, 160, -14, 160.13, -10.53, 160.53, -5.47, 161.2, 1.2, 164.8, 34.8, 166.22, 41.11, 168.89, 45.11, 172.8, 46.8, 193.2, 49.2, 197.87, 49.6, 202.8, 49.73, 208, 49.6, 232, 48.4, 237.78, 48.22, 244.44, 48.22, 252, 48.4, 300, 50, 300, -172, 158, -172, 158, -130, 157.66, -128.08, 153.42, -118.98, 157.1, -115.06)
+depth = 56
+script = ExtResource("2_platform")
+kind = 0
+top = 52.0
+foot = -4.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="HighGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.32, -119.6, 0)
+script = ExtResource("5_climb")
+width = 4.2
+
+[node name="Climb1" type="Node3D" parent="HighGround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.64, -110.3, 0)
+script = ExtResource("5_climb")
+width = 4.2
+
+[node name="LiftShelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -4, 0)
+polygon = PackedVector2Array(230, -46, 228, -30, 225, -12, 220, 8, 223, 28, 219, 55, 236, 59, 254, 55, 274, 60, 300, 57, 300, -40, 268, -52, 248, -54, 236, -53)
+depth = 64
+script = ExtResource("2_platform")
+kind = 0
+top = 60.0
+foot = -4.0
+roundness = 0.8
+
+[node name="PitFloor" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(233.34, -108.19, 202.07, -41.13, 138.63, -70.71, 169.9, -137.78)
+depth = 15
+script = ExtResource("2_platform")
+kind = 1
+top = 16.0
+foot = 1.0
+roundness = 0.0
+
+[node name="LowLedgeNorth" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(195.89, -111.87, 197.16, -114.59, 186.32, -119.64, 176.92, -118.2, 179.04, -112.96, 185.51, -113.95, 189.85, -111.93, 188.58, -109.21, 201.01, -103.41, 202.09, -101.5, 204.93, -107.65)
+depth = 27
+script = ExtResource("2_platform")
+kind = 1
+top = 28.0
+foot = 1.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="LowLedgeNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188.03, -112.77, 0)
+script = ExtResource("5_climb")
+width = 3
+
+[node name="LowLedgeSouth" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(175.6, -60.09, 177.93, -65.07, 167.96, -69.72, 166.69, -67, 164.96, -67.81, 161.19, -73.31, 156.18, -70.9, 161.28, -63.46, 169.35, -59.69, 170.62, -62.41)
+depth = 27
+script = ExtResource("2_platform")
+kind = 1
+top = 28.0
+foot = 1.0
+roundness = 0.0
+
+[node name="HighLedgeNorth" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(201.53, -118.06, 201.11, -117.15, 186.91, -123.77, 171.49, -121.42, 169.91, -120.29, 165.62, -111.08, 166.17, -110.83, 173.62, -116.18, 186.1, -118.09, 195.16, -113.86, 193.89, -111.14, 203.86, -106.49, 205.07, -104.35, 209.69, -114.26)
+depth = 35
+script = ExtResource("2_platform")
+kind = 0
+top = 36.0
+foot = 1.0
+roundness = 0.0
+
+[node name="Climb" type="Node3D" parent="HighLedgeNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.63, -115.97, 0)
+script = ExtResource("5_climb")
+width = 4
+
+[node name="HighLedgeSouth" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(145.74, -87.15, 150.04, -72.79, 158.6, -60.3, 166.3, -56.7, 168.63, -61.69, 162.28, -64.64, 155.06, -75.18, 151.61, -86.72, 146.63, -89.05)
+depth = 35
+script = ExtResource("2_platform")
+kind = 0
+top = 36.0
+foot = 1.0
+roundness = 0.0
+
+[node name="GateRoad" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(171.14, -141.61, 154.57, -149.85, 129.9, -96.85, 146.63, -89.05, 148.11, -92.22, 151.73, -90.53, 150.01, -86.84, 152.75, -77.68, 157.77, -80.09, 155.88, -86.41, 165.38, -106.78, 166.6, -106.22, 172, -110.09, 169.88, -115.34, 166, -112.56, 162.72, -114.09, 162.3, -113.19, 158.67, -114.88)
+depth = 27
+script = ExtResource("2_platform")
+kind = 1
+top = 28.0
+foot = 1.0
+roundness = 0.0
+
+[node name="Bench44North" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(173.1, -151.73, 157.04, -117.28, 147.97, -121.51, 164.04, -155.96)
+depth = 43
+script = ExtResource("2_platform")
+kind = 1
+top = 44.0
+foot = 1.0
+roundness = 0.0
+
+[node name="Bench36North" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(166.76, -154.69, 151.96, -122.97, 143.81, -126.77, 158.6, -158.49)
+depth = 35
+script = ExtResource("2_platform")
+kind = 1
+top = 36.0
+foot = 1.0
+roundness = 0.0
+
+[node name="Bench44South" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(145.21, -91.93, 138.45, -77.42, 129.38, -81.64, 136.15, -96.15)
+depth = 43
+script = ExtResource("2_platform")
+kind = 1
+top = 44.0
+foot = 1.0
+roundness = 0.0
+
+[node name="Bench36South" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(138.19, -93.43, 132.95, -82.19, 124.79, -85.99, 130.03, -97.23)
+depth = 35
+script = ExtResource("2_platform")
+kind = 1
+top = 36.0
+foot = 1.0
+roundness = 0.0
+
+[node name="QuarryYard" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1, 0)
+polygon = PackedVector2Array(109, -80, 111, -100, 113, -110, 110, -121, 112, -133, 107, -146, 110, -172, 160, -172, 160, -140, 150, -112, 136, -84, 128, -74)
+depth = 19
+script = ExtResource("2_platform")
+kind = 1
+top = 20.0
+foot = 1.0
+roundness = 0.5
+
+[node name="CutBlock1" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 19, 0)
+polygon = PackedVector2Array(123, -148.5, 131, -148.5, 131, -141.5, 123, -141.5)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 21.0
+foot = 19.0
+roundness = 0.0
+
+[node name="CutBlock2" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 19, 0)
+polygon = PackedVector2Array(127, -149, 131, -149, 131, -145, 127, -145)
+depth = 3
+script = ExtResource("2_platform")
+kind = 1
+top = 22.0
+foot = 19.0
+roundness = 0.0
+
+[node name="CutBlock3" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 19, 0)
+polygon = PackedVector2Array(116.5, -140.5, 119.5, -140.5, 119.5, -137.5, 116.5, -137.5)
+depth = 2
+script = ExtResource("2_platform")
+kind = 1
+top = 21.0
+foot = 19.0
+roundness = 0.0
+
+[node name="Bowl" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 16, 0)
+polygon = PackedVector2Array(150.55, -86.8, 154.15, -74.75, 161.61, -63.85, 169.11, -60.36, 170.38, -63.08, 180.61, -58.3, 189.31, -59.48, 195.43, -62.43, 201.34, -59.67, 212.33, -83.24, 210.06, -84.29, 212.56, -89.65, 209.01, -99.42, 204.58, -107.26, 195.22, -111.63, 196.49, -114.34, 186.25, -119.12, 173.24, -117.13, 166.06, -111.98, 162.96, -113.43)
+depth = 0.05
+script = ExtResource("q_area")
+kind = 1
+highest = 21.5
+roundness = 0.0
+
+[node name="Ring0" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 16)
+curve = SubResource("Bowl0")
+script = ExtResource("q_seam")
+on_edges = false
+
+[node name="Ring1" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 16)
+curve = SubResource("Bowl1")
+script = ExtResource("q_seam")
+on_edges = false
+
+[node name="Ring2" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 16)
+curve = SubResource("Bowl2")
+script = ExtResource("q_seam")
+on_edges = false
+
+[node name="Ring3" type="Path3D" parent="Bowl"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 16)
+curve = SubResource("Bowl3")
+script = ExtResource("q_seam")
+on_edges = false
+
+[node name="RampEastMeadow" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(49, -93, 51, -93, 50, -114)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 30.0
+head_width = 22.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampEastMeadow"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampEastMeadowLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampLiftBluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-119, -10, -117, -10, -145, -58)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 14.0
+head_width = 9.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampLiftBluff"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampLiftBluffLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampMeadow" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-51, -52, -49, -52, -46, -86)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 20.0
+head_width = 15.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampMeadow"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampMeadowLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampLiftBluffEast" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-61, -83, -59, -83, -97, -54)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 11.0
+head_width = 8.0
+side_steepness = 38.0
+cascade = 0.5
+
+[node name="Line" type="Path3D" parent="RampLiftBluffEast"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampLiftBluffEastLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampCartBluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-30, -121, -28, -121, -37, -150)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 9.0
+head_width = 9.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampCartBluff"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampCartBluffLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampBeach" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(61, -8, 63, -8, 64, -42)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 22.0
+head_width = 13.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampBeach"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampBeachLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampUpper" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(49, -66, 51, -66, 50, -91)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 20.0
+head_width = 15.0
+side_steepness = 38.0
+
+[node name="RampMillBluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-65, -153, -63, -153, -49, -153)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 8.0
+head_width = 7.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampMillBluff"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampMillBluffLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampMillYard" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-45, -122, -43, -122, -66, -129)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 13.0
+head_width = 9.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampMillYard"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampMillYardLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="Line" type="Path3D" parent="RampUpper"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampUpperLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampShelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(28, -126, 30, -126, 5, -152)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 16.0
+head_width = 10.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampShelf"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampShelfLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampBluff" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-16, -167.5, -14, -167.5, 31, -182)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 9.0
+head_width = 8.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampBluff"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampBluffLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampQuarryYard" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(80, -110, 82, -110, 113, -124)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 1
+foot_width = 21.0
+head_width = 13.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampQuarryYard"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampQuarryYardLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampGate" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(117, -121.5, 119, -121.5, 149, -107)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 1
+foot_width = 15.0
+head_width = 11.0
+side_steepness = 60.0
+
+[node name="Line" type="Path3D" parent="RampGate"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampGateLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="RampLiftShelf" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(202, -31, 204, -31, 235, -31)
+depth = 0.05
+script = ExtResource("n_ramp")
+kind = 0
+foot_width = 11.0
+head_width = 8.0
+side_steepness = 38.0
+
+[node name="Line" type="Path3D" parent="RampLiftShelf"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("RampLiftShelfLine")
+script = ExtResource("n_rise")
+soft = false
+
+[node name="QuarryStream" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 51.5, 0)
+polygon = PackedVector2Array(264.13, -67.8, 249.79, -68.79, 237.26, -64.64, 227.26, -58.64, 218.22, -55.79, 213.42, -60.1, 211.11, -65.8, 208.04, -70.93, 204.96, -69.07, 207.89, -64.2, 210.58, -57.9, 217.78, -52.21, 228.74, -55.36, 238.74, -61.36, 250.21, -65.21, 263.87, -64.2)
+depth = 0.5600000000000023
+script = ExtResource("2_platform")
+kind = 3
+top = 52.06
+foot = 51.5
+solid = false
+
+[node name="Beach" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+polygon = PackedVector2Array(-190, 25.45, -175, 23.76, -160, 20.24, -145, 20.9, -130, 18.75, -115, 13.71, -100, 11.26, -85, 9.59, -70, 2.95, -55, -2.35, -40, -3.32, -25, -5.87, -10, -6, 5, -2.32, 20, -0.18, 35, -0.93, 50, 1.37, 65, 2.42, 80, 0.82, 95, 4.43, 110, 11.12, 125, 15.47, 140, 22.58, 155, 29.03, 170, 26.83, 170, 59.03, 155, 61.23, 140, 54.78, 125, 47.67, 110, 43.32, 95, 36.63, 80, 33.02, 65, 34.62, 50, 33.57, 35, 31.27, 20, 32.02, 5, 29.88, -10, 25.45, -25, 26.33, -40, 28.88, -55, 29.85, -70, 35.15, -85, 41.79, -100, 43.46, -115, 45.91, -130, 50.95, -145, 53.1, -160, 52.44, -175, 55.96, -190, 57.65)
+depth = 0.05
+script = ExtResource("q_area")
+kind = 2
+highest = 0.5
+roundness = 0.0
+from_stage = 2
+
+[node name="Water" type="Path3D" parent="Beach"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("BeachWater")
+script = ExtResource("q_seam")
+on_edges = false
+
+[node name="Floor" type="Path3D" parent="Beach"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+curve = SubResource("BeachFloor")
+script = ExtResource("q_seam")
+on_edges = false
+
+[node name="Names" type="Node3D" parent="."]
+
+[node name="Beach" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -10)
+
+[node name="Meadow" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 0, -46)
+
+[node name="Upper meadow" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -88)
+
+[node name="First lift, A1L" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0, -76)
+
+[node name="Sawmill" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 0, -124)
+
+[node name="Cart bluff" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -155)
+
+[node name="River" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, -112)
+
+[node name="Bluff" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[node name="Goblin cleft" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0, -168)
+
+[node name="Goblin yard" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 0, -226)
+
+[node name="Great gate" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111, 0, -272)
+
+[node name="Quarry yard" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -114)
+
+[node name="Quarry" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 0, -88)
+
+[node name="Quarry base" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 222, 0, -88)
+
+[node name="Goblin bridge" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -174)
+
+[node name="Second lift, A2L" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240, 0, -28)
+
+[node name="Hidden shelf" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -172, 0, -12)
+
+[node name="Lift pylon" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -24)
+
+[node name="Natural bridge" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, -33)
+
+[node name="Bridge rock" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -45)
+
+[node name="East meadow" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 0, -124)
+
+[node name="Shelf" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -154)
+
+[node name="Mid shelf" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -40)
+
+[node name="High ground" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 0, 8)
+
+[node name="Out of bounds" type="Marker3D" parent="Names"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180, 0, -120)
