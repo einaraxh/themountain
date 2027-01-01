@@ -58,6 +58,10 @@ func mob_state_name() -> String:
 	return State.find_key(state).capitalize()
 
 
+func is_pressuring_melee(target: Player) -> bool:
+	return _prey == target and health > 0 and (state == State.SCRAPE or (state == State.CHARGE and not _hit_him))
+
+
 func _ready() -> void:
 	add_to_group(&"enemies")
 	health = full_health

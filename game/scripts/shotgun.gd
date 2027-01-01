@@ -61,13 +61,6 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	_watched = _pick() if equipped and can_shoot() else null
 	target = _watched
-	if equipped:
-		_move(delta)
-
-
-## Everything moves together with the hands, in _physics_process.
-func _process(_delta: float) -> void:
-	pass
 
 
 func aim_direction() -> Vector3:

@@ -30,6 +30,10 @@ extends Node
 ## leans over the foot he stands on. Degrees each way, at a walk. Running he holds still.
 @export var torso_turn := 10.0
 @export var torso_lean := 3.0
+@export_group("Idle")
+## Seconds from the last hit or attack until he puts the weapon away.
+@export var guard_duration := 5.0
+@export_range(0.1, 1.0, 0.01) var sheath_time := 0.38
 @export_group("The axe")
 ## Degrees he turns his shoulders with each step while he carries it, and how much of the
 ## other arm's swing the arm with the axe has.
@@ -70,6 +74,12 @@ var _player: Player
 var _cycle := 0.0
 ## 0 standing still, 1 in full swing.
 var _amount := 0.0
+var _breath := 0.0
+var _idle := 0.0
+var _quiet := INF
+var _guard := 0.0
+## 0 in hand, 1 on his back.
+var _sheathed := 1.0
 var _before := Vector3.ZERO
 ## 0 on the ground, 1 in the air.
 var _air := 0.0
@@ -139,14 +149,45 @@ func _ready() -> void:
 		_before = _player.global_position
 		_climb.setup(_player)
 		_player.jerked.connect(_jerk)
+		_player.hurt.connect(_combat)
+		_player.tool_changed.connect(_watch_weapon)
+
+
+# Tools can be picked up later. Count even swings and shots that miss.
+func _watch_weapon() -> void:
+	var tool := _player.tools[_player.tool_index]
+	if tool is Axe and not tool.swung.is_connected(_combat):
+		tool.swung.connect(_combat)
+	elif tool is Gun and not tool.fired.is_connected(_combat):
+		tool.fired.connect(_combat)
+
+
+func _combat() -> void:
+	_quiet = 0.0
 
 
 func _physics_process(delta: float) -> void:
 	if _figure.helmet != Options.read("helmet"):
 		_figure.helmet = Options.read("helmet")
 	_spring_back(delta)
+	_quiet += delta
+	var tool := _player.tools[_player.tool_index]
+	var attacking: bool = tool is Axe and (tool.is_swinging() or tool.is_charging())
+	var shooting: bool = tool is Gun and (tool.wants_aim() or tool.is_reloading())
+	var alert := _quiet < guard_duration or attacking or shooting
+	if not _player.weapon_active() or not tool.equipped or _player.hands.are_full():
+		_sheathed = 1.0
+	elif attacking or shooting:
+		_sheathed = 0.0
+	else:
+		_sheathed = move_toward(_sheathed, 0.0 if alert else 1.0, delta / (0.18 if alert else sheath_time))
+	_guard = move_toward(_guard, 1.0 if alert or _sheathed < 1.0 else 0.0, delta / (0.22 if alert else 0.5))
+	_breath = fposmod(_breath + TAU * delta * lerpf(0.25, 0.62, _guard), TAU * 2.0)
 	if _climb.update(delta):
+		_idle = 0.0
+		_sheathed = 1.0
 		_hang(delta)
+		_place_weapon()
 		return
 	_leaving = move_toward(_leaving, 0.0, delta / 0.2)
 	var moved := (_player.global_position - _before) / delta
@@ -181,7 +222,14 @@ func _physics_process(delta: float) -> void:
 	var axe := _player.tools[_player.tool_index] as Axe
 	var swing := axe.pose() if axe and axe.visible and not _player.flailing else null
 	var effort := swing.effort if swing else 0.0
+	var resting := _player.state == Player.State.GROUND and not _player.aiming and not _player.is_knocked() and _player.health > 0.0
+	_idle = move_toward(_idle, 1.0 if resting else 0.0, delta * 6.0)
+	var idle := _idle * (1.0 - _amount) * (1.0 - _air) * (1.0 - effort)
+	var guard := idle * smoothstep(0.0, 1.0, _guard)
+	var inhale := sin(_breath) * idle
+	var sway := sin(_breath * 0.5) * idle
 	var sink := lerpf(stand_sink, lerpf(walk_sink, run_sink, run), _amount) + (swing.crouch if swing else 0.0)
+	sink += 0.045 * guard - 0.009 * inhale
 	# Lowest with a foot right under him, highest between two steps.
 	var height := -sink * (1.0 - _air) + bounce * _amount * (0.5 - 0.5 * cos(TAU * 2.0 * (_cycle - planted / 2.0))) + _dip
 	_player.visual.position.y = height
@@ -192,7 +240,7 @@ func _physics_process(delta: float) -> void:
 	var over := sin(TAU * (_cycle + 0.25 - planted / 2.0)) * _amount # Over the planted foot.
 	var forwards := -way.z
 	var gun := _player.tools[_player.tool_index] as Shotgun
-	var holding := gun != null and gun.in_both_hands()
+	var holding := gun != null and gun.in_both_hands() and _sheathed < 1.0
 	var lantern := _player.tools[_player.tool_index] as LanternTool
 	if lantern and not lantern.visible:
 		lantern = null
@@ -201,10 +249,12 @@ func _physics_process(delta: float) -> void:
 	var turning := _at_ease * (1.0 - run)
 	var lean := deg_to_rad(-run_lean * run * _amount * forwards - jump_lean * _rise * _air)
 	# The shoulder goes forwards with the opposite foot.
-	var usual := axe_turn if axe and axe.visible else shoulder_turn
+	var usual := axe_turn if axe and _sheathed < 1.0 else shoulder_turn
 	var turn := deg_to_rad(lerpf(usual, torso_turn, turning)) * stride * forwards * (1.0 if turning > 0.0 or not holding else 0.0)
 	var rock := deg_to_rad(waddle + torso_lean * turning) * over
-	var twist := _twist
+	lean += deg_to_rad(1.6 * inhale - 10.0 * guard)
+	rock += deg_to_rad(2.0 * sway)
+	var twist := _twist + deg_to_rad(9.0 * guard + 2.5 * sway)
 	var spin := Basis.IDENTITY
 	if swing:
 		twist += swing.twist
@@ -220,7 +270,7 @@ func _physics_process(delta: float) -> void:
 	_figure.transform = _figure.transform.interpolate_with(_hung, hung)
 	_hips.transform = _figure.transform.affine_inverse() * hips.interpolate_with(_hung_hips, hung)
 	for i in 2:
-		var foot := _step(i, fposmod(_cycle + 0.5 * i, 1.0), planted, way * reach, height, effort)
+		var foot := _step(i, fposmod(_cycle + 0.5 * i, 1.0), planted, way * reach, height, effort + 0.65 * guard)
 		foot = (Transform3D(spin, Vector3.ZERO) * foot).interpolate_with(_hung_feet[i], hung)
 		_figure.step_to(i, foot.origin, spin * _toes_out(i, 10.0) * Vector3.FORWARD, foot.basis)
 	# The gun is not part of his figure, but goes where his torso goes.
@@ -228,20 +278,28 @@ func _physics_process(delta: float) -> void:
 		gun.follow(_figure.transform * Transform3D(Basis(Vector3.UP, -_twist), Vector3.ZERO))
 	_carry()
 	_head.rotation = Vector3(0.0, -clampf(twist, -1.0, 1.0) - turn, -(rock + _bent.x) * 0.6) + Vector3(_bent.z, 0.0, -_bent.x) * 0.9 # He keeps looking ahead.
+	_head.rotation.x += deg_to_rad(7.0 * guard - 1.2 * idle * sin(_breath - 0.5))
 	_arm_left.rotation.x = _swing(-stride * forwards, run, _is_busy(true))
-	_arm_right.rotation.x = _swing(stride * forwards, run, _is_busy(false)) * (axe_arm if axe else 1.0)
+	_arm_right.rotation.x = _swing(stride * forwards, run, _is_busy(false)) * (axe_arm if axe and _sheathed < 1.0 else 1.0)
+	_arm_left.rotation.x += deg_to_rad(34.0 * guard + 3.0 * inhale + 2.0 * sway)
+	_arm_right.rotation.x += deg_to_rad(26.0 * guard + 3.0 * inhale - 2.0 * sway)
 	_flail(delta)
-	if axe and axe.visible:
+	if axe and axe.visible and _sheathed < 1.0:
 		_hold_axe(axe, run)
+	_place_weapon()
 	var goals: Array[Vector3] = [Vector3.INF, Vector3.INF]
 	if holding:
-		goals = [gun.left_hand(), gun.right_hand()]
+		goals[1] = gun.right_hand()
+		if _sheathed < 0.25:
+			goals[0] = gun.left_hand()
+	elif tool is Gun and _sheathed > 0.0 and _sheathed < 1.0:
+		goals[1] = tool.position
 	elif lantern:
 		goals[1] = _figure.transform * lantern.grip()
 		lantern.follow(_figure.transform)
-	elif swing and swing.effort > 0.05:
+	elif swing and _sheathed < 1.0:
 		goals[1] = axe.right_hand()
-		if _player.son.state != Son.State.HELD:
+		if swing.effort > 0.05 and _player.son.state != Son.State.HELD:
 			goals[0] = axe.left_hand(_figure.transform)
 	if goals[0] == Vector3.INF and not lantern and _player.son.state == Son.State.HELD:
 		goals[0] = Son.PALM + Vector3.DOWN * 0.11
@@ -255,6 +313,9 @@ func _physics_process(delta: float) -> void:
 		_held[i] = move_toward(_held[i], 1.0 if goals[i] != Vector3.INF else 0.0, delta / time)
 		if goals[i] != Vector3.INF:
 			_reach(i, goals[i])
+		elif i == 1 and _held[i] > 0.0 and _sheathed == 1.0 and _player.weapon_active():
+			# Blend away from the grip until the upper arm hangs free.
+			_reach(i, tool.position)
 		else:
 			_let_go(i)
 
@@ -412,6 +473,8 @@ func _is_busy(left: bool) -> bool:
 	if left:
 		return (_player.aiming and not _player.tools[_player.tool_index] is Axe) or _player.zip_tool.is_visible_in_tree()
 	var tool := _player.tools[_player.tool_index]
+	if tool is Gun and _sheathed == 1.0:
+		return false
 	if tool is Axe:
 		return (tool as Axe).pose().effort > 0.0 and not _player.flailing
 	return tool.visible and not tool is Bait
@@ -431,16 +494,47 @@ func _flail(delta: float) -> void:
 			leg.basis = Basis(Vector3.RIGHT, sin(turn * 0.8) * 0.8 * _wild) * Basis(Vector3.BACK, side * 0.25 * _wild) * leg.basis
 
 
-## Between swings the axe hangs in his hand, and his arm moves like the other one. The head
-## stays more or less upright, because his wrist gives way.
+## The swing starts from the grip his wrist would give the weapon.
 func _hold_axe(axe: Axe, run: float) -> void:
 	var arm := _arm_right.basis.get_rotation_quaternion()
 	var hand := _shoulders[1] + arm * (_figure.hands[1] - _shoulders[1])
 	_axe_run = lerpf(_axe_run, run * _amount * (1.0 - _air), 0.15)
 	var tilt := Quaternion(Vector3.RIGHT, deg_to_rad(-lerpf(axe_lean, axe_lean_run, _axe_run)))
 	var out := Quaternion(Vector3.BACK, deg_to_rad(-axe_out * (1.0 + _axe_run)))
-	axe.carry(hand, out * Quaternion.IDENTITY.slerp(arm, axe_wrist) * tilt)
+	# Keep the point up between strikes, even as he steps forward.
+	var high := Vector3(0.43, 0.22 + 0.024 * sin(_breath), -0.34)
+	var grip := out * Quaternion.IDENTITY.slerp(arm, axe_wrist) * tilt
+	axe.carry(hand.lerp(high, _guard), grip.slerp(out * Quaternion(Vector3.RIGHT, -0.14), _guard))
 	axe.follow(_figure.transform)
+
+
+## The hand follows the grip up and around the shoulder, then lets go.
+func _place_weapon() -> void:
+	var item := _player.pack.weapon
+	if not item or not item.tool or _sheathed <= 0.0:
+		return
+	var weapon := item.tool
+	weapon.visible = true
+	var loaded := _player.son.state == Son.State.CARRIED or _player.back_load != null
+	var angle := 0.06 if loaded else 0.86
+	var mount := Vector3(0.42 if loaded else 0.29, 0.32, 0.31)
+	# Blades point up their local Y axis, barrels point down -Z.
+	var axis := Basis(Vector3.RIGHT, PI / 2.0) if weapon is Gun else Basis(Vector3.UP, PI / 2.0)
+	var back := Basis(Vector3.BACK, PI - angle) * axis
+	if weapon is Gun:
+		mount -= back.z * 0.22
+	if _sheathed == 1.0:
+		weapon.transform = _figure.transform * Transform3D(back, mount)
+		if weapon is Axe and weapon.equipped:
+			weapon.sheathe(mount, back)
+		return
+	# Rotate outwards first so the blade clears his helmet and the boy.
+	var raised := Basis(Vector3.BACK, -PI / 2.0) * axis
+	var start := _figure.transform.affine_inverse() * weapon.transform
+	var t := smoothstep(0.0, 1.0, _sheathed)
+	var turn := start.basis.slerp(raised, t * 2.0) if t < 0.5 else raised.slerp(back, t * 2.0 - 1.0)
+	var grip := start.origin.lerp(mount, t) + Vector3(0.16, 0.21, 0.0) * sin(PI * t)
+	weapon.transform = _figure.transform * Transform3D(turn, grip)
 
 
 func _arm(side: int) -> Node3D:

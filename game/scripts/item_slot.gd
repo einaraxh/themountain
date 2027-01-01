@@ -13,6 +13,7 @@ const EMPTY := Color(0.3, 0.33, 0.42)
 var item: PackItem = null
 ## The key that picks it, or 0.
 var number := 0
+var shortcut := ""
 var chosen := false
 var pointed_at := false
 ## While it is being dragged somewhere else.
@@ -44,8 +45,8 @@ func _draw() -> void:
 		draw_texture_rect(item.icon(), Rect2(Vector2.ZERO, size).grow(-7), false, Color(1, 1, 1, 0.25 if lifted else 1.0))
 		if not lifted:
 			_draw_amount()
-	if number:
-		_write(str(number), Vector2(10, 22), HORIZONTAL_ALIGNMENT_LEFT, 15, Ui.GLOW if chosen else Color(Ui.SOFT, 0.9))
+	if number or shortcut:
+		_write(shortcut if shortcut else str(number), Vector2(10, 22), HORIZONTAL_ALIGNMENT_LEFT, 15, Ui.GLOW if chosen else Color(Ui.SOFT, 0.9))
 
 
 func _draw_amount() -> void:

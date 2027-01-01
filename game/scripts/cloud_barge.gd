@@ -243,7 +243,7 @@ func spot() -> Vector3:
 func helm_prompt() -> String:
 	var words := "" if speed_now() > 3.0 else "W/S: sail   A/D: steer   E: let go"
 	if boy_listens:
-		words += ("   " if words else "") + "Q: call to the boy"
+		words += ("   " if words else "") + "C: call to the boy"
 	return words
 
 

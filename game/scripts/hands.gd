@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	elif helm:
 		prompt = helm.helm_prompt()
 	elif boy:
-		prompt = "Let go of Q: %s   Right click: onto your back" % (boy_target.offer.call() if boy_target else "put him down")
+		prompt = "Let go of C: %s   Right click: onto your back" % (boy_target.offer.call() if boy_target else "put him down")
 	elif player.looks_at_rope():
 		pass # E is for the rope now, and that has a sign of its own.
 	elif player.state == Player.State.GROUND:

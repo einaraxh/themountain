@@ -103,6 +103,11 @@ func _physics_process(delta: float) -> void:
 	elif ammo > 0 and (rounds == 0 or (rounds < capacity and _since_shot > 1.5 and not _asked)):
 		# By itself when empty, or in a quiet moment when half empty.
 		_reload_left = reload_time
+	_move(delta)
+
+
+func is_reloading() -> bool:
+	return _reload_left > 0.0
 
 
 ## With a gun he doesn't aim first. After a shot he keeps it up for a while.
@@ -122,7 +127,7 @@ func _finish_reload() -> void:
 	Effects.play(player.get_parent(), global_position, Effects.click(), 0.7)
 
 
-func _process(_delta: float) -> void:
+func _move(_delta: float) -> void:
 	# Kick up when fired, then dip while the dwarf stuffs in another load.
 	var kick := maxf(1.0 - _since_shot / 0.24, 0.0)
 	var dip := sin(loaded() * PI) if _reload_left > 0.0 else 0.0
@@ -195,6 +200,7 @@ func _hit(enemy: Node3D, kind: Splatter.Kind) -> void:
 
 ## In an instant, so that the shot goes off with the click.
 func _take_aim() -> void:
+	transform = _rest
 	var way := aim_direction()
 	player.visual.rotation.y = atan2(-way.x, -way.z)
 	_raised = 1.0

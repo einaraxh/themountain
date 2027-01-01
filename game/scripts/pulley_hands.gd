@@ -1,6 +1,6 @@
 class_name PulleyHands
 extends WallHands
-## E sets the winch on an edge if there is nothing else to use, and Q beside it packs it up.
+## E sets the winch on an edge if there is nothing else to use, and C beside it packs it up.
 
 
 func _unhandled_input(event: InputEvent) -> void:

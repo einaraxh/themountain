@@ -104,7 +104,7 @@ func _process(_delta: float) -> void:
 	var under := _slot_at(mouse)
 	for i in _slots.size():
 		_slots[i].item = _player.pack.at(i)
-		_slots[i].chosen = i == _player.slot
+		_slots[i].chosen = _player.pack.at(i) == _player.pack.weapon if _player.weapon_active() else i == _player.slot
 		_slots[i].pointed_at = i == under
 		_slots[i].lifted = i == _from
 	_floating.visible = _from >= 0

@@ -10,6 +10,8 @@ const SLOTS := 24
 
 ## Preferred slots for items that are picked up again.
 var _places := {}
+## The Q shortcut tracks the item even when it moves between slots.
+var weapon: PackItem
 var _slots: Array[PackItem] = []
 
 
@@ -37,10 +39,15 @@ func add_tool(tool: Tool) -> void:
 	item.title = tool.title
 	item.tool = tool
 	item.tool_script = tool.get_script()
-	_place(item, 0)
+	if tool is Axe or tool is Gun:
+		if _place(item, BAR) and weapon == null:
+			weapon = item
+	else:
+		_place(item, 0)
 
 
 func clear() -> void:
+	weapon = null
 	_slots.fill(null)
 	changed.emit()
 

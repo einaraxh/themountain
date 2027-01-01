@@ -233,6 +233,11 @@ func alert() -> void:
 		_enter(State.DITHER if _dither_left > 0.0 else State.CHASE, 0.0)
 
 
+func is_pressuring_melee(target: Player) -> bool:
+	return prey == target and health > 0 and (state in [State.REAR_UP, State.LUNGE] \
+			or (state == State.CHASE and _flat_to(target.global_position).length_squared() < bite_range * bite_range))
+
+
 # --- Courage ------------------------------------------------------------------
 
 func _choose(distance: float, height: float) -> void:
@@ -330,6 +335,8 @@ func _can_go(direction: Vector3) -> bool:
 	var map := get_world_3d().navigation_map
 	if not finds_paths or NavigationServer3D.map_get_iteration_id(map) == 0:
 		return true
+	if not NavigationServer3D.map_get_closest_point_owner(map, there).is_valid():
+		return true # Some maps have no baked navigation, even after the map has synced.
 	return _flat_to(there).distance_to(_flat_to(NavigationServer3D.map_get_closest_point(map, there))) < 0.3
 
 

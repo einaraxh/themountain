@@ -50,7 +50,7 @@ func use(hands: Hands) -> void:
 	var load := hands.player.back_load
 	if is_taken():
 		if load or son.state == Son.State.CARRIED:
-			hands.player.notice.emit("Your back is full. Q puts down what is on it")
+			hands.player.notice.emit("Your back is full. C puts down what is on it")
 			return
 		if boy:
 			son.leave_perch()

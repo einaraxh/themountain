@@ -157,10 +157,6 @@ func _empty_his_pack() -> void:
 	player.leave_tools()
 	player.learn(lantern)
 	player.learn(preload("res://scripts/rusty_shortsword.gd").new())
-	for on_bar in Pack.BAR:
-		if player.pack.tool_at(on_bar) == null:
-			player.select(on_bar)
-			break
 	player.tether = Basin.TETHER
 	player.axe.strike_damage = AXE_DAMAGE
 	player.axe.slashes = false

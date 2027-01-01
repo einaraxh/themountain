@@ -165,6 +165,10 @@ func is_attacking() -> bool:
 	return mode in [Mode.CLOSE_IN, Mode.WIND_UP, Mode.BITE, Mode.CHARGE, Mode.LEAP_UP, Mode.POUNCE]
 
 
+func is_pressuring_melee(target: Player) -> bool:
+	return prey == target and health > 0 and is_attacking()
+
+
 func interrupt_windup() -> void:
 	if mode == Mode.WIND_UP and _age >= _interrupt_ready_at:
 		_interrupt_ready_at = _age + 3.0
@@ -208,66 +212,10 @@ func _physics_process(delta: float) -> void:
 		Mode.POUNCE:
 			_fly(delta)
 			return
-		Mode.ASLEEP:
-			# It shifts about a little where it is.
-			if _left <= 0.0:
-				_left = randf_range(1.5, 4.0)
-				_side = -_side
-			_turn(_heading.rotated(Vector3.UP, 0.5 * _side), delta, 0.5)
-			if distance < notice_range and absf(above) < 5.0 and prey.health > 0.0 and not _is_too_far_off():
-				alert()
-		Mode.HOMEWARD:
-			var back := _way_to(home, delta)
-			if back.length() > 0.1:
-				_turn(back.normalized(), delta, 10.0)
-			wanted = _heading * 4.5 * pace
-			if _flat_between(global_position, home) < 2.0 or _left <= 0.0:
-				_go(Mode.ASLEEP, 1.0)
-			elif distance < notice_range * 0.6 and not _is_too_far_off():
-				_stalk(0.2)
-		Mode.STALK:
-			if _is_too_far_off():
-				_go(Mode.HOMEWARD, 15.0)
-			_turn(way, delta, 8.0)
-			var far := finds_paths and (distance > 7.0 or absf(above) > 1.2)
-			if far:
-				var on := _way_to_prey(delta)
-				way = on.normalized() if on.length() > 0.1 else way
-				_turn(way, delta, 10.0)
-				wanted = _apart(way) * 5.5 * pace
-			else:
-				wanted = _stalk_round(way, distance, pace)
-			if _left <= 0.0 and prey.health > 0.0 and _may_attack():
-				_attack(distance, above)
-		Mode.CLOSE_IN:
-			if finds_paths and (distance > 5.0 or absf(above) > 1.0):
-				var on := _way_to_prey(delta)
-				way = on.normalized() if on.length() > 0.1 else way
-			_turn(way, delta, 10.0)
-			wanted = _apart(way) * 7.2 * pace
-			if distance < (charge_range if _charging else snap_range) and above < 1.0:
-				_wind_up()
-			elif _left <= 0.0:
-				_stalk(0.3)
+		Mode.ASLEEP, Mode.HOMEWARD, Mode.STALK, Mode.CLOSE_IN:
+			wanted = _roam_velocity(way, distance, above, pace, delta)
 		Mode.WIND_UP:
-			# Long wind-ups track him. The quick bite commits as soon as its eyes flare.
-			if _left > set_time:
-				var lead := prey.velocity * Vector3(1, 0, 1) * 0.22
-				if careful:
-					lead = lead.limit_length(minf(distance * 0.5, 1.3))
-				_turn((to + lead).normalized().rotated(Vector3.UP, _aim_off), delta, 12.0)
-				wanted = -_heading * (1.6 if _charging else 0.8)
-			else:
-				_call()
-				if _aim == Vector3.ZERO:
-					_aim = _heading
-					_length = distance + past_him + 0.35 * (_size - 1.0)
-			if _left <= 0.0:
-				if _charging:
-					_go(Mode.CHARGE, _length / charge_speed)
-				else:
-					_go(Mode.BITE, snap_time)
-				Effects.play(get_parent() as Node3D, global_position, Effects.swish(), 0.6 if _charging else 1.0, 2.0 if _charging else -2.0)
+			wanted = _windup_velocity(to, distance, delta)
 		Mode.BITE:
 			grip = 160.0
 			wanted = _aim * snap_speed
@@ -315,6 +263,76 @@ func _physics_process(delta: float) -> void:
 		finish(global_position, Vector3.FORWARD)
 		return
 	_pose_body(delta, flat.length())
+
+
+func _roam_velocity(way: Vector3, distance: float, above: float, pace: float, delta: float) -> Vector3:
+	var wanted := Vector3.ZERO
+	match mode:
+		Mode.ASLEEP:
+			# It shifts about a little where it is.
+			if _left <= 0.0:
+				_left = randf_range(1.5, 4.0)
+				_side = -_side
+			_turn(_heading.rotated(Vector3.UP, 0.5 * _side), delta, 0.5)
+			if distance < notice_range and absf(above) < 5.0 and prey.health > 0.0 and not _is_too_far_off():
+				alert()
+		Mode.HOMEWARD:
+			var back := _way_to(home, delta)
+			if back.length() > 0.1:
+				_turn(back.normalized(), delta, 10.0)
+			wanted = _heading * 4.5 * pace
+			if _flat_between(global_position, home) < 2.0 or _left <= 0.0:
+				_go(Mode.ASLEEP, 1.0)
+			elif distance < notice_range * 0.6 and not _is_too_far_off():
+				_stalk(0.2)
+		Mode.STALK:
+			if _is_too_far_off():
+				_go(Mode.HOMEWARD, 15.0)
+			_turn(way, delta, 8.0)
+			var far := finds_paths and (distance > 7.0 or absf(above) > 1.2)
+			if far:
+				var on := _way_to_prey(delta)
+				way = on.normalized() if on.length() > 0.1 else way
+				_turn(way, delta, 10.0)
+				wanted = _apart(way) * 5.5 * pace
+			else:
+				wanted = _stalk_round(way, distance, pace)
+			if _left <= 0.0 and prey.health > 0.0 and _may_attack():
+				_attack(distance, above)
+		Mode.CLOSE_IN:
+			if finds_paths and (distance > 5.0 or absf(above) > 1.0):
+				var on := _way_to_prey(delta)
+				way = on.normalized() if on.length() > 0.1 else way
+			_turn(way, delta, 10.0)
+			wanted = _apart(way) * 7.2 * pace
+			if distance < (charge_range if _charging else snap_range) and above < 1.0:
+				_wind_up()
+			elif _left <= 0.0:
+				_stalk(0.3)
+	return wanted
+
+
+func _windup_velocity(to: Vector3, distance: float, delta: float) -> Vector3:
+	var wanted := Vector3.ZERO
+	# Long wind-ups track him. The quick bite commits as soon as its eyes flare.
+	if _left > set_time:
+		var lead := prey.velocity * Vector3(1, 0, 1) * 0.22
+		if careful:
+			lead = lead.limit_length(minf(distance * 0.5, 1.3))
+		_turn((to + lead).normalized().rotated(Vector3.UP, _aim_off), delta, 12.0)
+		wanted = -_heading * (1.6 if _charging else 0.8)
+	else:
+		_call()
+		if _aim == Vector3.ZERO:
+			_aim = _heading
+			_length = distance + past_him + 0.35 * (_size - 1.0)
+	if _left <= 0.0:
+		if _charging:
+			_go(Mode.CHARGE, _length / charge_speed)
+		else:
+			_go(Mode.BITE, snap_time)
+		Effects.play(get_parent() as Node3D, global_position, Effects.swish(), 0.6 if _charging else 1.0, 2.0 if _charging else -2.0)
+	return wanted
 
 
 ## Flat direction to the next bend on the way to a place.
@@ -462,6 +480,7 @@ func _fly(delta: float) -> void:
 func take_hit(from: Vector3, damage: int, _knockback: float, swing := 0.0, kind := Splatter.Kind.CHOP) -> void:
 	if is_queued_for_deletion() or not is_in_group(&"enemies"):
 		return
+	var before := health
 	_hit_at = _age
 	var stage := get_parent() as Node3D
 	var away := -_flat_to(from).normalized()
@@ -484,6 +503,10 @@ func take_hit(from: Vector3, damage: int, _knockback: float, swing := 0.0, kind 
 	create_tween().tween_property(visual, "scale", Vector3.ONE * _size, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if is_pinned():
 		return
+	_react_to_hit(away, hard, leg_damage, before - health)
+
+
+func _react_to_hit(away: Vector3, hard: bool, leg_damage: int, _damage_taken: int) -> void:
 	if stagger_time > 0.0 and can_be_finished() and not _weakened and (fixed_health <= 0 or mode != Mode.WIND_UP):
 		_weakened = true
 		_stagger(away)

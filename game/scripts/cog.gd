@@ -108,7 +108,7 @@ func offer(hands: Hands) -> String:
 
 func use(hands: Hands) -> void:
 	if hands.player.son.state == Son.State.CARRIED:
-		hands.player.notice.emit("Your back is full. Q puts the boy down")
+		hands.player.notice.emit("Your back is full. C puts the boy down")
 	else:
 		to_back()
 

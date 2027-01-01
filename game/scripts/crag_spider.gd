@@ -47,6 +47,10 @@ func mob_state_name() -> String:
 	return "Bite" if _bite_left > 0.0 else State.find_key(_state).capitalize()
 
 
+func is_pressuring_melee(target: Player) -> bool:
+	return prey == target and health > 0 and (_state in [State.WINDUP, State.LEAP] or _bite_left > 0.0)
+
+
 func _ready() -> void:
 	health = full_health
 	_spawn_y = global_position.y

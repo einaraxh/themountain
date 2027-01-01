@@ -79,16 +79,20 @@ func _ready() -> void:
 	if fixed_health <= 0:
 		hit_points = 1
 		health = 1
-		prey.axe.swung.connect(let_go)
-	else:
-		prey.tool_changed.connect(_watch_melee)
-		_watch_melee()
-	var roll := get_tree().get_first_node_in_group(DodgeRoll.GROUP) as DodgeRoll
-	if roll:
-		roll.rolled.connect(let_go)
+	if clings > 0.0:
+		if fixed_health <= 0:
+			prey.axe.swung.connect(let_go)
+		else:
+			prey.tool_changed.connect(_watch_melee)
+			_watch_melee()
+		var roll := get_tree().get_first_node_in_group(DodgeRoll.GROUP) as DodgeRoll
+		if roll:
+			roll.rolled.connect(let_go)
 
 
 func _watch_melee() -> void:
+	if not is_instance_valid(prey) or prey.tool_index < 0 or prey.tool_index >= prey.tools.size():
+		return
 	var melee := prey.tools[prey.tool_index] as Axe
 	if melee and not melee.swung.is_connected(let_go):
 		melee.swung.connect(let_go)
@@ -123,6 +127,13 @@ func can_be_finished() -> bool:
 
 func is_riding() -> bool:
 	return _rider == self
+
+
+func is_pressuring_melee(target: Player) -> bool:
+	if super(target):
+		return true
+	return prey == target and health > 0 and not is_riding() and (_snap > 0.0 \
+			or (mode == Mode.STALK and _flat_to(target.global_position).length_squared() < pow(nip_range + 0.4, 2.0)))
 
 
 func _may_attack() -> bool:

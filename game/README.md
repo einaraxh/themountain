@@ -80,7 +80,7 @@ The menu also has **Settings** (graphics style, sound, mouse speed, all remember
 ## Changing the zipline
 - In `scenes/player.tscn`, select **Visual > Hammer > ZipTool** for `Max Length`, `Least Drop`, `Steepest` and `Sag`.
 - Select **Player** for `Zip Speed` and `Zip Acceleration`.
-- Select **Visual > Son** for how fast and high the boy is thrown and how long he builds. `Lift Time` is how quickly he goes up on the hand when you press Q.
+- Select **Visual > Son** for how fast and high the boy is thrown and how long he builds. `Lift Time` is how quickly he goes up on the hand when you press C.
 - He stays where he sits until he is picked up. Only if he falls more than `FALL_LIMIT` (40 m, in `scripts/son.gd`) does he climb back up by himself.
 
 ## Changing the combat
@@ -391,5 +391,6 @@ Press F1, F2 and F3 in the game to switch each trick off.
 
 - `scripts/food.gd`: every food with its four numbers (health, seconds, saturation, share at once), stack sizes and models. A new food is a line there and a model.
 - `scripts/nourishment.gd`: the rules. Regeneration never stacks: the highest counts, a lower one waits behind it with the time they share cut away. Saturation drains while somebody plays (not after 15 s without input) and limits eating. An empty stomach does no harm.
-- Q held lifts the boy, letting go puts him down or throws him to the mark. A new place to throw him: `scripts/boy_target.gd`, `make(...)`.
+- Q selects the last weapon, then cycles weapons in pack order. Z releases a rope or cargo.
+- C held lifts the boy, letting go puts him down or throws him to the mark. A new place to throw him: `scripts/boy_target.gd`, `make(...)`.
 - F7: every item in the game, beside the pack.

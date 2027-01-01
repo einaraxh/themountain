@@ -340,7 +340,7 @@ func offer(hands: Hands) -> String:
 
 func use(hands: Hands) -> void:
 	if hands.player.back_load:
-		hands.player.notice.emit("Your back is full. Q puts it down")
+		hands.player.notice.emit("Your back is full. C puts it down")
 		return
 	hop_on()
 

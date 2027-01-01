@@ -6,6 +6,7 @@
 [node name="ActOneMediumSpider" instance=ExtResource("1_spider")]
 script = ExtResource("2_medium")
 fixed_health = 30
-stagger_time = 0.0
-waits = true
+notice_range = 7.5
+finds_paths = true
 climbs = false
+set_time = 0.085

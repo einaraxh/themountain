@@ -13,6 +13,7 @@ const DANGER := 18.0
 
 var _player: Player
 var _slots: Array[ItemSlot] = []
+var _weapon := ItemSlot.new()
 var _idle := 0.0
 var _seen := []
 var _look_around := 0.0
@@ -20,6 +21,9 @@ var _look_around := 0.0
 
 func _ready() -> void:
 	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_weapon.shortcut = "Q"
+	_weapon.position.x = -ItemSlot.SIDE - 18.0
+	add_child(_weapon)
 	for i in Pack.BAR:
 		var slot := ItemSlot.new(i + 1)
 		slot.position = place_of(i)
@@ -43,10 +47,13 @@ static func width() -> float:
 func _process(delta: float) -> void:
 	if _player == null:
 		return
+	_weapon.item = _player.pack.weapon
+	_weapon.chosen = _player.weapon_active()
+	_weapon.position.y = lerpf(_weapon.position.y, -RAISED if _weapon.chosen else 0.0, 1.0 - exp(-22.0 * delta))
 	for i in _slots.size():
 		var slot := _slots[i]
 		slot.item = _player.pack.at(i)
-		slot.chosen = i == _player.slot
+		slot.chosen = not _weapon.chosen and i == _player.slot
 		slot.position.y = lerpf(slot.position.y, -RAISED if slot.chosen else 0.0, 1.0 - exp(-22.0 * delta))
 	_rest(delta)
 	queue_redraw()
@@ -58,7 +65,7 @@ func wake() -> void:
 
 func _rest(delta: float) -> void:
 	_idle += delta
-	var now := [_player.slot, _player.health]
+	var now := [_player.slot, _player.health, _weapon.item, _weapon.chosen]
 	for slot in _slots:
 		now.append(slot.item)
 		now.append(slot.item.count if slot.item else 0)
@@ -79,14 +86,15 @@ func _rest(delta: float) -> void:
 func _draw() -> void:
 	if _player == null:
 		return
-	var item := _player.pack.at(_player.slot)
+	var item := _weapon.item if _weapon.chosen else _player.pack.at(_player.slot)
 	if item == null:
 		return
 	if item.tool is Hammer and not item.tool.only_pitons:
 		_draw_jobs(_slots[_player.slot], item.tool)
 	else:
+		var x := _weapon.position.x if _weapon.chosen else place_of(_player.slot).x
 		_write(Ui.start_of_line(item.title),
-				Vector2(place_of(_player.slot).x + ItemSlot.SIDE / 2.0 - 150.0, -RAISED - 12.0), 300.0, 22, Ui.BONE)
+				Vector2(x + ItemSlot.SIDE / 2.0 - 150.0, -RAISED - 12.0), 300.0, 22, Ui.BONE)
 
 
 func _write(text: String, at: Vector2, wide: float, height: int, ink: Color) -> void:

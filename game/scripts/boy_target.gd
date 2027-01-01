@@ -1,5 +1,5 @@
 extends Node3D
-## A place the dwarf can throw his son to with Q. Put one where the boy should end up: he
+## A place the dwarf can throw his son to with C. Put one where the boy should end up: he
 ## lands on this node. `offer` gives the words on the screen, or "" when it can't be used now.
 ## `arrive` gets the boy when he is there, and has to put him somewhere.
 

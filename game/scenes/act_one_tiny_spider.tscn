@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/spider.tscn" id="1_spider"]
-[ext_resource type="Script" path="res://scripts/spiderling.gd" id="2_hatchling"]
+[ext_resource type="Script" path="res://scripts/act_one_tiny_spider.gd" id="2_tiny"]
 
 [node name="ActOneTinySpider" instance=ExtResource("1_spider")]
-script = ExtResource("2_hatchling")
+script = ExtResource("2_tiny")
 fixed_health = 10
+leaps = 0.0
+climbs = 0.0
+clings = 0.0
+rest = 0.42

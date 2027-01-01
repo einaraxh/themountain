@@ -684,6 +684,12 @@ func carry(hand: Vector3, hold: Quaternion) -> void:
 	_rest.hold = hold
 
 
+## Start the next wind-up at the shoulder, without the in-hand wrist rotation.
+func sheathe(mount: Vector3, turn: Basis) -> void:
+	_rest.hand = mount
+	_rest.hold = turn.get_rotation_quaternion()
+
+
 ## Goes where his torso goes, like everything else he holds.
 func follow(torso: Transform3D) -> void:
 	transform = torso * Transform3D(Basis(_pose.hold), _pose.hand)

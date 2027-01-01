@@ -145,14 +145,5 @@ func equip() -> bool:
 		player.learn(weapon)
 	else:
 		weapon.apply_profile(profile)
-	var slot := player.pack.slot_of_tool(weapon)
-	if slot >= Pack.BAR:
-		var bar_slot := player.slot
-		for i in Pack.BAR:
-			if player.pack.at(i) == null:
-				bar_slot = i
-				break
-		player.pack.swap(slot, bar_slot)
-		slot = bar_slot
-	player.select(slot)
+	player.equip(player.tools.find(weapon))
 	return true

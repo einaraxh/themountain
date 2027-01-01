@@ -169,6 +169,7 @@ var pack := Pack.new()
 static var _shared_pack := Pack.new()
 static var _shared_pack_started := false
 static var _shared_slot := 0
+static var _shared_weapon_active := false
 ## Stops arriving guns from adding their starting ammo to the carried pack again.
 var restoring_inventory := false
 ## The chosen slot on the bar.
@@ -301,7 +302,12 @@ func _ready() -> void:
 		visual.add_child(empty)
 		tools.append(empty)
 	pack.changed.connect(_on_pack_changed)
-	select(_shared_slot if restoring_inventory else 0)
+	slot = _shared_slot if restoring_inventory else 0
+	var start_armed := _shared_weapon_active if restoring_inventory else tools[0] is Axe or tools[0] is Gun
+	if start_armed and pack.weapon:
+		equip(tools.find(pack.weapon.tool))
+	else:
+		select(slot)
 	restoring_inventory = false
 	if pack == _shared_pack:
 		_shared_pack_started = true
@@ -336,6 +342,7 @@ func _exit_tree() -> void:
 	if pack.changed.is_connected(_on_pack_changed):
 		pack.changed.disconnect(_on_pack_changed)
 	_shared_slot = slot
+	_shared_weapon_active = weapon_active()
 	for i in Pack.SLOTS:
 		var item := pack.at(i)
 		if item and is_instance_valid(item.tool):
@@ -352,7 +359,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	for i in Pack.BAR:
 		if event.is_action_pressed("slot_%d" % (i + 1)):
 			select(i)
-	if event.is_action_pressed(&"next_tool"):
+	if event.is_action_pressed(&"cycle_weapon"):
+		cycle_weapon()
+	elif event.is_action_pressed(&"next_tool"):
 		_select_next(1)
 	elif event.is_action_pressed(&"previous_tool"):
 		_select_next(-1)
@@ -375,17 +384,42 @@ func _tool_for(on_bar: int) -> Tool:
 func select(on_bar: int) -> void:
 	var index := tools.find(_tool_for(on_bar))
 	if index >= 0:
+		if tools[index] is Axe or tools[index] is Gun:
+			equip(index)
+			return
 		slot = on_bar
 		if tools[index] == _meal:
 			_meal.hold(pack.at(on_bar).title)
 		_hold(index)
 
 
-## Takes out a tool, given its place in `tools`, if it is on the bar.
+func weapon_active() -> bool:
+	return pack.weapon != null and tools[tool_index] == pack.weapon.tool
+
+
+## First return from a tool to the last weapon, then cycle in pack order.
+func cycle_weapon() -> void:
+	if not pack.weapon or busy or is_knocked() or hands.are_full():
+		return
+	var current := pack.slot_of_tool(pack.weapon.tool)
+	var first := 1 if weapon_active() else 0
+	for offset in range(first, Pack.SLOTS + first):
+		var tool := pack.tool_at((current + offset) % Pack.SLOTS)
+		if tool is Axe or tool is Gun:
+			if tool != tools[tool_index]:
+				equip(tools.find(tool))
+			return
+
+
+## Weapons have their own shortcut and can stay anywhere in the pack.
 func equip(index: int) -> void:
-	if index >= tools.size():
+	if index < 0 or index >= tools.size():
 		return
 	var on_bar := pack.slot_of_tool(tools[index])
+	if on_bar >= 0 and (tools[index] is Axe or tools[index] is Gun):
+		pack.weapon = pack.at(on_bar)
+		_hold(index)
+		return
 	if on_bar >= Pack.BAR:
 		return
 	if on_bar >= 0:
@@ -417,8 +451,9 @@ func learn(tool: Tool) -> void:
 
 ## To the next slot with a tool or food in it.
 func _select_next(step: int) -> void:
+	var start := (-1 if step > 0 else 0) if weapon_active() else slot
 	for i in range(1, Pack.BAR + 1):
-		var on_bar := posmod(slot + i * step, Pack.BAR)
+		var on_bar := posmod(start + i * step, Pack.BAR)
 		if _tool_for(on_bar) != _bare:
 			select(on_bar)
 			return
@@ -434,6 +469,8 @@ func _hold(index: int) -> void:
 
 ## Something else may lie in the chosen slot now.
 func _on_pack_changed() -> void:
+	if weapon_active():
+		return
 	var tool := _tool_for(slot)
 	if tool != tools[tool_index] or (tool == _meal and pack.at(slot).title != _meal.food):
 		select(slot)
@@ -1625,6 +1662,8 @@ func _climb_tip() -> Dictionary:
 func _key_for(tool: Tool) -> StringName:
 	if tool.equipped:
 		return &"run" if tool == hammer else &"fire"
+	if tool is Axe or tool is Gun:
+		return &"cycle_weapon"
 	var on_bar := pack.slot_of_tool(tool)
 	return StringName("slot_%d" % (on_bar + 1)) if on_bar >= 0 and on_bar < Pack.BAR else &"inventory"
 

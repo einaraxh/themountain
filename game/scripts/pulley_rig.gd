@@ -189,15 +189,15 @@ func offer(hands: Hands) -> String:
 	if hands.are_full():
 		return ""
 	if not is_instance_valid(cog):
-		return "Q: pack up" if stands and is_beside() else ""
+		return "C: pack up" if stands and is_beside() else ""
 	if stands:
 		if not is_beside():
 			return ""
 		if _is_below():
-			return "E: haul up the cog   Q: pack up"
+			return "E: haul up the cog   C: pack up"
 		if _is_at_hand():
-			return "E: let the cog down" if _depth_below() <= ROPE else "The rope is too short to let it down here.  Q: pack up"
-		return _why_not() + "  Q: pack up"
+			return "E: let the cog down" if _depth_below() <= ROPE else "The rope is too short to let it down here.  C: pack up"
+		return _why_not() + "  C: pack up"
 	if _place.is_empty():
 		return ""
 	return "E: set the winch here" + ("" if _is_below(_place) or _is_at_hand(_place) else ".  " + _why_not(_place))

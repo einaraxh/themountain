@@ -134,7 +134,7 @@ func _physics_process(_delta: float) -> void:
 		var floor_ := PulleyLand.FLOORS[task + 1]
 		if -cog.global_position.z > floor_.x and absf(cog.global_position.y - floor_.z) < 0.6:
 			task += 1
-			hud.say(["", "Up. Q beside the winch packs it up.", "Across.", "Up. Carry the cog to the axle."][task], 5.0)
+			hud.say(["", "Up. C beside the winch packs it up.", "Across.", "Up. Carry the cog to the axle."][task], 5.0)
 			Effects.play(self, cog.global_position, Effects.clang(), 1.6, -2.0)
 	if axle.cog and not _over:
 		_over = true
